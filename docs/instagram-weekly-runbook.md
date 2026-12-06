@@ -28,6 +28,7 @@ Nothing is published without your approval. That matches what the Fettle site pr
 
 ## 4. Step 1 - Research (Monday)
 **Input:** `reels/watchlist.json`.
+**Skill:** run `fettle-reel-from-trend` (Skill B); it does the steps below and stops at three options. `reels/_tools/rank_reels.py` does the scoring.
 **Method (from the doc you attached):** for each account take the latest reels, compute the account's median views (exclude pinned reels and reels under 7 days old), score every reel = views / median, rank. Then read the top reels' captions and, for the best 3-5, watch the actual video (transcripts were not available through the provider used, so a person has to watch).
 **Tool call used:** Firecrawl Alexandria provider `scrapecreators`, capability `instagram/user-reels` (handle, `trim:true`, `max_id` for the next page). About 12 reels per call.
 **Cost seen:** the tool charged about 1 credit per call in this session; its listing says 2. About 16 calls for 8 accounts x 2 pages. Check your Firecrawl billing. **(unverified)**
