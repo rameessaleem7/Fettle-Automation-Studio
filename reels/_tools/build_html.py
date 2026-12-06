@@ -1,5 +1,6 @@
-import re,sys
-SRC='/home/user/Fettle-Automation-Studio/reels/invoice-chaser/reel.html'
+import re,sys,os
+HERE=os.path.dirname(os.path.abspath(__file__))
+SRC=os.path.join(HERE,'..','invoice-chaser','reel.html')
 src=open(SRC).read()
 head=src[:src.index('<div id="stage">')]
 tail=src[src.index('<script>'):]

@@ -1,0 +1,11 @@
+{
+  "_note": "Accounts the weekly research reads. Handles were returned by the scraper on 2026-12-05; confirm each is live before relying on it. Add UK small-business accounts (accountants, bookkeepers, trades) - none were found yet.",
+  "accounts": [
+    {"handle": "nateherkai",       "why": "automation tutorials, comment-keyword CTA, big outliers", "status": "chosen"},
+    {"handle": "contentlab.cc",    "why": "highest floor; 'someone built X whose only job is Y' hook", "status": "chosen"},
+    {"handle": "maxjohnscn",       "why": "comment-keyword giveaways, small but steady", "status": "chosen"},
+    {"handle": "decodingai.vs",    "why": "AI receptionist reel was on-topic for SMBs", "status": "chosen"},
+    {"handle": "m4s_solutions",    "why": "small-business automation competitor; tiny reach", "status": "chosen-watch-only"}
+  ],
+  "to_add_uk": []
+}

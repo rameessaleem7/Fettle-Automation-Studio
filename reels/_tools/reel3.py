@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/user/Fettle-Automation-Studio/reels/_tools')
+import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from build_html import *
 b=''
 b+=el('h h1',0.2,3.9,'top:480px','Before you hire an assistant,')
@@ -25,4 +25,4 @@ b+=el('sub',30.1,None,'top:790px','and we’ll send the full list.')
 b+=el('cta',30.9,None,'left:72px;top:1000px;width:936px','Book a 30-minute<br>Hourback call')
 b+=el('',31.7,None,'left:72px;top:1280px;width:936px;text-align:center;font-size:44px;font-weight:700','@fettle_automation')
 b+=el('mono',32.1,None,'left:72px;top:1360px;width:936px;text-align:center;font-size:26px;color:var(--muted)','Link in bio')
-build('/home/user/Fettle-Automation-Studio/reels/five-things/reel.html','Fettle reel: five things',35,b)
+build(os.path.join(HERE,'..','five-things','reel.html'),'Fettle reel: five things',35,b)

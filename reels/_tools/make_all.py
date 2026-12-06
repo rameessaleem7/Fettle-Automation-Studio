@@ -1,6 +1,6 @@
-import sys; sys.path.insert(0,'/home/user/Fettle-Automation-Studio/reels/_tools')
+import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from synth import make
-R='/home/user/Fettle-Automation-Studio/reels/'
+import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
 # Reel 2: D maj7 / B m7 / G maj7 / A sus
 make(R+'enquiry-reply/soundtrack.wav',39,
   [[50,57,66,73],[47,54,62,69],[43,50,59,66],[45,52,62,67]],
