@@ -1,0 +1,13 @@
+{
+ "_note": "Visual directions for carousels. The active one changes every 14 days (rotation) or sooner if a trend override is set. All directions keep the Fettle tokens in reels/BRAND.md (gold #c8962f, Geist, ink on warm grey) so the brand stays recognisable; only layout and treatment change. Directions are from the fettle-instagram-carousel-creator skill.",
+ "rotation_start": "2026-12-07",
+ "rotation_days": 14,
+ "order": ["warm-glass", "editorial", "noir-gold"],
+ "themes": {
+  "warm-glass": {"name": "B Warm Glass", "look": "site light grey, frosted white cards, gold wireframe"},
+  "editorial": {"name": "C Editorial", "look": "hairline rules, Fig. A / Fig. B captions, ink and gold"},
+  "noir-gold": {"name": "A Noir Gold", "look": "dark, gold glow, frosted glass; also used for the CTA slide"}
+ },
+ "trend_override": null,
+ "_override_howto": "To switch early for a trend, set trend_override to {\"theme\": \"<key>\", \"reason\": \"<what the trend is>\", \"until\": \"YYYY-MM-DD\"}. The user approves it first."
+}
