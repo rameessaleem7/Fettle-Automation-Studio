@@ -25,3 +25,5 @@ Single source of truth for every reel skill and runbook. Read the live site befo
 
 ## Services that reels may show (all on the live site)
 Lead response and follow-up; invoicing and payment chasing; content assistant (draft, you approve, then schedule); accounts overview; business overview dashboard; run and support; plus departments: operations, HR, payroll, invoicing, stock, marketing.
+
+Registry flags (reels/keywords.json): `asset_ready` = the PDF exists and passed lint; `dm_live` = it is hosted and the DM auto-reply is on. Do not post a reel whose keyword has `dm_live: false`.

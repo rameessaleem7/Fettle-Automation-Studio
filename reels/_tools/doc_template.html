@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>@@TITLE@@</title>
+<style>
+@font-face{font-family:"Geist";font-weight:400;src:url("@@FONTS@@/Geist-Regular.woff2") format("woff2")}
+@font-face{font-family:"Geist";font-weight:500;src:url("@@FONTS@@/Geist-Medium.woff2") format("woff2")}
+@font-face{font-family:"Geist";font-weight:600;src:url("@@FONTS@@/Geist-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Geist";font-weight:700;src:url("@@FONTS@@/Geist-Bold.woff2") format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url("@@FONTS@@/GeistMono-Regular.woff2") format("woff2")}
+@page{size:A4;margin:0}
+:root{--bg:#F3F2EF;--ink:#131316;--muted:#646364;--card:#E9E8E4;--line:#C9C8C5;--gold:#c8962f;--gold2:#e3b85a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Geist","Inter",sans-serif;color:var(--ink);font-size:13.5pt;line-height:1.45;background:var(--bg)}
+.page{width:210mm;min-height:297mm;padding:16mm 16mm 18mm;position:relative;page-break-after:always;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10mm}
+.top .l{display:flex;align-items:center;gap:3.5mm;font-weight:600;font-size:12pt}
+.top svg{width:9mm;height:9mm}
+.mono{font-family:"Geist Mono","DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.06em;font-size:9.5pt;color:var(--muted)}
+h1{font-size:30pt;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin-bottom:4mm}
+.gold{background:linear-gradient(100deg,#b07d1c,#e3b85a 55%,#c8962f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:14.5pt;color:var(--muted);font-weight:500;margin-bottom:6mm}
+.intro{font-size:13.5pt;margin-bottom:8mm;padding-left:5mm;border-left:1.2mm solid var(--gold)}
+h2{font-size:17pt;font-weight:700;letter-spacing:-.01em;margin:9mm 0 3mm;display:flex;align-items:center;gap:3mm}
+h2 .num{flex:none;width:9mm;height:9mm;border-radius:50%;border:.7mm solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:12pt;color:#9a6e12}
+.lead{color:var(--muted);margin-bottom:3mm;font-size:12.5pt}
+ul{list-style:none}
+li{display:flex;gap:3.5mm;align-items:flex-start;padding:1.8mm 0;break-inside:avoid}
+li:before{content:"";flex:none;width:5mm;height:5mm;margin-top:1.3mm;border:.6mm solid var(--ink);border-radius:1mm;background:#fff}
+li.plain:before{display:none}
+.tpl{background:var(--ink);color:#f2f1ee;border-radius:2mm;padding:4mm 5mm;margin:3mm 0;break-inside:avoid}
+.tpl .mono{color:var(--gold2);display:block;margin-bottom:1.5mm}
+.tpl p{font-size:12.5pt}
+.note{background:var(--card);border:.4mm solid var(--line);border-radius:2mm;padding:4mm 5mm;margin:4mm 0;break-inside:avoid;font-size:12.5pt}
+table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:11.5pt;break-inside:avoid}
+th{font-family:"Geist Mono","DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:8.5pt;text-align:left;color:var(--muted);padding:2mm;border-bottom:.5mm solid var(--ink)}
+td{padding:2mm;border-bottom:.3mm solid var(--line);height:9mm;vertical-align:top}
+.cta{margin-top:10mm;background:var(--ink);color:var(--bg);border-radius:2mm;padding:6mm 7mm;break-inside:avoid}
+.cta b{display:block;font-size:17pt;margin-bottom:1.5mm}
+.cta a{color:var(--gold2);word-break:break-all}
+.small{font-size:10.5pt;color:var(--muted);margin-top:5mm}
+</style></head><body>
+<div class="page">
+<div class="top"><div class="l"><svg viewBox="0 0 64 64" fill="none"><path d="M14.0 19.4A22 22 0 1 1 10.3 35.8" stroke="#131316" stroke-width="5" stroke-linecap="round"/><path d="M10.2 10.6L11.7 22.7L23.5 19.9" stroke="#131316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 20v13l9 6" stroke="#c8962f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Fettle Automation Studio</div><div class="mono">@@KIND@@</div></div>
+@@BODY@@
+</div>
+</body></html>

@@ -1,0 +1,58 @@
+{
+ "kind": "Guide",
+ "title": "What to automate *first*",
+ "subtitle": "A guide for small businesses: how to choose, plus a list of jobs worth looking at.",
+ "intro": "Our reel showed five examples and said they were not a full list. This guide goes further: a way to choose your own starting point, a longer list drawn from the kinds of work we automate, and a grid to fill in.",
+ "sections": [
+  {
+   "heading": "Test any task with five questions",
+   "lead": "Tick every question that is true for the task. The more ticks, the better the first candidate.",
+   "items": [
+    "It repeats every week or more often.",
+    "It follows the same steps each time.",
+    "It means copying details from one tool into another.",
+    "A delay or a typing mistake costs you something.",
+    "A person can still approve the decisions."
+   ]
+  },
+  {
+   "heading": "Jobs worth looking at",
+   "lead": "In every case a person stays in charge of the decisions that need judgement.",
+   "plain": [
+    "**Operations:** new enquiries logged, assigned and acknowledged. Booking reminders, with cancelled slots offered to a waiting list. A daily status digest for the team. Stock re-orders raised when a threshold is reached, as a draft for you to approve.",
+    "**Invoicing:** invoice drafts from finished jobs, for a person to approve. Payment reminders before and after the due date. A weekly overdue summary.",
+    "**Marketing:** post drafts from your photos and notes. You approve every post before it is scheduled.",
+    "**Accounts overview:** a morning summary of takings and spend, sent by email.",
+    "**HR:** a new-starter checklist. Holiday requests approved by a manager, then logged. An expiry tracker for right-to-work checks and training renewals. Final responsibility for compliance stays with you.",
+    "**Payroll:** approved hours collected from rotas and timesheets. Overtime and holiday hours totalled for a person to check. Expense claims gathered with receipts attached."
+   ],
+   "note": "Fictional examples: a physiotherapy practice sends reminders 48 hours and 2 hours before each session. A café owner approves three draft posts a week from their phone."
+  },
+  {
+   "heading": "Fill in your own grid",
+   "lead": "List the tasks that take your team's time. Be rough with the estimates; you are only ranking them.",
+   "table": {
+    "cols": [
+     "Task",
+     "How often",
+     "Minutes each time",
+     "Who does it",
+     "What goes wrong if late",
+     "Person approves?"
+    ],
+    "rows": 7
+   }
+  },
+  {
+   "heading": "Your first step this week",
+   "items": [
+    "Pick the one task with the most ticks from the five questions.",
+    "Write down each step as it really happens, including the workarounds.",
+    "Note every tool or inbox it touches. If a tool has an API, or even an inbox, it can usually be connected.",
+    "Do one real example by hand while you write it down, so nothing is missed."
+   ],
+   "note": "If a task is not worth automating, it is fine to leave it alone."
+  }
+ ],
+ "closing": "Use this guide as a starting point, not a recommendation for your specific business."
+}

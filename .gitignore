@@ -5,3 +5,6 @@ node_modules/
 .reanimate/
 reels/**/soundtrack.wav
 reels/**/audio/*.wav
+reels/lead-magnets/*/doc.html
+reels/lead-magnets/*/preview-*.png
+reels/lead-magnets/_tests/

@@ -126,7 +126,7 @@ def main():
     cmd += ["-filter_complex", "".join(f"[{i}]" for i in range(len(frames))) + f"hstack={len(frames)}", os.path.join(folder, "contact-sheet.png")]
     subprocess.run(cmd, check=True); [os.remove(f) for f in frames]
     if kw not in reg:
-        reg[kw] = {"lead_magnet_id": asset, "reel": slug, "built": False}
+        reg[kw] = {"lead_magnet_id": asset, "reel": slug, "asset_ready": False, "dm_live": False}
         json.dump(reg, open(reg_path, "w"), indent=2); print("registered keyword", kw)
     print("done:", mp4)
 main()

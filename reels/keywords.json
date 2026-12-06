@@ -1,23 +1,27 @@
 {
-  "_note": "Comment-keyword registry. One keyword = one DM reply = one asset. A spec may reuse a keyword only with the SAME lead_magnet_id. make_reel.py enforces this and registers new keywords on a successful build. 'built' = the asset and DM reply actually exist.",
-  "INVOICE": {
-    "lead_magnet_id": "invoice-chaser-checklist",
-    "reel": "invoice-chaser",
-    "built": false
-  },
-  "ENQUIRY": {
-    "lead_magnet_id": "enquiry-steps",
-    "reel": "enquiry-reply",
-    "built": false
-  },
-  "FIVE": {
-    "lead_magnet_id": "five-things-list",
-    "reel": "five-things",
-    "built": false
-  },
-  "LEAD": {
-    "lead_magnet_id": "lead-response-checklist",
-    "reel": "lead-response",
-    "built": false
-  }
+ "_note": "Comment-keyword registry. One keyword = one DM reply = one asset. A spec may reuse a keyword only with the SAME lead_magnet_id. make_reel.py registers new keywords on a successful build. asset_ready = the PDF exists and passed lint (reels/lead-magnets/). dm_live = the PDF is hosted and the DM auto-reply is switched on. A reel may be posted only when dm_live is true.",
+ "INVOICE": {
+  "lead_magnet_id": "invoice-chaser-checklist",
+  "reel": "invoice-chaser",
+  "asset_ready": true,
+  "dm_live": false
+ },
+ "ENQUIRY": {
+  "lead_magnet_id": "enquiry-steps",
+  "reel": "enquiry-reply",
+  "asset_ready": true,
+  "dm_live": false
+ },
+ "FIVE": {
+  "lead_magnet_id": "five-things-list",
+  "reel": "five-things",
+  "asset_ready": true,
+  "dm_live": false
+ },
+ "LEAD": {
+  "lead_magnet_id": "lead-response-checklist",
+  "reel": "lead-response",
+  "asset_ready": true,
+  "dm_live": false
+ }
 }

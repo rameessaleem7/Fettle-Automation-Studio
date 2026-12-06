@@ -1,0 +1,58 @@
+{
+ "kind": "Self-audit",
+ "title": "Are you missing *enquiries?*",
+ "subtitle": "A fifteen-question self-audit of how your business handles new enquiries today.",
+ "intro": "Tick a box only if the statement is true today, not if you intend it to be. Be honest; nobody else sees this. The audit shows you where the gaps are. Our six-step guide shows you how to fix them.",
+ "sections": [
+  {
+   "heading": "Capture",
+   "items": [
+    "I can list every place an enquiry can reach us.",
+    "Every enquiry ends up in one place.",
+    "Enquiries from email and messages are logged as well as the website form."
+   ]
+  },
+  {
+   "heading": "Speed",
+   "items": [
+    "Every enquiry gets an acknowledgement, not only the ones we happen to spot.",
+    "The acknowledgement tells them what happens next.",
+    "We know our target reply time and can check whether we meet it."
+   ]
+  },
+  {
+   "heading": "Ownership",
+   "items": [
+    "Every enquiry has a named person.",
+    "Someone covers when that person is away.",
+    "Nobody has to ask who is dealing with an enquiry."
+   ]
+  },
+  {
+   "heading": "Follow-up",
+   "items": [
+    "If nobody replies, a reminder is triggered.",
+    "We chase quotes we have sent.",
+    "We can tell which enquiries are waiting on us and which are waiting on the customer."
+   ]
+  },
+  {
+   "heading": "Review",
+   "items": [
+    "We record the outcome of every enquiry.",
+    "We look at the open list every week.",
+    "We know where our enquiries come from."
+   ]
+  },
+  {
+   "heading": "How to read your ticks",
+   "plain": [
+    "Every unticked box is a gap. There is no pass mark and the number of ticks is not a benchmark.",
+    "Start with the earliest unticked box in the list, because the later steps depend on the earlier ones.",
+    "Pick one gap, fix it and run the audit again in a month."
+   ],
+   "note": "Fictional example: a home-improvement firm found that enquiries sent by message were never logged. Fixing that one gap came before everything else."
+  }
+ ],
+ "closing": "A person should stay in charge of every decision that needs judgement."
+}

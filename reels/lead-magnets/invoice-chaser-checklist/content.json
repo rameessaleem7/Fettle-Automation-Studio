@@ -1,0 +1,75 @@
+{
+ "kind": "Checklist",
+ "title": "The invoice chasing *checklist*",
+ "subtitle": "A set-up list for automatic payment reminders, with a person still in charge.",
+ "intro": "Work through this before you automate invoice chasing. Tick each box once you have decided it. The examples are fictional; adapt them to your own business.",
+ "sections": [
+  {
+   "heading": "Map how invoices work today",
+   "items": [
+    "Write down where an invoice starts: a signed-off job, a booking or a sale.",
+    "Note who drafts it, who approves it and who sends it.",
+    "Check the due date is clearly shown on every invoice.",
+    "Choose one place where you record that an invoice is paid, and use only that.",
+    "Decide who checks that the money has actually arrived."
+   ]
+  },
+  {
+   "heading": "Choose your reminder rhythm",
+   "lead": "Fictional example: a cleaning company reminds clients three days before the due date and seven days after it. Choose timings that suit your customers.",
+   "items": [
+    "Do you want a heads-up before the due date? How many days before?",
+    "Do you send anything on the due date itself?",
+    "How many days after the due date does the first reminder go? The second?",
+    "After how long does a person phone instead of sending another message?"
+   ]
+  },
+  {
+   "heading": "Write the messages",
+   "items": [
+    "Say what it is: invoice number, amount and due date.",
+    "Say how to pay and who to contact.",
+    "Start polite and get firmer later. Use plain words and no threats.",
+    "Add a line for anyone who has already paid."
+   ],
+   "templates": [
+    {
+     "label": "Before the due date (template)",
+     "text": "Hi [Name], a quick reminder that invoice [number] for [amount] is due on [date]. You can pay by [method]. If you have any questions, just reply to this message. Thank you."
+    },
+    {
+     "label": "After the due date (template)",
+     "text": "Hi [Name], invoice [number] for [amount] was due on [date] and we have not yet seen payment. Could you let us know when to expect it? If you have already paid, please ignore this message. Thank you."
+    }
+   ]
+  },
+  {
+   "heading": "Set the stop rules",
+   "items": [
+    "Reminders stop as soon as the invoice is marked as paid.",
+    "If an invoice is disputed, reminders pause and a person takes over.",
+    "For important or sensitive customers, a person decides whether a reminder goes out.",
+    "Decide who is told if a reminder fails to send."
+   ]
+  },
+  {
+   "heading": "Keep a person in charge",
+   "items": [
+    "A person approves each invoice draft before it is sent.",
+    "A named person reads the weekly overdue summary.",
+    "Agree what happens at each stage: reminder, phone call, decision."
+   ]
+  },
+  {
+   "heading": "Test before you switch it on",
+   "items": [
+    "Run a dummy invoice through from start to finish.",
+    "Check names, email addresses and amounts are correct in your records.",
+    "Read the reminder wording on your own phone.",
+    "Run it alongside your normal process for a short while before you rely on it."
+   ],
+   "note": "Rules on invoice content, late-payment charges and customer messaging can change. Check current guidance from HMRC and the Information Commissioner's Office before you finalise anything."
+  }
+ ],
+ "closing": "This checklist is general guidance, not legal or financial advice."
+}

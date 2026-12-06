@@ -1,0 +1,83 @@
+{
+ "kind": "Step-by-step guide",
+ "title": "New enquiry: the *six steps*",
+ "subtitle": "A set-up sequence so every enquiry is logged, acknowledged and owned by a named person.",
+ "intro": "Follow the steps in order. Each has something to decide and something to check. The example is a fictional home-improvement firm. If you want to test where you stand first, use our self-audit instead.",
+ "sections": [
+  {
+   "heading": "Capture",
+   "lead": "Decide",
+   "items": [
+    "List every place an enquiry can reach you: website form, email, messages, phone notes.",
+    "Choose the two you will connect first."
+   ],
+   "plain": [
+    "Check: send a test enquiry from each place you chose."
+   ]
+  },
+  {
+   "heading": "Log",
+   "lead": "Decide",
+   "items": [
+    "Pick one place where every enquiry is recorded. A spreadsheet is fine to begin with.",
+    "Choose the fields: name, contact details, what they asked, where it came from, date and time, status and owner."
+   ],
+   "plain": [
+    "Check: no enquiry lives only in someone's inbox."
+   ]
+  },
+  {
+   "heading": "Acknowledge",
+   "lead": "Decide. Fictional example: the firm acknowledges every website enquiry within a minute.",
+   "items": [
+    "Write the first message: thank them, say what happens next and when a person will reply.",
+    "Choose a response time you can really keep.",
+    "Write an out-of-hours version."
+   ],
+   "templates": [
+    {
+     "label": "Acknowledgement (template)",
+     "text": "Hi [Name], thanks for getting in touch about [subject]. We have your message and [owner name] will reply by [time]. If it is urgent, call us on [number]."
+    }
+   ],
+   "plain": [
+    "Check: read the message on your phone. Does it sound like you?"
+   ]
+  },
+  {
+   "heading": "Assign",
+   "lead": "Decide",
+   "items": [
+    "Choose how an enquiry gets an owner: by service, by area or by who has capacity.",
+    "Name who covers when the owner is away."
+   ],
+   "plain": [
+    "Check: nothing sits unassigned."
+   ]
+  },
+  {
+   "heading": "Remind",
+   "lead": "Decide",
+   "items": [
+    "Choose how long before the owner is reminded if nobody has replied.",
+    "Choose who is told if that reminder is ignored."
+   ],
+   "plain": [
+    "Check: reminders stop once someone replies."
+   ]
+  },
+  {
+   "heading": "Close",
+   "lead": "Decide",
+   "items": [
+    "List the outcomes you will record: won, lost, not suitable, no reply.",
+    "Pick a time each week to look at what is still open."
+   ],
+   "plain": [
+    "Check: you can see at a glance what is open."
+   ],
+   "note": "A person stays in charge. The workflow logs, acknowledges and reminds. People reply, quote and make the decisions."
+  }
+ ],
+ "closing": "Use this as a starting point and adapt it to your own business."
+}
