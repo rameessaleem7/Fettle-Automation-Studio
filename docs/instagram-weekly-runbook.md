@@ -44,21 +44,17 @@ Rules: pick one format and one topic per reel; do not repeat the same format two
 Topic bank (all grounded in the live site's services): lead response, invoicing and chasing, booking reminders and waiting list, content assistant (approve-before-post), accounts overview, HR/leaver checklist, stock re-orders.
 
 ## 6. Step 3 - Produce (Wednesday-Thursday)
-Everything is in `reels/`:
-- `reels/_tools/build_html.py`: shared template and helpers (reads the style from `reels/invoice-chaser/reel.html`).
-- `reels/_tools/reel2.py`, `reel3.py`: examples of a script as code (scenes, timings, text).
-- `reels/_tools/synth.py`, `make_all.py`: synthesised music bed and sounds. Simple, not professional.
-- `reels/_tools/render.js`: renders to MP4 (1080x1920, 24 fps, H.264 + AAC).
-To make a new reel: copy `reel3.py` to `reelN.py`, edit text and timings, add its audio entry in `make_all.py`, then:
+Use the skill **`fettle-reel-from-reference`** (`.claude/skills/fettle-reel-from-reference/SKILL.md`): paste a reference and say "I need one reel like this". It writes a brief and a `spec.json`, waits for your approval of the script, then runs:
 ```bash
-python3 reels/_tools/reelN.py
-python3 reels/_tools/make_all.py
-NODE_PATH=$(npm root -g) node reels/_tools/render.js <folder> <seconds>
+python3 reels/_tools/make_reel.py reels/<slug>/spec.json
 ```
-Needs: Node, Playwright with Chromium, ffmpeg, Python 3 with numpy. All were present in this session's container.
-**Better audio:** record your own voiceover, or use Instagram's licensed music at posting time. A generated voice via Composio is possible but may cost money - ask first.
-**Content rules (standing rules for all Fettle posts):** never invent facts, results, client names, testimonials or statistics; no pricing or cost claims; examples clearly fictional; British spelling; CTA wording "Book a 30-minute Hourback call" (a "workflow audit" is a longer engagement, not the CTA); show the human approval step where relevant; only Google Sheets, n8n and Slack logos; no examples that may breach platform terms.
-**Check before approving:** watch the whole video with sound on a phone; read every on-screen word; check each claim against the live site.
+That one command builds the page, music and sounds, runs the automated checks (overflow, text size, brand lint, keyword collisions), renders the MP4 and makes a contact sheet. Duration and sound cues come from the spec.
+- **Brand and content rules live in `reels/BRAND.md`** (single source of truth). Do not copy them elsewhere.
+- **Comment keywords** are tracked in `reels/keywords.json`: one keyword, one DM reply, one asset.
+- The earlier hand-written builders (`reel2.py`, `reel3.py`) and `render.js` still work for Reels 1-3 but new reels should use the spec flow.
+- Needs: Node with Playwright and Chromium, ffmpeg, Python 3 with numpy. Geist fonts are vendored in `reels/_tools/fonts/` (SIL Open Font License).
+- Audio is a simple synthesised bed; you can post silent and add licensed music in Instagram, or record your own voiceover. Review audio yourself: it has not been listened to by the builder.
+- Check before approving: watch the whole video with sound on a phone; read every on-screen word; check each claim against the live site.
 
 ## 7. Step 4 - Approve and publish (Friday)
 - Manual first: upload the MP4 in the Instagram app, add caption, hashtags and the booking link in bio, publish or schedule.

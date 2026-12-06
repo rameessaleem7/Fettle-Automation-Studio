@@ -12,4 +12,4 @@
 
 **Fettle mapping:** Services > Lead response and follow-up (live site, 2026-12-05): enquiry arrives, logged, acknowledged, assigned to a person, reminders, closed. Example business is the site's own fictional home-improvement firm; "within a minute" is the site's example timing.
 
-**Keyword:** ENQUIRY. **Lead magnet:** an "enquiry response checklist". BLOCKER: this asset and the DM reply do not exist yet.
+**Keyword:** LEAD (ENQUIRY is already used by Reel 2). **Lead magnet:** a "lead-response checklist". BLOCKER: this asset and the DM reply do not exist yet.

@@ -1,0 +1,23 @@
+{
+  "_note": "Comment-keyword registry. One keyword = one DM reply = one asset. A spec may reuse a keyword only with the SAME lead_magnet_id. make_reel.py enforces this and registers new keywords on a successful build. 'built' = the asset and DM reply actually exist.",
+  "INVOICE": {
+    "lead_magnet_id": "invoice-chaser-checklist",
+    "reel": "invoice-chaser",
+    "built": false
+  },
+  "ENQUIRY": {
+    "lead_magnet_id": "enquiry-steps",
+    "reel": "enquiry-reply",
+    "built": false
+  },
+  "FIVE": {
+    "lead_magnet_id": "five-things-list",
+    "reel": "five-things",
+    "built": false
+  },
+  "LEAD": {
+    "lead_magnet_id": "lead-response-checklist",
+    "reel": "lead-response",
+    "built": false
+  }
+}

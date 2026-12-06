@@ -96,6 +96,12 @@ def main():
     spec_path = os.path.abspath(sys.argv[1]); render = "--no-render" not in sys.argv
     spec = json.load(open(spec_path)); folder = os.path.dirname(spec_path); slug = os.path.basename(folder)
     assert spec["scenes"][-1]["type"] == "cta", "last scene must be cta"
+    # keyword registry: one keyword = one asset
+    reg_path = os.path.join(HERE, "..", "keywords.json"); reg = json.load(open(reg_path))
+    kw = spec.get("keyword", "").upper(); asset = spec.get("lead_magnet_id")
+    if not kw or not asset: raise SystemExit("spec needs 'keyword' and 'lead_magnet_id'")
+    if kw in reg and kw != "_NOTE" and reg[kw]["lead_magnet_id"] != asset:
+        raise SystemExit(f"KEYWORD COLLISION: '{kw}' already maps to '{reg[kw]['lead_magnet_id']}' (reel {reg[kw]['reel']}). Use a new keyword or the same lead_magnet_id.")
     b, T = build(spec)
     tpl = open(os.path.join(HERE, "engine_template.html")).read()
     page = (tpl.replace("@@TITLE@@", html.escape(spec.get("title", slug))).replace("@@BODY@@", "\n".join(b.out))
@@ -119,5 +125,8 @@ def main():
     cmd = ["ffmpeg","-v","error","-y"]; [cmd.extend(["-i",f]) for f in frames]
     cmd += ["-filter_complex", "".join(f"[{i}]" for i in range(len(frames))) + f"hstack={len(frames)}", os.path.join(folder, "contact-sheet.png")]
     subprocess.run(cmd, check=True); [os.remove(f) for f in frames]
+    if kw not in reg:
+        reg[kw] = {"lead_magnet_id": asset, "reel": slug, "built": False}
+        json.dump(reg, open(reg_path, "w"), indent=2); print("registered keyword", kw)
     print("done:", mp4)
 main()

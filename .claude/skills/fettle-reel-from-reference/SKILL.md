@@ -13,11 +13,11 @@ Turn one pasted reference into one finished Fettle reel. Nothing is published; t
 
 ## The chain
 1. **Intake.** Classify what was pasted.
-   - Instagram reel link: read it with the Firecrawl connector, `scrapecreators` capability `instagram/post` (caption, views, likes, comments, duration, owner). TikTok link: `scrapecreators` `tiktok/video`.
+   - Instagram reel link: call `alexandria_library_read` with `calls: [{"provider":"scrapecreators","capability":"instagram/post","options":{"url":"<reel url>"}}]` (returns caption, views, likes, comments, duration, owner). TikTok link: same tool, capability `tiktok/video`.
    - Text, caption, article or screenshot: read it directly.
    - Transcripts are NOT available. If the video content cannot be seen, ask the user to describe or paste the beats. Never invent what a video shows.
 2. **Extract structure only.** Hook shape, order of beats, call-to-action type. Record the reference's stats as "scraper values, unverified". Do not reuse wording, product names, footage or claims.
-3. **Map to Fettle.** Pick one real service from the live site (lead response, invoicing and chasing, booking reminders, content assistant, accounts overview, and so on). Use the site's own fictional example business. Reject ideas that rely on cost claims, outbound mass messaging, or anything breaching a platform's terms.
+3. **Map to Fettle.** Pick one real service from the live site (lead response, invoicing and chasing, booking reminders, content assistant, accounts overview, and so on). Use the site's own fictional example business. Reject ideas that rely on cost claims, outbound mass messaging, or anything breaching a platform's terms. Read `reels/keywords.json` and pick a comment keyword that is not taken (one keyword = one DM reply = one asset); give the spec a `lead_magnet_id`. The builder refuses a keyword that already maps to a different asset.
 4. **Brief and script, then STOP for approval.** Create `reels/<slug>/brief.md` (reference URL, structure extracted, what was deliberately not copied, service mapping, keyword and lead magnet) and `reels/<slug>/spec.json`. Show the user the hook, the beats and the comment keyword. Wait for a yes, unless they said "just make it".
 5. **Build.** `python3 reels/_tools/make_reel.py reels/<slug>/spec.json`. It builds the page, music and sounds, runs the checks, renders the MP4 and a contact sheet. If checks fail, fix the SPEC (shorter text, fewer items). Never weaken `check.js`.
 6. **Look at it.** Open `reels/<slug>/contact-sheet.png` yourself. Automated checks missed stray `*` characters once; your eyes are part of the check.
@@ -29,6 +29,7 @@ Turn one pasted reference into one finished Fettle reel. Nothing is published; t
   "title": "Fettle reel: <name>",
   "keyword": "ENQUIRY",
   "lead_magnet": "the checklist",
+  "lead_magnet_id": "enquiry-response-checklist",
   "scenes": [
     {"type": "hook", "lines": ["We built a workflow", "whose only job is", "*never missing an enquiry.*"], "sub": "optional line"},
     {"type": "steps", "title": "What *happens* next", "label": "Example: a fictional ...", "items": [{"title": "...", "desc": "...", "approve": false, "cue": "chime"}], "note": "optional"},
@@ -45,7 +46,7 @@ Turn one pasted reference into one finished Fettle reel. Nothing is published; t
 - The CTA text (**Book a 30-minute Hourback call**), `@fettle_automation` and the "Illustrative example" tag are fixed by the builder.
 
 ## What the automated checks do
-Scene content taller than its box, text outside the safe area, overlapping text, text under 28px, Geist not loaded, stray markup characters, missing required text, prices, "free", guarantees, "100%", unapproved brand names, placeholder text. Warnings (US spellings, numbers on screen) need a human decision.
+Keyword collisions (builder), scene content taller than its box, text outside the safe area (kept above y=1560 as a conservative margin for Instagram's caption area; Meta's exact figures not verified), overlapping text, text under 28px, Geist not loaded, stray markup characters, missing required text, prices, "free" (but "free up" and "hands-free" are allowed), guarantees, "100%", unapproved brand names, placeholder text. Warnings (US spellings, numbers on screen) need a human decision.
 
 ## Delivery report must include
 - Where the files are, and the reference URL used.

@@ -19,7 +19,7 @@ const {chromium}=require('playwright');const path=require('path');
    for(const e of texts){
     const cs=getComputedStyle(e),r=e.getBoundingClientRect(),label=(e.textContent||'').trim().slice(0,40);
     if(parseFloat(cs.fontSize)<28)out.push(`font ${cs.fontSize} under 28px: "${label}"`);
-    if(r.left<0||r.right>1080||r.bottom>1640)out.push(`outside safe area: "${label}" (${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)})`);
+    if(r.left<0||r.right>1080||r.bottom>1560)out.push(`outside safe area: "${label}" (${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)})`);
     if(e.scrollWidth>e.clientWidth+2&&cs.display!=='inline')out.push(`horizontal overflow: "${label}"`);
     rects.push({e,r,label});
    }
@@ -35,10 +35,10 @@ const {chromium}=require('playwright');const path=require('path');
  const text=await p.evaluate(()=>document.body.innerText.replace(/\s+/g,' '));
  const must=['Book a 30-minute Hourback call','Illustrative example'];
  must.forEach(m=>{if(!text.toLowerCase().includes(m.toLowerCase()))errors.push(`missing required text: "${m}"`)});
- const bad=[[/[£$€]\s?\d/,'price/currency figure'],[/\b(free|cheap|discount|per month|per year)\b/i,'pricing/cost wording'],[/guarantee/i,'guarantee claim'],[/\b100\s?%/,'100% claim'],
+ const bad=[[/[£$€]\s?\d/,'price/currency figure'],[/(?<!hands-)\bfree\b(?! up)|\b(cheap|discount|per month|per year)\b/i,'pricing/cost wording ("free up" and "hands-free" are allowed)'],[/guarantee/i,'guarantee claim'],[/\b100\s?%/,'100% claim'],
   [/whatsapp|openai|chatgpt|linkedin|zapier|claude|gemini|facebook|tiktok/i,'unapproved brand name'],
   [/\b(organi[zs]e|color|center|analy[zs]e|customi[zs]e|favorite|behavior|optimi[zs]e)\b/i,'possible US spelling (check British form)'],[/lorem|ipsum|placeholder|todo|\[x\]/i,'placeholder text'],[/[*`#]|\\s_|_\\s|&amp;|&lt;|&gt;|<\/?[a-z]/i,'stray markup characters on screen']];
- for(const [re,label] of bad){const m=text.match(re);if(m){ (label.startsWith('possible')?warnings:errors).push(`${label}: "${m[0]}"`)}}
+ for(const [re,label] of bad){const g=new RegExp(re.source,re.flags.replace('g','')+'g');const ms=[...new Set([...text.matchAll(g)].map(m=>m[0]))];for(const m of ms){(label.startsWith('possible')?warnings:errors).push(`${label}: "${m}"`)}}
  const nums=[...new Set((text.match(/\b\d[\d,.]*\b/g)||[]))];
  if(nums.length)warnings.push('numbers on screen - confirm each is illustrative or sourced: '+nums.join(', '));
  await b.close();
