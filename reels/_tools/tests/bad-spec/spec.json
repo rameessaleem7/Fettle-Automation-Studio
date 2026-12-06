@@ -1,0 +1,14 @@
+{
+  "title": "BAD SPEC (must fail checks)",
+  "keyword": "FREE",
+  "lead_magnet": "the checklist",
+  "scenes": [
+    {"type": "hook", "lines": ["We built a workflow that works with WhatsApp and OpenAI for just £99 a month and is 100% guaranteed to organize your admin"]},
+    {"type": "steps", "title": "An extremely long title that keeps going and going well beyond what any sensible headline should ever contain on a phone screen",
+     "items": [
+       {"title": "One", "desc": "d"}, {"title": "Two", "desc": "d"}, {"title": "Three", "desc": "d"},
+       {"title": "Four", "desc": "d"}, {"title": "Five", "desc": "d"}, {"title": "Six", "desc": "d"}, {"title": "Seven", "desc": "d"}
+     ]},
+    {"type": "cta"}
+  ]
+}

@@ -1,10 +1,9 @@
 import re,sys,os
 HERE=os.path.dirname(os.path.abspath(__file__))
-SRC=os.path.join(HERE,'..','invoice-chaser','reel.html')
-src=open(SRC).read()
-head=src[:src.index('<div id="stage">')]
-tail=src[src.index('<script>'):]
-brand=src[src.index('<!-- brand header (always) -->'):src.index('<!-- S0')]
+_t=open(os.path.join(HERE,'legacy_template.html')).read()
+head=_t[:_t.index('@@BRAND@@')]
+tail=_t[_t.index('<script>'):]
+brand=open(os.path.join(HERE,'legacy_brand.html')).read()
 
 def el(cls,tin,tout,style,inner,extra=''):
     o=f' data-out="{tout}"' if tout else ''

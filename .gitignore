@@ -3,3 +3,5 @@ __pycache__/
 node_modules/
 .claude/skills/reanimate/scripts/node_modules/
 .reanimate/
+reels/**/soundtrack.wav
+reels/**/audio/*.wav

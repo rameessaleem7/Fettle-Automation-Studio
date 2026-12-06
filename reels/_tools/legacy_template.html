@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Fettle reel: invoice chaser</title>
+<style>
+:root{
+  --bg:#DDDCD8; --ink:#131316; --muted:#646364; --card:#E9E8E4; --line:#C9C8C5;
+  --gold:#c8962f; --gold2:#e3b85a; --panel:#131316; --panel2:#1d1d22;
+  --green:#3f8f5f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden;
+  font-family:"Inter","Geist",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:
+   linear-gradient(var(--line) 1px,transparent 1px) 0 0/ 120px 120px,
+   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/ 120px 120px,
+   var(--bg);}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 15%,rgba(200,150,47,.16),transparent 70%),radial-gradient(800px 700px at 10% 90%,rgba(255,255,255,.5),transparent 70%)}
+.mono{font-family:"DejaVu Sans Mono","Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.abs{position:absolute}
+.el{opacity:0;will-change:opacity,transform}
+.gold{background:linear-gradient(100deg,#b07d1c,#e3b85a 55%,#c8962f);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* brand header */
+#brand{left:72px;top:210px;display:flex;align-items:center;gap:18px;opacity:1}
+#brand svg{width:56px;height:56px}
+#brand span{font-size:30px;font-weight:600;letter-spacing:.02em}
+#tag{right:72px;top:222px;font-size:26px;color:var(--muted)}
+/* headline */
+.h{left:72px;width:936px;font-weight:700;letter-spacing:-.025em;line-height:1.04}
+.h1{font-size:104px}
+.h2{font-size:84px}
+.sub{left:72px;width:936px;font-size:40px;line-height:1.3;color:var(--muted);font-weight:500}
+/* cards */
+.card{background:var(--card);border:2px solid var(--line);box-shadow:0 30px 60px -36px rgba(74,64,44,.5), inset 0 1px 0 rgba(255,255,255,.9);border-radius:6px}
+.panel{background:var(--panel);color:#f2f1ee;border-radius:6px;border:1px solid #2a2a30;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.node{left:96px;width:888px;height:132px;display:flex;align-items:center;gap:28px;padding:0 36px}
+.node .n{width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:var(--gold2)}
+.node .t{font-size:42px;font-weight:600}
+.node .d{font-size:30px;color:#a9a8a4;margin-top:4px}
+.link{left:160px;width:4px;background:linear-gradient(var(--gold),transparent)}
+.btn{background:var(--gold);color:#131316;font-weight:700;font-size:34px;padding:18px 34px;border-radius:4px}
+.pill{font-size:32px;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid var(--line);background:var(--card)}
+.chip{font-size:36px;font-weight:700;padding:14px 30px;border-radius:4px}
+.sms{background:#f5f4f1;border:2px solid var(--line);border-radius:28px;padding:34px 38px;font-size:38px;line-height:1.35;box-shadow:0 30px 60px -40px rgba(74,64,44,.5)}
+.cta{background:var(--ink);color:var(--bg);font-weight:700;font-size:44px;padding:30px 44px;border-radius:2px;text-align:center;line-height:1.2}
+#bar{left:0;bottom:0;height:10px;width:0;background:linear-gradient(90deg,#b07d1c,#e3b85a);opacity:1}
+.x{color:#8a898a}
+.side{width:468px;height:680px;padding:40px 36px}
+.side h4{font-size:30px;margin-bottom:30px}
+.side li{list-style:none;font-size:40px;font-weight:600;line-height:1.2;margin-bottom:34px}
+</style>
+</head>
+<body>
+@@BRAND@@
+@@TAIL@@<script>
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-x,3);
+const els=[...document.querySelectorAll('.el')];
+const TOTAL=43;
+window.render=function(t){
+  for(const e of els){
+    const tin=parseFloat(e.dataset.in), tout=e.dataset.out?parseFloat(e.dataset.out):1e9;
+    let o=ease(clamp((t-tin)/0.5,0,1));
+    if(t>tout) o*=1-clamp((t-tout)/0.35,0,1);
+    const y=(1-ease(clamp((t-tin)/0.5,0,1)))*28;
+    let tf=`translateY(${y}px)`;
+    if(e.dataset.grow){const [a,b]=e.dataset.grow.split(',').map(parseFloat);tf+=` scaleX(${ease(clamp((t-a)/(b-a),0,1))})`}
+    e.style.opacity=o; e.style.transform=tf;
+  }
+  document.getElementById('bar').style.width=(clamp(t/TOTAL,0,1)*1080)+'px';
+};
+render(0);
+</script>
+</body>
+</html>

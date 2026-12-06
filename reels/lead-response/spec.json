@@ -1,0 +1,21 @@
+{
+  "title": "Fettle reel: lead response",
+  "keyword": "ENQUIRY",
+  "lead_magnet": "the checklist",
+  "scenes": [
+    {"type": "hook", "lines": ["We built a workflow", "whose only job is", "*never missing an enquiry.*"], "sub": "So nobody is left waiting for a reply."},
+    {"type": "steps", "title": "What *happens* next", "label": "Example: a fictional home-improvement firm",
+     "items": [
+       {"title": "An enquiry arrives", "desc": "From your form, email or messaging"},
+       {"title": "It is logged", "desc": "No typing it in twice"},
+       {"title": "Acknowledged straight away", "desc": "Example: within a minute"},
+       {"title": "Assigned to a named person", "desc": "A person stays in charge"},
+       {"title": "Reminders until someone replies", "desc": "Then it is closed"}
+     ]},
+    {"type": "beforeafter", "title": "Before and *after.*",
+     "before": ["Replied to tomorrow", "Typed in by hand", "Easy to forget"],
+     "after": ["Acknowledged straight away", "Logged for you", "Assigned to a person"]},
+    {"type": "tagline", "lines": ["Never miss", "*an enquiry.*"], "sub": "A person stays in charge of every decision."},
+    {"type": "cta"}
+  ]
+}
