@@ -13,6 +13,24 @@ Written 2026-12-08. Nothing here has been run. Items marked VERIFY are my unders
 - Not yet done on any row: mailbox test, TPS/CTPS check, any outreach (stage dates are empty).
 - Size fit is unconfirmed for Christies Care (also works in Jersey and South Africa) and Shaftesbury House (large group, probably too big).
 
+## 1a. Target geography (updated 2026-12-08)
+
+Priority 1, Essex (main target). Work through in this order, finishing a town's validated list before opening the next:
+1. Chelmsford, Brentwood (named by you).
+2. Colchester, Southend-on-Sea, Basildon, Braintree/Witham, Harlow, Maldon, Billericay.
+3. Other towns once the first two tiers hold up: Clacton, Rayleigh/Wickford, Epping/Loughton, Saffron Walden, Grays/Thurrock. (Southend and Thurrock are separate councils but are Essex in everyday terms; confirm you want them in.)
+
+Priority 2, Norfolk (smaller share): Norwich first, then King's Lynn, Great Yarmouth and Thetford only if Norwich performs. Suggested split: about 80% Essex, 20% Norfolk, until you have reply data.
+
+Fit of the existing 15 leads (UK phone area codes are a weak guide, so check each address):
+- Probably in the new focus: Dedham Dental (01206, Colchester area, Essex) and Eden Brook Home Care (01245, Chelmsford area).
+- Suffolk, so outside the new focus: most of the rest (01473 Ipswich, 01284 Bury St Edmunds, 01728, 01379, 01787). Keep them as a separate "Suffolk, parked" batch rather than deleting them.
+
+How this changes sourcing:
+- Run every source by town: Google Maps or CQC search by town and industry, then match the Companies House registered address to the target postcodes (CM Chelmsford, CM13-14 Brentwood, CO Colchester, SS Southend/Basildon, NR Norwich; CM also covers Harlow, Braintree and Maldon). VERIFY the postcode areas on the Royal Mail finder.
+- Add `town`, `county` and `postcode` columns to the lead sheet so reply rates can be compared by town.
+- Within Essex, compare industries before spreading wider: care and dental have a regulator register (CQC, GDC), which makes them the cheapest to validate.
+
 ## 2. What "right lead" means (written down, so every lead is scored the same way)
 
 Hard gates (fail any one and the lead is not contacted):
@@ -99,7 +117,7 @@ My understanding, VERIFY with the ICO or a solicitor:
 
 1. Days 1-2: resolve the list's open items (company numbers, operators, roles, size). Run the TPS/CTPS check on the phone numbers you may call.
 2. Days 2-3: run the Scavio free-credit test and a CQC pull for the same area.
-3. Days 3-5: grow the care list to about 50 validated and scored leads. Use the other industries only for tests.
+3. Days 3-5: grow the list to about 50 validated and scored leads, starting with Chelmsford and Brentwood, then Colchester and Southend, then a Norwich batch of about 10. Care first; use the other industries only for tests.
 4. Days 5-7: send the first batch of stage 1 drafts, reviewed by hand.
 5. Days 8-10: follow-ups, then review replies and cost per validated lead.
 
