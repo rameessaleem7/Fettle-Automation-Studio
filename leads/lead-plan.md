@@ -1,0 +1,110 @@
+# Fettle: plan to get the right leads
+
+Written 2026-12-08. Nothing here has been run. Items marked VERIFY are my understanding and need checking before you rely on them.
+
+## 1. What the pilot list shows (15 leads, `pilot-leads-suffolk-2026-12.csv`, kept as supplied)
+
+- 12 of 15 are Care. 1 dentist, 1 physio, 1 solicitor. Tier A: 6. Tier B: 9.
+- Almost all are Ipswich/Suffolk (01473, 01284, 01728, 01379) plus a few Essex. That is useful: one industry in one area makes reply comparison clean.
+- 9 of 15 have a named contact. 6 do not.
+- 2 have no email (Safe and Sound, Shaftesbury House). Wayman & Long is marked "Do not cold email" (partnership).
+- 3 have no company number: PentaCare, Primary Home Care, Shaftesbury House. TrueArk's number came from third-party sites.
+- Duplicate account: Spring Lodge and Kingsley Home Care Diss share company number 06499955. Contact the Kingsley group once.
+- Not yet done on any row: mailbox test, TPS/CTPS check, any outreach (stage dates are empty).
+- Size fit is unconfirmed for Christies Care (also works in Jersey and South Africa) and Shaftesbury House (large group, probably too big).
+
+## 2. What "right lead" means (written down, so every lead is scored the same way)
+
+Hard gates (fail any one and the lead is not contacted):
+1. UK, in one of the 10 industries.
+2. Legal entity confirmed on Companies House (or the regulator's register for partnerships).
+3. Lawful contact route confirmed (see section 5).
+4. Not already on the list (dedupe on company number, then on website domain).
+5. Not on the opt-out/suppression list.
+
+Score (0-2 each, total 0-10), used to set Tier A/B:
+- Owner-run or small (roughly under 50 staff; confirm from the website or Companies House accounts).
+- Named decision maker found and role confirmed.
+- Visible manual-process sign (contact form only, no online booking, paper forms, "call to arrange").
+- Reachable (published email or phone that answered).
+- Local to the pilot area.
+
+Tier A means score 8 or more and all gates passed. Tier B means 5 to 7. Below 5, drop.
+
+## 3. Where each piece of data comes from
+
+| Need | Source | Status |
+|---|---|---|
+| Company existence, type, number, officers, accounts size | Companies House (free public data/API) | VERIFY terms and rate limits |
+| Care provider list, operator, registered manager | CQC register | VERIFY it lists the manager name and allows reuse |
+| Find more businesses by town and industry | Scavio (Google Maps) or Firecrawl/TinyFish | Untested, see section 4 |
+| Visible manual-process signs | Scavio Google search or Firecrawl scrape of the site | Untested |
+| Named owner or director | Companies House officers plus the website team page | Manual check on a sample |
+| Email | Published address first. Paid lookup only if no published route | Paid lookup not trialled |
+| Phone screening | TPS/CTPS register | Needed before any call |
+
+## 4. Where Scavio fits
+
+What I read on scavio.dev:
+- It is a scraper API returning structured JSON from Google, Google Maps, LinkedIn, Instagram, Yelp, Indeed and others.
+- It has an MCP server and an n8n integration.
+- Pricing shown: 50 free credits on signup, no card; Hobby $15/month for 3,000 credits; Project $30/month for 10,000. Pay-as-you-go is $0.01 per credit with a 2,500 minimum. The page says 1 credit per request. Check per-endpoint costs, because the page may simplify.
+
+My view of its use for you:
+- Good fit: discovery (Google Maps by industry and town) and cheap, repeatable site checks.
+- Not a fit: verified emails or owner contact details. It returns what platforms show publicly, so it does not replace Companies House or the TPS/CTPS check.
+- LinkedIn through a scraper may breach LinkedIn's terms and creates personal-data duties. VERIFY before using it, and prefer the company website and Companies House for names.
+- I have not signed up or called it. Not run, not verified.
+
+Test before paying (uses the 50 free credits only):
+1. Ten Google Maps searches for "domiciliary care Ipswich" (and neighbouring towns). Keep the results only if they give name, website and phone.
+2. Compare the results against your 12 care rows. If it finds most of them, sourcing works. If it finds few, use CQC as the primary source.
+3. Record credits used per useful new lead.
+
+## 5. Compliance gate (before any message)
+
+My understanding, VERIFY with the ICO or a solicitor:
+- Email to a limited company may be allowed on a legitimate-interests basis with sender identity and an easy opt-out. Sole traders and some partnerships are treated as individuals and need consent.
+- Calls to numbers need TPS/CTPS screening. Your sheet already shows this as not done.
+- Generic role inboxes such as info@ are usually company addresses, but check each against the entity type.
+- WhatsApp and DMs: no permission recorded in any row. Treat as off until checked.
+- Keep a suppression list and honour opt-outs on the day received.
+
+## 6. Pipeline, in order, with a stop point at each stage
+
+1. **Source**: CQC and Google Maps results into a "raw" tab. Do no outreach from raw.
+2. **Validate**: Companies House number and status, entity type, domain, duplicates. Flag anything unconfirmed.
+3. **Qualify**: score each lead, set the tier, record the evidence link and date.
+4. **Contact route**: email, phone or form. Apply the compliance gate. Mark "Do not cold email" where needed, as you already do.
+5. **Draft**: one short message plus the matching 2-slide deck, as a Gmail draft. Review each draft before sending.
+6. **Send, then follow up**: stage 1, stage 2, stage 3 dates. Stop after the third.
+7. **Log**: reply, outcome, next action, opt-out. Update weekly.
+
+## 7. Automation, in the order to build it
+
+1. Do steps 2 to 4 by hand for the 15 existing leads. Fix the open items from section 1 first.
+2. Add Sheet validation: dropdowns for stage and route, a duplicate-company-number check, and a rule that stage 1 cannot be filled unless TPS/CTPS and the route gate are complete.
+3. Automate sourcing and site checks (Scavio or Firecrawl) once the manual version works.
+4. Automate draft creation in n8n. Sending stays manual until the reply handling is working.
+
+## 8. Metrics (set your own baselines, I have no verified benchmarks)
+
+- Per stage: sourced, validated, qualified, contacted, replied, positive reply, call booked, call held.
+- Quality: share of leads passing the gates, bounce rate, wrong-name rate, duplicate rate.
+- Cost: tool credits and hours per validated lead, then per booked call.
+- Speed: days from sourcing to first contact.
+- Compliance: opt-outs and complaints (target zero).
+
+## 9. Next 10 working days
+
+1. Days 1-2: resolve the list's open items (company numbers, operators, roles, size). Run the TPS/CTPS check on the phone numbers you may call.
+2. Days 2-3: run the Scavio free-credit test and a CQC pull for the same area.
+3. Days 3-5: grow the care list to about 50 validated and scored leads. Use the other industries only for tests.
+4. Days 5-7: send the first batch of stage 1 drafts, reviewed by hand.
+5. Days 8-10: follow-ups, then review replies and cost per validated lead.
+
+## 10. Decisions for you
+
+- Care first, confirmed? (My recommendation: yes. It is 12 of your 15 leads and one geography.)
+- Which channels are you willing to use: email only to start? (Recommended.)
+- Is a lead ever contacted before the TPS/CTPS and route checks are done? (Recommended: never.)
