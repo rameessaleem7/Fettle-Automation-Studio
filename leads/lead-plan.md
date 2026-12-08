@@ -60,6 +60,13 @@ Tier A means score 8 or more and all gates passed. Tier B means 5 to 7. Below 5,
 | Named owner or director | Companies House officers plus the website team page | Manual check on a sample |
 | Email | Published address first. Paid lookup only if no published route | Paid lookup not trialled |
 | Phone screening | TPS/CTPS register | Needed before any call |
+| Facebook and Instagram pages | Web search `"<name>" <town> Facebook Instagram` (2 Firecrawl credits per search), then confirm against the link on the business's own website | Tested on 15 leads, see below |
+| Companies House search by registered address, SIC code and status | Firecrawl library provider `find-and-update-company-information-service-gov-uk`, capability `companies/advanced_search` | Listed, not run; check price and limits |
+
+Social-page test (2026-12-08, 14 searches, 2 credits each): Facebook found for 12 of 15 leads and Instagram for 5 of 15. Matches rest on name plus town in the result text, and are not yet confirmed against each business's own website links. Two cautions from the test:
+- A name-only search for Dedham Dental returned a US practice. Always include the town and, where known, the group or website domain.
+- Some pages are group-level (Kingsley, Carholme), not branch-level. The sheet's `social check` column records which.
+- Instagram posts sometimes appear without a confirmed profile handle, so the handle is left blank rather than guessed.
 
 ## 4. Where Scavio fits
 
@@ -85,7 +92,7 @@ My understanding, VERIFY with the ICO or a solicitor:
 - Email to a limited company may be allowed on a legitimate-interests basis with sender identity and an easy opt-out. Sole traders and some partnerships are treated as individuals and need consent.
 - Calls to numbers need TPS/CTPS screening. Your sheet already shows this as not done.
 - Generic role inboxes such as info@ are usually company addresses, but check each against the entity type.
-- WhatsApp and DMs: no permission recorded in any row. Treat as off until checked.
+- WhatsApp and DMs: no permission recorded in any row. Treat as off until checked. The Facebook and Instagram columns are for research (checking activity and manual-process signs), not a licence to message.
 - Keep a suppression list and honour opt-outs on the day received.
 
 ## 6. Pipeline, in order, with a stop point at each stage
