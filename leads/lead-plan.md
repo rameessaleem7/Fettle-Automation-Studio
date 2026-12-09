@@ -31,6 +31,33 @@ How this changes sourcing:
 - Add `town`, `county` and `postcode` columns to the lead sheet so reply rates can be compared by town.
 - Within Essex, compare industries before spreading wider: care and dental have a regulator register (CQC, GDC), which makes them the cheapest to validate.
 
+## 1b. Priority segments (your list of 12, added 2026-12-09)
+
+The order below is my judgement from how cheaply a segment can be validated and how likely its owners are to be sole traders (who carry the highest consent risk for email). It is not based on measured data. Your point that these segments have "a fast return on automation" is an assumption I cannot verify; the pilot should test it.
+
+| Wave | Segment | Usual entity types (my understanding, VERIFY) | Best source to validate | Deck today |
+|---|---|---|---|---|
+| 1 | Care homes, domiciliary care, supported living | Mostly limited companies | CQC register, Companies House | Care: yes. 12 leads already |
+| 1 | Dentists, physio, private and aesthetic clinics | Limited companies common | GDC, HCPC, CQC (where regulated), Companies House | Dentist, physio: yes. Aesthetic: no |
+| 1 | Accountants, bookkeepers, tax advisers | Mix of limited, LLP and sole | Professional body directories (ICAEW, ACCA, AAT), Companies House | Accountants: yes |
+| 1 | Estate agents, letting agents, property managers | Mostly limited | Propertymark and redress-scheme lists, Companies House | Estate agents: yes. Lettings and property management: no |
+| 1 | Recruitment and staffing | Mostly limited | Companies House by SIC code, Google Maps | None |
+| 2 | Solicitors, conveyancers, small law firms | Partnerships, LLPs, limited | SRA register | Solicitors: yes. Partnerships: no cold email (as in your Wayman & Long row) |
+| 2 | Financial advisers | Mix | FCA register (regulated; keep messaging cautious) | None |
+| 2 | Cleaning, facilities management, security | Mostly limited | Companies House, SIA register for security | None |
+| 2 | Garages, MOT centres, driving schools, vehicle repair | Mix of limited and sole | Google Maps, Companies House | None |
+| 2 | Wholesale, distribution, logistics, small manufacturing | Mostly limited | Companies House by SIC code | None |
+| 3 | Trades: plumbers, electricians, heating, roofers, builders, landscapers | Many sole traders | Google Maps, Companies House, trade registers (Gas Safe, NICEIC) | Plumbers, electricians, landscapers: yes. Heating, roofers, builders: no |
+| 3 | Hair, barbers, beauty, spas, personal trainers | Many sole traders | Google Maps, Instagram and Facebook | None |
+| 3 | Restaurants, cafes, takeaways, catering, venues | Mix | Google Maps, local-authority food-hygiene ratings (VERIFY open data) | None |
+
+How to run it:
+- **Wave 1 first.** All five are likelier to be limited companies with a public register, so validation is cheaper and more leads survive the compliance gate.
+- **Wave 3 last.** Sole traders need consent for email, so these segments probably need a phone route (with TPS screening) or inbound methods such as content and referrals. Landlords as individuals are excluded from cold email.
+- **First batch size.** About 10 validated leads per Wave 1 segment in Chelmsford and Brentwood gives about 50 leads. That tests sourcing cost and data quality. It is too small to say which segment or deck replies best. For that you need several hundred sends.
+- **Deck gaps.** Nine of the segments you listed have no deck. Build new decks only for Wave 1 segments that prove out, starting with recruitment. Vets have decks but are not in your new list, so I have parked them.
+- **Sheet change.** Add a `segment` column using the 13 rows above, plus `wave`, so results can be compared by segment as well as by town.
+
 ## 2. What "right lead" means (written down, so every lead is scored the same way)
 
 Hard gates (fail any one and the lead is not contacted):
