@@ -2,6 +2,28 @@
 
 Written 2026-12-08. Nothing here has been run. Items marked VERIFY are my understanding and need checking before you rely on them.
 
+## 0. Free-only rule (added 2026-12-09)
+
+Rule: the lead run must cost nothing. No paid call (Firecrawl, Composio, TinyFish, Scavio beyond its free credits, lead-data providers) is made without your explicit approval and a stated price first.
+
+Already spent before this rule, for transparency: about 34 Firecrawl credits (the Facebook/Instagram searches and three page reads). Nothing else was paid for that I know of.
+
+Free stack:
+
+| Step | Free route | Limit or catch |
+|---|---|---|
+| Care leads | CQC downloadable directory spreadsheets under the Open Government Licence. They cover all CQC-regulated places in England, with registered managers and bed numbers. Filter to Essex and Norfolk postcodes locally. Credit CQC as the source. | The directory is mid-migration, so some files are delayed and some locations show "Not Rated" ([CQC](https://cqc.org.uk/about-us/transparency/using-cqc-data)) |
+| Company check | Companies House API with a free key. Default limit is 600 requests per 5 minutes per key ([Companies House rate limiting](https://developer-specs.company-information.service.gov.uk/guides/rateLimiting)) | I found no official page stating the key is free; a third-party guide says registration is free. Confirm on the developer hub |
+| Other segments | Public registers searched by hand (GDC, HCPC, SRA, FCA, Propertymark) and Google Maps searches | Slower, manual, VERIFY each register's reuse terms |
+| Scoring, dedupe, CSV | Scripts run locally in this session | None |
+| Social pages | Manual search or the free web search I have here | Slower and less accurate than the paid searches |
+| Drafts, tracking | Gmail drafts and Google Sheets | None |
+| Scavio | Use only the 50 one-time free credits, no card, no plan | Gone after about 50 requests |
+
+Access blocker I just hit: from this sandbox I cannot reach cqc.org.uk, the Companies House API or data.gov.uk (all returned no response). So either you download the CQC file and add a Companies House key, or the environment's network allowlist is extended to those hosts. The free-only cost stays the same either way. Hosts to allow would be the three above; I have not requested this.
+
+What changes with free-only: it is slower and more manual, coverage per segment is lower, and owner names and social pages need human checks. The cost per lead becomes your hours, not credits.
+
 ## 1. What the pilot list shows (15 leads, `pilot-leads-suffolk-2026-12.csv`, kept as supplied)
 
 - 12 of 15 are Care. 1 dentist, 1 physio, 1 solicitor. Tier A: 6. Tier B: 9.
@@ -90,7 +112,7 @@ Tier A means score 8 or more and all gates passed. Tier B means 5 to 7. Below 5,
 | Facebook and Instagram pages | Web search `"<name>" <town> Facebook Instagram` (2 Firecrawl credits per search), then confirm against the link on the business's own website | Tested on 15 leads, see below |
 | Companies House search by registered address, SIC code and status | Firecrawl library provider `find-and-update-company-information-service-gov-uk`, capability `companies/advanced_search` | Listed, not run; check price and limits |
 
-Social-page test (2026-12-08, 14 searches, 2 credits each): Facebook found for 12 of 15 leads and Instagram for 5 of 15. Matches rest on name plus town in the result text, and are not yet confirmed against each business's own website links. Two cautions from the test:
+Social-page test (2026-12-08, 15 searches, 2 credits each, so 30 credits): Facebook found for 12 of 15 leads and Instagram for 5 of 15. Matches rest on name plus town in the result text, and are not yet confirmed against each business's own website links. Two cautions from the test:
 - A name-only search for Dedham Dental returned a US practice. Always include the town and, where known, the group or website domain.
 - Some pages are group-level (Kingsley, Carholme), not branch-level. The sheet's `social check` column records which.
 - Instagram posts sometimes appear without a confirmed profile handle, so the handle is left blank rather than guessed.
