@@ -24,6 +24,27 @@ Access blocker I just hit: from this sandbox I cannot reach cqc.org.uk, the Comp
 
 What changes with free-only: it is slower and more manual, coverage per segment is lower, and owner names and social pages need human checks. The cost per lead becomes your hours, not credits.
 
+## 0a. Free CQC care pilot, Chelmsford and Brentwood (run 2026-12-09, cost: nothing)
+
+File: `care-chelmsford-brentwood-cqc-2026-12.csv`. Source: CQC care directory dated 2 Dec 2026 (Open Government Licence; contains CQC data, acknowledged as required).
+
+Method: downloaded the free directory CSV (about 57,000 locations), kept homecare, residential, nursing and supported-living services in postcodes CM1-CM3 (Chelmsford) and CM13-CM15 (Brentwood), merged by provider, then scored each provider.
+
+Result:
+- 147 care locations, merged into 134 providers (no duplicate providers).
+- Tier A (score 5 of 5): 47. Tier B: 65. Tier C: 1. Parked as large groups (more than 10 CQC locations nationally): 21.
+- Score: size (2 points if 3 or fewer CQC locations, 1 if 10 or fewer), corporate-looking name (1), website (1), phone (1). This is a screening heuristic I made up, not a tested predictor of who buys.
+- Phones come from CQC with a leading 0 added. A leading-0 fix could be wrong on odd formats, so spot-check before dialling.
+
+Caveats, checked in the output:
+- The score cannot see franchises or brand sites. For example Anaisa Services (Percurra), Adajour (Sunbear Care) and Brentwood Homes (Brookvale) use a parent brand's website, so "owner-run" is not confirmed.
+- Two Tier A providers (Brisca Healthcare, First Stop Recruitment Services) have recruitment-agency websites. Check they are really care providers before outreach.
+- 5 providers have no corporate-looking name (Francis Kirk, Marillac Neurological Care Centre, The Croll Group, Outlook Care, Livability) and are flagged for entity checks; one is a charity. Individuals and partnerships need consent for email.
+- The file has no owner names, emails or Companies House numbers. Those are still open.
+- Only Eden Brook Home Care overlaps with your earlier Suffolk list; keep one row per provider when merging.
+
+Suggested pilot batch: the first 20 Tier A providers in the CSV (Ablecross through First Stop Recruitment). Next steps, all free: get your Companies House key, then confirm number, type and status and read officers; find the registered manager or owner on each website; run TPS/CTPS on phone numbers; then draft emails for limited companies only.
+
 ## 1. What the pilot list shows (15 leads, `pilot-leads-suffolk-2026-12.csv`, kept as supplied)
 
 - 12 of 15 are Care. 1 dentist, 1 physio, 1 solicitor. Tier A: 6. Tier B: 9.
