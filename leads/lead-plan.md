@@ -24,6 +24,14 @@ Access blocker I just hit: from this sandbox I cannot reach cqc.org.uk, the Comp
 
 What changes with free-only: it is slower and more manual, coverage per segment is lower, and owner names and social pages need human checks. The cost per lead becomes your hours, not credits.
 
+## 0b. Best-leads top 20 (supplied 2026-12-11, kept as supplied)
+
+File: `best-leads-top20.csv`. I did not create or check this list; it is stored exactly as you gave it. Observations from reading it against the other files:
+- 9 of the 20 are already in `pilot-leads-suffolk-2026-12.csv` (Ocala, Sunflower, Above & Beyond, Eden Brook, Safe and Sound, Christies, TrueArk, Primary Home Care, Alpha Physiotherapy). Merge by company, not by row, to avoid duplicates.
+- Only 4 are in the Essex focus (Eden Brook in Chelmsford, Prime Care Domiciliary Essex and Holland Landscapes in Colchester, Bay View Dental in Clacton). Most are Suffolk, and Stanton and Stubbs is near Diss.
+- The list has no entity-type, email, TPS/CTPS or compliance columns. Two decision makers are "Partner" (Fairhurst Menuhin, Holland Landscapes), which may mean a partnership. That would put them on the no-cold-email side, VERIFY.
+- The decision-maker roles come from the sheet's column; I have not confirmed them against the websites.
+
 ## 0a. Free CQC care pilot, Chelmsford and Brentwood (run 2026-12-09, cost: nothing)
 
 File: `care-chelmsford-brentwood-cqc-2026-12.csv`. Source: CQC care directory dated 2 Dec 2026 (Open Government Licence; contains CQC data, acknowledged as required).
