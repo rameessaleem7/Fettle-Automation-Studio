@@ -4,7 +4,10 @@ Demo workflow for service 01. Shows clients the shape of a real build.
 
 - [spec.md](spec.md) – design
 - [runbook.md](runbook.md) – plain-English runbook
-- [workflow.json](workflow.json) – n8n export
+- [workflow.json](workflow.json) – n8n export (Google Sheets + Gmail + Slack)
+- [workflow-google-only.json](workflow-google-only.json) – same workflow, team alerts by email instead of Slack
+- [LIVE-TEST-SETUP.md](LIVE-TEST-SETUP.md) – step-by-step live test on self-hosted n8n (Google only)
+- [enquiries-sheet-template.csv](enquiries-sheet-template.csv) – headers for the Enquiries sheet
 - [TESTING.md](TESTING.md) – test record and live-test checklist
 
 ## Set up

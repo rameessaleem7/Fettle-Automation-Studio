@@ -18,7 +18,12 @@ Run on a local n8n install (version 1.123.x) with no real accounts connected. Th
 - **Missing email:** an enquiry without an email address previously still went to Gmail, which would fail and stop the Slack message. Added a "Has email?" step.
 - **Timezone:** workflow timezone set to `Europe/London`.
 
+### Google-only variant (2026-12-19)
+`workflow-google-only.json` imported cleanly. Same local test with stand-ins: acknowledgement, team alert (with and without email) and 24 h reminder emails all rendered correctly, with only the overdue `new` row reminded. The "no n8n attribution" option on the Gmail nodes was not checked against a real send.
+
 ## Stage 2 – live test with real accounts (to do)
+
+Step-by-step for self-hosted n8n with Google only: [LIVE-TEST-SETUP.md](LIVE-TEST-SETUP.md).
 
 Needs the owner's own n8n, Google, Gmail and Slack accounts. Follow the set-up steps in [README.md](README.md), then:
 
