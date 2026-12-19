@@ -15,19 +15,19 @@ Repository and offer ready to show.
 Something to show on an Hourback call.
 - [x] Import `workflows/lead-response/workflow.json` into n8n and test its logic locally (#5)
 - [ ] Live test with real accounts; add a screenshot (#5)
-- [ ] Record a short screen capture for prospects
+- [ ] Record a short screen capture for prospects (#12)
 
 ## Milestone 3 – Client-ready (weeks 5–6)
 Able to take on a first paid audit.
 - [x] Client onboarding checklist (#6)
-- [ ] Standard data processing agreement (DPA) template – check with a qualified adviser
-- [ ] Audit deliverable template (workflow map + ranked list)
-- [ ] Pricing for audit, build and run-and-support
+- [ ] Standard data processing agreement (DPA) template – check with a qualified adviser (#13)
+- [ ] Audit deliverable template (workflow map + ranked list) (#14)
+- [ ] Pricing for audit, build and run-and-support (#15)
 
 ## Milestone 4 – Service library (weeks 7–8)
-- [ ] Invoicing and payment chasing reference build
-- [ ] Run-and-support monitoring setup (error workflow, monthly run report)
-- [ ] Content assistant reference build
+- [ ] Invoicing and payment chasing reference build (#16)
+- [ ] Run-and-support monitoring setup (error workflow, monthly run report) (#17)
+- [ ] Content assistant reference build (#18)
 
 ## How to use the board
-Columns: **To do → In progress → Done**. Each issue belongs to one milestone. Close an issue with `Closes #n` in a commit or pull request.
+Columns: **To do → In progress → Done**. Every roadmap item has an issue, and each issue belongs to one milestone. Close an issue with `Closes #n` in a commit or pull request.
