@@ -1,7 +1,7 @@
 # Workflow specification: Lead response and follow-up
 
 **Service:** 01 – Lead response and follow-up ("Never miss an enquiry")
-**Version:** 0.1  **Status:** Reference build (demo) – not yet tested end to end
+**Version:** 0.1  **Status:** Reference build (demo) – logic tested locally; live test to do
 
 ## Purpose
 Every new enquiry is logged, acknowledged and assigned straight away, with follow-up reminders until someone replies.
@@ -31,8 +31,8 @@ Retention: delete or anonymise closed enquiries after the period agreed with the
 1. Webhook receives the enquiry.
 2. Normalise fields; add `received_at`, `status = new`, `assigned_to`.
 3. Append a row to the Enquiries sheet (Google Sheets).
-4. Email an acknowledgement to the enquirer (Gmail).
-5. Post to Slack, naming the assigned person.
+4. If an email address was given, email an acknowledgement (Gmail).
+5. Post to Slack, naming the assigned person; if there was no email, the message asks them to phone.
 
 **Part B – follow-up**
 1. Read the Enquiries sheet.

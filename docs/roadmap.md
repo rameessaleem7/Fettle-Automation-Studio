@@ -13,8 +13,8 @@ Repository and offer ready to show.
 
 ## Milestone 2 – First demo workflow (weeks 3–4)
 Something to show on an Hourback call.
-- [ ] Import `workflows/lead-response/workflow.json` into n8n and fix any import issues (#5)
-- [ ] Test with sample enquiries; add a screenshot (#5)
+- [x] Import `workflows/lead-response/workflow.json` into n8n and test its logic locally (#5)
+- [ ] Live test with real accounts; add a screenshot (#5)
 - [ ] Record a short screen capture for prospects
 
 ## Milestone 3 – Client-ready (weeks 5–6)

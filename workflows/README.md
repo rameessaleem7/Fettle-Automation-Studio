@@ -14,4 +14,4 @@ Client-specific builds: name the folder `<client>-<workflow>` and keep it in a p
 
 | Workflow | Status |
 |---|---|
-| [lead-response](lead-response/) | Reference build — spec and draft n8n export, not yet tested |
+| [lead-response](lead-response/) | Reference build — logic tested locally, live test to do |
