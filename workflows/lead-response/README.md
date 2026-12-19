@@ -4,7 +4,8 @@ Demo workflow for service 01. Shows clients the shape of a real build.
 
 - [spec.md](spec.md) – design
 - [runbook.md](runbook.md) – plain-English runbook
-- [workflow.json](workflow.json) – n8n export (draft)
+- [workflow.json](workflow.json) – n8n export
+- [TESTING.md](TESTING.md) – test record and live-test checklist
 
 ## Set up
 
@@ -17,4 +18,4 @@ Demo workflow for service 01. Shows clients the shape of a real build.
 6. Point the website form to the Webhook node's production URL (POST JSON: `name`, `email`, `phone`, `message`).
 7. Test with a sample enquiry, then activate.
 
-> **Status: untested draft.** The JSON was written by hand and has not yet been imported into n8n. Node versions and fields may need adjusting in the n8n editor after import. A screenshot of the working flow should be added here once tested.
+> **Status: logic tested locally, live test still to do.** The workflow imports into n8n and its own steps pass (see [TESTING.md](TESTING.md)). It has not yet run against real Google, Gmail and Slack accounts. A screenshot should be added here after the live test.
