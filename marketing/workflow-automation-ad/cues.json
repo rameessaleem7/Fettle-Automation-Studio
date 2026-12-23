@@ -1,0 +1,19 @@
+{
+  "note": "Seconds. 120 bpm, so one beat is 0.5 s. Picture and sound both read this file.",
+  "scenes": [0, 4, 8, 13, 19, 25, 30, 35],
+  "clicks": [1.0, 1.75, 2.5, 3.125],
+  "windows": [1.0, 1.25, 1.75, 1.5, 2.0, 2.25],
+  "duplicates": [5.75, 6.5, 6.0],
+  "links": [7.0, 7.125, 7.25, 7.375, 7.5],
+  "chain": [9.0, 9.375, 9.75, 10.125],
+  "active": 10.5,
+  "nodeTicks": { "crm": 10.75, "sheet": 11.0, "email": 11.25, "note": 11.5 },
+  "open": 12.12,
+  "steps": [13.5, 14.25, 15.0, 15.75, 16.5, 17.25],
+  "toast": 17.75,
+  "wipe": 19.05,
+  "benefits": [20.0, 21.5, 23.0],
+  "hub": 25.0,
+  "ecoTicks": [26.0, 26.25, 26.5, 26.75, 27.0, 27.25],
+  "button": 31.5
+}

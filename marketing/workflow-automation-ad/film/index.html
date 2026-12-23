@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Workflow automation ad</title>
+<style>html,body{margin:0;background:#22262e;height:100%}canvas{display:block;height:100vh;margin:auto}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+import { build, beauty, DUR, FPS } from './film.js';
+import { overlay, loadOverlay } from './overlay.js';
+const q = new URLSearchParams(location.search), S = +(q.get('scale') || 0.5), cv = document.getElementById('c'); cv.width = Math.round(1080 * S); cv.height = Math.round(1920 * S);
+const g = cv.getContext('2d', { willReadFrequently: true }), cfg = await (await fetch('../film.json')).json();
+// layer: all | beauty (3-D only) | overlay (words, logo, button over a saved 3-D frame)
+window.draw = async (t, { samples = 20, layer = 'all', under = null } = {}) => {
+  if (under) { const r = new Uint8ClampedArray(await (await fetch(under)).arrayBuffer()); g.putImageData(new ImageData(r, cv.width, cv.height), 0, 0); } else g.drawImage(beauty(t, { samples }), 0, 0);
+  if (layer !== 'beauty') { g.save(); g.scale(S, S); overlay(g, t, cfg); g.restore(); }
+};
+window.send = async (url) => { await fetch(url, { method: 'POST', body: g.getImageData(0, 0, cv.width, cv.height).data }); };
+window.png = () => cv.toDataURL('image/png');
+await Promise.all([build(S), loadOverlay(cfg)]); window.READY = true;
+if (!q.has('render')) { const t0 = performance.now(), from = +(q.get('t') || 0); const loop = async () => { await draw((from + (performance.now() - t0) / 1000) % DUR, { samples: 3 }); requestAnimationFrame(loop); }; loop(); }
+</script></html>

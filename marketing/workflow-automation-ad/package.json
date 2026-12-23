@@ -1,0 +1,13 @@
+{
+  "name": "workflow-automation-ad",
+  "private": true,
+  "description": "35-second vertical ad for workflow automation services, rendered from code",
+  "type": "module",
+  "scripts": {
+    "stills": "node render.mjs --at",
+    "film": "./make.sh",
+    "words": "./make.sh words"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
