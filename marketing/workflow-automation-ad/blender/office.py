@@ -162,7 +162,7 @@ def join(name, obs):
 # ------------------------------------------------------------------ textures drawn with PIL
 def draw_textures():
     from PIL import Image, ImageDraw, ImageFont
-    F = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
+    F = os.environ.get('OFFICE_FONT', '/usr/share/fonts/opentype/inter/Inter-Medium.otf')
     # keyboard legends, laid over the whole key field
     W, H = 4096, int(4096 * 0.111 / 0.2755)
     im = Image.new('RGB', (W, H), '#2b2e36'); d = ImageDraw.Draw(im)
@@ -180,16 +180,16 @@ def draw_textures():
     # two quiet chart prints for the wall
     def chart(path, kind):
         w, h = 900, 1200
-        im = Image.new('RGB', (w, h), '#f4f5f6'); d = ImageDraw.Draw(im, 'RGBA')
-        for i in range(6): d.line([(110, 330 + i * 110), (w - 110, 330 + i * 110)], fill=(200, 205, 212, 255), width=3)
+        im = Image.new('RGB', (w, h), '#f5f4f1'); d = ImageDraw.Draw(im, 'RGBA')
+        for i in range(6): d.line([(110, 330 + i * 110), (w - 110, 330 + i * 110)], fill=(208, 206, 200, 255), width=3)
         if kind == 'area':
             pts = [(110, 760), (230, 640), (350, 700), (470, 520), (590, 590), (700, 450), (790, 380)]
-            d.polygon(pts + [(790, 880), (110, 880)], fill=(255, 140, 60, 60)); d.line(pts, fill=(240, 130, 60, 255), width=9, joint='curve')
+            d.polygon(pts + [(790, 880), (110, 880)], fill=(200, 150, 47, 60)); d.line(pts, fill=(200, 150, 47, 255), width=9, joint='curve')
         else:
             for i, v in enumerate((180, 260, 220, 340, 300, 430, 500)):
                 x = 130 + i * 96
-                d.rounded_rectangle([x, 880 - v, x + 58, 880], 10, fill=(74, 86, 118, 255) if i % 3 else (240, 130, 60, 255))
-        d.rounded_rectangle([110, 170, 420, 200], 14, fill=(96, 106, 130, 255)); d.rounded_rectangle([110, 226, 300, 244], 9, fill=(186, 192, 202, 255))
+                d.rounded_rectangle([x, 880 - v, x + 58, 880], 10, fill=(52, 52, 60, 255) if i % 3 else (200, 150, 47, 255))
+        d.rounded_rectangle([110, 170, 420, 200], 14, fill=(90, 88, 84, 255)); d.rounded_rectangle([110, 226, 300, 244], 9, fill=(192, 190, 184, 255))
         im.save(path); return path
     return kb, chart(os.path.join(TMP, 'office_chart_a.png'), 'area'), chart(os.path.join(TMP, 'office_chart_b.png'), 'bar')
 
@@ -225,9 +225,9 @@ def build():
         white=mat('white', '#f3f4f5', 0.42, spec=0.45),
         ceramic=mat('ceramic', '#f7f7f6', 0.18, spec=0.55, coat=0.4),
         coffee=mat('coffee', '#2a150c', 0.12),
-        navy=mat('navy', '#1f2a47', 0.55, spec=0.35),
+        cover=mat('cover', '#1b1b20', 0.55, spec=0.35),
         paper=mat('paper', '#f6f5f2', 0.85, spec=0.15),
-        orange=mat('orange', '#f5731c', 0.38, spec=0.5),
+        gold=mat('gold', '#c8962f', 0.38, spec=0.5),
         steel=mat('steel', '#b9bdc4', 0.25, metal=1.0),
         leaf=mat('leaf', '#5b8577', 0.45, spec=0.4),
         leaf2=mat('leaf2', '#7ea292', 0.48, spec=0.35),
@@ -348,10 +348,10 @@ def build():
     cup.append(from_bmesh('handle', bm, M['ceramic'], smooth=True, loc=(cx, cy, DESK_Z), rot=(0, 0, math.radians(155))))
     G['cup'] = join('cup', cup)
 
-    nb = [rounded_slab('nbcover', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0002), M['navy'], .0006, rot=(0, 0, math.radians(-9))),
+    nb = [rounded_slab('nbcover', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0002), M['cover'], .0006, rot=(0, 0, math.radians(-9))),
           rounded_slab('nbpages', .142, .204, .0095, .005, (.352, -.055, DESK_Z + .0024), M['paper'], .0004, rot=(0, 0, math.radians(-9))),
-          rounded_slab('nbtop', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0119), M['navy'], .0007, rot=(0, 0, math.radians(-9)))]
-    pen = lathe('pen', [(0, 0), (.0008, .0005), (.0032, .012), (.0044, .018), (.0044, .128), (.0036, .132), (0, .133)], (0, 0, 0), M['orange'], 28)
+          rounded_slab('nbtop', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0119), M['cover'], .0007, rot=(0, 0, math.radians(-9)))]
+    pen = lathe('pen', [(0, 0), (.0008, .0005), (.0032, .012), (.0044, .018), (.0044, .128), (.0036, .132), (0, .133)], (0, 0, 0), M['gold'], 28)
     pen.matrix_world = Matrix.Translation((.318, -.118, DESK_Z + .0141 + .0044)) @ Matrix.Rotation(math.radians(-28), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X')
     bpy.context.view_layer.update()
     G['notebook'] = join('notebook', nb + [pen])

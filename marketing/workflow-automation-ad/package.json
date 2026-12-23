@@ -1,7 +1,7 @@
 {
-  "name": "workflow-automation-ad",
+  "name": "fettle-workflow-automation-ad",
   "private": true,
-  "description": "35-second vertical ad for workflow automation services, rendered from code",
+  "description": "35-second vertical ad for Fettle Automation Studio, rendered from code",
   "type": "module",
   "scripts": {
     "stills": "node render.mjs --at",

@@ -1,22 +1,41 @@
-# Workflow automation ad
+# Fettle workflow automation ad
 
-A 35-second vertical video ad for workflow automation services.
+A 35-second vertical video ad for Fettle Automation Studio.
 
-**The finished film: [`final/workflow-automation-ad-35s-9x16.mp4`](final/workflow-automation-ad-35s-9x16.mp4)**
+**The finished film: [`final/fettle-workflow-automation-ad-35s-9x16.mp4`](final/fettle-workflow-automation-ad-35s-9x16.mp4)**
 (1080 × 1920, 30 frames a second, with sound). A still for the cover image is in [`final/poster.jpg`](final/poster.jpg).
 
 The film is drawn by code, not by an AI video generator, so every word is spelled correctly and any detail can be changed
 without making a new film from nothing.
+
+## What comes from the Fettle brand
+
+Read from the live site, <https://fettle-noir.vercel.app/>, on 23 December 2026.
+
+| Part | In the film |
+|---|---|
+| Logo | The clock mark and "Fettle" from the site's header |
+| Colours | The site's warm light grey, near-black panels, gold `#C8962F`, and green for "done". The main ones are in `film/lib/theme.js` |
+| Type | Geist, with Geist Mono for the small capital labels. One key word in each headline has the site's gold fade |
+| Button | "Book a 30-minute Hourback call", with the site's round arrow badge |
+| Web address | `fettle-noir.vercel.app` |
+
+The headlines and supporting text are word for word from the brief, and the scenes and timings follow it too. Two things
+differ:
+
+- The brief's navy, orange and teal became Fettle's near-black, gold and green.
+- The brief's button said "Book a free workflow audit". [`docs/services.md`](../../docs/services.md) makes the audit a paid
+  service and the Hourback call the free first step, so the button offers the call.
 
 ## Change the logo, web address or button
 
 | What | Where |
 |---|---|
 | Logo | Replace `film/assets/logo.svg` (keep the file name), or point `logo` in `film.json` at another SVG or PNG |
-| Company name under the logo | `wordmark` in `film.json` |
 | Web address under the button | `url` in `film.json` |
 | Button text | `cta` in `film.json` |
-| Headlines and supporting text | The `COPY` list at the top of `film/overlay.js` |
+| Headlines and supporting text | The `COPY` list at the top of `film/overlay.js`. Stars mark the gold word: `DATA *MANUALLY*` |
+| Colours | Mostly `film/lib/theme.js`. A few greys are in `film/lib/ui.js` (both need a full build), and the button's gold is in `film/overlay.js` |
 | When things happen | `cues.json`. Picture and sound both read it, so they stay in step |
 
 Then build it again:
@@ -52,7 +71,7 @@ npm run stills -- 2.75,16.3,34.4
 
 | Part | File | What it does |
 |---|---|---|
-| Office | `blender/office.py` | Builds the room and works out the light once. Results are in `film/assets/office`. Only needed if you change the room (`pip install bpy`) |
+| Office | `blender/office.py` | Builds the room and works out the light once. Results are in `film/assets/office`. Only needed if you change the room (`pip install bpy`, plus the Inter font for the laptop keys, or set `OFFICE_FONT` to another font file) |
 | Picture | `film/film.js`, `film/lib/` | Moves the camera, cards and lines through that room |
 | Words | `film/overlay.js` | Headlines, logo and button, drawn on top as a separate layer |
 | Sound | `audio/score.py` | Creates the music and the interface sounds |
@@ -65,6 +84,6 @@ The shot list is in [`docs/shotlist.md`](docs/shotlist.md) and the review notes 
 - **The person is not real.** Both pictures were made with Google's Gemini image model.
 - **All names, emails, phone numbers and invoices on screen are made up.** Emails use `example.com`.
 - **The film claims no results, savings or statistics.**
-- **The logo is a tracing** of the symbol in the reference video. Swap in the original artwork when you have it.
+- **The dashboards and app cards are illustrations.** They show the kind of work an automation does, not a Fettle product.
 - **The music and sounds were created for this film.** No samples or loops were used, so there is nothing to license.
-- Fonts (Inter), icons (Lucide) and one helper file (`film/lib/motion.js`) are free to use. Their licences are in [`licences/`](licences/).
+- Fonts (Geist and Geist Mono), icons (Lucide, plus the lightning bolt from Fettle's site) and one helper file (`film/lib/motion.js`) are free to use. Their licences are in [`licences/`](licences/).

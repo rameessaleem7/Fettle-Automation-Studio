@@ -1,6 +1,7 @@
 // film.js: the 35-second timeline. Everything is a pure function of t (seconds), so any frame can be drawn on its own.
 import { THREE, Engine, slab, setSize, setSurf, shadow, setShadow, Line, particle, surface, cutout, plate } from './lib/engine.js';
 import * as U from './lib/ui.js';
+import { C, ROOM } from './lib/theme.js';
 import { E, spring, clamp, lerp, prog, noise1 } from './lib/motion.js';
 
 export const DUR = 35, FPS = 30;
@@ -49,13 +50,13 @@ const PLANE = new THREE.PlaneGeometry(1, 1), HASH = [];
 let T = {}, badgeTex, portTex, eng, scene;
 const flat = (tex) => new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false });
 class Card {
-  constructor(tex, { side = '#141b31', gloss = 1, tex2 } = {}) {
-    this.g = new THREE.Group(); this.g.rotation.order = 'YXZ'; this.s = slab({ tex, tex2, side, gloss }); this.a = shadow(); this.b = shadow(); this.h = shadow('#ff7a1a'); this.bd = new THREE.Mesh(PLANE, flat(badgeTex)); this.bd.renderOrder = 5;
+  constructor(tex, { side = C.edge, gloss = 1, tex2 } = {}) {
+    this.g = new THREE.Group(); this.g.rotation.order = 'YXZ'; this.s = slab({ tex, tex2, side, gloss }); this.a = shadow(); this.b = shadow(); this.h = shadow(C.gold); this.bd = new THREE.Mesh(PLANE, flat(badgeTex)); this.bd.renderOrder = 5;
     this.g.add(this.s, this.a, this.b, this.h, this.bd); this.g.visible = false; scene.add(this.g); HASH.push(...this.s.userData.mats); this.mats = this.s.userData.mats; this.p = {};
   }
   // o: x y z w h r d | rx ry rz s | op dim ghost gloss | A B mix thru side | sh soft lift | glow glowCol | bd bdr | clip
   pose(o) {
-    const p = this.p = { rx: 0, ry: 0, rz: 0, s: 1, op: 1, dim: 1, ghost: 0, gloss: 1, mix: 0, sh: 1, soft: 1, glow: 0, glowCol: '#ff7a1a', bd: 0, d: 0.006, r: 0.011, ...o };
+    const p = this.p = { rx: 0, ry: 0, rz: 0, s: 1, op: 1, dim: 1, ghost: 0, gloss: 1, mix: 0, sh: 1, soft: 1, glow: 0, glowCol: C.gold, bd: 0, d: 0.006, r: 0.011, ...o };
     this.g.visible = p.op > 0.004 && p.s > 0.004; if (!this.g.visible) return p;
     this.g.position.set(p.x, p.y, p.z); this.g.rotation.set(p.rx, p.ry, p.rz); this.g.scale.setScalar(p.s); setSize(this.s, p.w, p.h, p.r, p.d);
     const [f, b] = this.mats, asp = p.w / p.h; f.uniforms.mixAmt.value = p.mix; f.uniforms.thru.value = p.thru || 0; f.uniforms.fitA.value = p.aspA ? asp / p.aspA : 1; f.uniforms.fitB.value = p.aspB ? asp / p.aspB : 1; if (p.A) f.uniforms.tA.value = p.A; if (p.B) f.uniforms.tB.value = p.B; if (p.side) b.uniforms.flat3.value.set(p.side);
@@ -105,7 +106,7 @@ export async function build(scale = 1, assets = 'assets') {
   badgeTex = X(U.badge()); portTex = X(U.port());
   for (const [k, n, f] of [['win', 6, U.win], ['app', 6, U.appCard], ['idle', 6, (i) => U.stepCard(i, 0)], ['done', 6, (i) => U.stepCard(i, 1)], ['row', 6, U.stepRow], ['wide', 6, U.stepWide], ['eco', 6, U.ecoCard]]) T[k] = Array.from({ length: n }, (_, i) => X(f(i)));
   T.node = { 0: X(U.nodeCard('CRM', 'users', 'New customer')), 2: X(U.nodeCard('Spreadsheet', 'table-2', 'Row added')), 1: X(U.nodeCard('Email', 'mail', 'Reply sent')), n: X(U.nodeCard('Notification', 'bell-ring', 'Team alerted')) };
-  T.eng = [X(U.engineCard(0)), X(U.engineCard(1))]; T.mini = ['database', 'calculator', 'square-kanban'].map((n) => X(U.miniTile(n))); T.hub = X(U.hubCard()); { const [c, g] = U.canvas(256, 256); U.navy(g, 256, 256, '#25BFAF', '#0B8478'); T.teal = X(c); } T.dash = [X(U.dash(0)), X(U.dash(1))]; T.mon = [X(U.monitor(0)), X(U.monitor(1))]; T.toast = X(U.toast());
+  T.eng = [X(U.engineCard(0)), X(U.engineCard(1)), X(U.engineCard(0, ''))]; T.mini = ['database', 'calculator', 'square-kanban'].map((n) => X(U.miniTile(n))); T.hub = X(U.hubCard()); { const [c, g] = U.canvas(256, 256); U.panel(g, 256, 256, C.liveA, C.liveB); T.live = X(c); } T.dash = [X(U.dash(0)), X(U.dash(1))]; T.mon = [X(U.monitor(0)), X(U.monitor(1))]; T.toast = X(U.toast());
 
   // the two real screens
   const scr = (corners, tex, gloss) => { const g = new THREE.BufferGeometry(), v = corners.flat(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); const m = new THREE.Mesh(g, surface({ tex, gloss })); m.frustumCulled = false; scene.add(m); return m; };
@@ -116,12 +117,12 @@ export async function build(scale = 1, assets = 'assets') {
   const pt = await new THREE.TextureLoader().loadAsync(assets + '/person.png'); pt.colorSpace = THREE.NoColorSpace; pt.premultiplyAlpha = true; pt.generateMipmaps = true; pt.minFilter = THREE.LinearMipmapLinearFilter; pt.needsUpdate = true;
   O.person = cutout(pt, 0.94, 0.94); scene.add(O.person); HASH.push(O.person.material);
   O.cursor = new THREE.Mesh(PLANE, flat(X(U.cursor()))); O.cursor.renderOrder = 7; scene.add(O.cursor);
-  O.copied = new Card(X(U.bubble('Copied')), { side: '#141d33' });
+  O.copied = new Card(X(U.bubble('Copied')), { side: C.ink });
 
   O.app = T.win.map((t) => new Card(t)); O.note = new Card(T.node.n); O.engine = new Card(T.eng[0], { tex2: T.eng[1] }); O.mini = T.mini.map((t) => new Card(t)); O.dash = new Card(T.eng[1], { tex2: T.dash[0] });
-  O.step = T.idle.map((t) => new Card(t)); O.hub = new Card(T.hub, { side: '#0a6b61' }); O.toast = new Card(T.toast, { side: '#dfe4ea' });
-  O.pl = T.win.slice(0, 5).map((t) => new Card(t, { side: '#d5dbe2', gloss: 0.5 }));
-  O.chip = [['J. Carter', 'contact'], ['INV-1042', 'receipt-text'], ['A. Patel', 'contact']].map(([n, i]) => { const t = X(U.chip(n, i)); return [new Card(t, { side: '#dfe4ea', gloss: 0.6 }), new Card(t, { side: '#dfe4ea', gloss: 0.6 })]; }); O.dup = [0, 1, 2].map(() => new Card(X(U.dupTag()), { side: '#c94f08' }));
+  O.step = T.idle.map((t) => new Card(t)); O.hub = new Card(T.hub, { side: C.okSide }); O.toast = new Card(T.toast, { side: C.sideLight });
+  O.pl = T.win.slice(0, 5).map((t) => new Card(t, { side: C.sideLight, gloss: 0.5 }));
+  O.chip = [['J. Carter', 'contact'], ['INV-1042', 'receipt-text'], ['A. Patel', 'contact']].map(([n, i]) => { const t = X(U.chip(n, i)); return [new Card(t, { side: C.sideLight, gloss: 0.6 }), new Card(t, { side: C.sideLight, gloss: 0.6 })]; }); O.dup = [0, 1, 2].map(() => new Card(X(U.dupTag()), { side: C.goldTagSide }));
   const LN = (n) => Array.from({ length: n }, () => { const l = new Line(); scene.add(l.mesh); return l; }); O.link = LN(5); O.chain = LN(4); O.flow = LN(5); O.col = LN(1); O.net = LN(12); O.div = LN(1)[0];
   O.dot = Array.from({ length: 16 }, () => { const p = particle(); scene.add(p); return p; }); O.port = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(PLANE, flat(portTex)); m.renderOrder = 4; scene.add(m); return m; });
   const ph = await eng.image(assets + '/before.jpg'); O.plate = plate(ph); scene.add(O.plate); HASH.push(O.plate.material);
@@ -147,14 +148,14 @@ function update(t, cam, thr) {
   const port = (p, size, z = 0.0012) => { const m = O.port[np++]; if (!m) return; m.visible = size > 0.0004; m.position.set(p[0], p[1], p[2] + z); m.quaternion.copy(cam.quaternion); m.scale.setScalar(Math.max(size, 1e-4)); };
 
   // ---- the wall is lit a little brighter whenever it fills the frame, so it reads as white
-  const lit = 1 + 0.17 * (ez(t, 3.3, 4.4) * (1 - ez(t, 12.6, 13.4)) + ez(t, 18.7, 19.8) * (1 - ez(t, 29.8, 31))); O.wall.forEach((m) => m.color.setScalar(lit));
+  const lit = 1 + 0.17 * (ez(t, 3.3, 4.4) * (1 - ez(t, 12.6, 13.4)) + ez(t, 18.7, 19.8) * (1 - ez(t, 29.8, 31))); O.wall.forEach((m) => m.color.setRGB(...ROOM.map((v) => v * lit)));
 
   // ---- laptop and monitor
-  const sm = O.screen.material.uniforms; if (t < 11) { sm.tA.value = O.man.tex; sm.mixAmt.value = 0; } else { sm.tA.value = T.dash[0]; sm.tB.value = T.dash[1]; sm.mixAmt.value = ez(t, 18.25, 18.6); } sm.gloss.value = 0.35; sm.dim.value = t > 11 && t < 13.72 ? 0.05 : 1;
+  const sm = O.screen.material.uniforms; if (t < 11) { sm.tA.value = O.man.tex; sm.mixAmt.value = 0; } else { sm.tA.value = T.dash[0]; sm.tB.value = T.dash[1]; sm.mixAmt.value = ez(t, 18.25, 18.6); sm.thru.value = 3; } sm.gloss.value = 0.35; sm.dim.value = t > 11 && t < 13.72 ? 0.05 : 1;
   O.mon.material.uniforms.mixAmt.value = ez(t, 9, 10); O.mon.material.uniforms.dim.value = 0.92;
 
   // ---- the person (scene 1)
-  if (t < 2.6) { const u = O.person.material.uniforms, x = -0.17 - 0.2 * ez(t, 0.5, 2.4, E.inQuad), z = 0.60; O.person.visible = true; O.person.position.set(x, 0.945 + 0.0025 * Math.sin(t * 1.9), z); O.person.rotation.y = 0.05; const d = c.p[2] - z, blur = K * 2 * c.lens * Math.abs(1 / d - 1 / c.focus); u.lod.value = clamp(Math.log2(Math.max(1, blur * 2048 / 0.94 * d / K * 0.16)), 0, 6); u.opacity.value = 1 - ez(t, 1.35, 2.3); u.gain.value.set(1.02, 1.03, 1.05); } else O.person.visible = false;
+  if (t < 2.6) { const u = O.person.material.uniforms, x = -0.17 - 0.2 * ez(t, 0.5, 2.4, E.inQuad), z = 0.60; O.person.visible = true; O.person.position.set(x, 0.945 + 0.0025 * Math.sin(t * 1.9), z); O.person.rotation.y = 0.05; const d = c.p[2] - z, blur = K * 2 * c.lens * Math.abs(1 / d - 1 / c.focus); u.lod.value = clamp(Math.log2(Math.max(1, blur * 2048 / 0.94 * d / K * 0.16)), 0, 6); u.opacity.value = 1 - ez(t, 1.35, 2.3); u.gain.value.set(1.075, 1.03, 0.965); } else O.person.visible = false;
 
   // ---- cursor and "Copied"
   if (t < 4.3) { const q = cursorAt(t), pr = CL.reduce((a, k) => a + Math.max(0, 1 - Math.abs(t - k) / 0.1), 0), s = 0.0165 * (1 - 0.16 * pr), P = scrPx(q[0], q[1], 0.0014); O.cursor.visible = true; O.cursor.position.set(...V.add(V.add(P, [1, 0, 0], s * 0.375), SU, -s * 0.39)); O.cursor.rotation.x = -TILT; O.cursor.scale.setScalar(s); O.cursor.material.opacity = 1 - ez(t, 3.7, 4.2);
@@ -167,11 +168,11 @@ function update(t, cam, thr) {
     const born = Q.windows[i] - 0.04, a = L.win[i], b = L.app[i]; let o;
     const k1 = soft(prog(t, 3.04 + [0.07, 0.09, 0.15, 0.04, 0.11, 0.18][i], 4.42 + [0.04, 0.07, 0.12, 0.03, 0.09, 0.15][i]));
     const isMini = i > 2, tgt = isMini ? L.mini[i - 3] : L.node[i], k2 = soft(prog(t, 7.95 + [0, 0.1, 0.05, 0.14, 0.2, 0.26][i], 9.1 + [0, 0.1, 0.05, 0.14, 0.2, 0.26][i]));
-    if (k1 <= 0) { const g = pop(t, born, 150, 17), from = onScreen(clamp(a.x, -0.1, 0.1), 0.02, 0.004), q = { ...a }; q.x = lerp(from[0], a.x, g); q.y = lerp(from[1], a.y, g); q.z = lerp(from[2], a.z, g); o = { ...plus(q, drift(i, t, 0.0035)), s: Math.max(0, lerp(0.12, 1, g)) * (t > born ? 1 : 0), op: prog(t, born, born + 0.1), A: T.win[i], side: '#dbe1e8', gloss: 0.55, sh: 1.05 }; }
-    else { const f = flip(k1), q = arc(mixP(plus({ ...a }, drift(i, t, 0.0035)), b, k1), k1, 0.05, 0.10); q.ry += f.ry; o = { ...q, A: f.back ? T.app[i] : T.win[i], side: f.back ? '#141b31' : '#dbe1e8', gloss: f.back ? 1 : 0.55, sh: 1 }; plus(o, drift(i + 6, t, 0.0028 * k1 * (1 - k2))); }
+    if (k1 <= 0) { const g = pop(t, born, 150, 17), from = onScreen(clamp(a.x, -0.1, 0.1), 0.02, 0.004), q = { ...a }; q.x = lerp(from[0], a.x, g); q.y = lerp(from[1], a.y, g); q.z = lerp(from[2], a.z, g); o = { ...plus(q, drift(i, t, 0.0035)), s: Math.max(0, lerp(0.12, 1, g)) * (t > born ? 1 : 0), op: prog(t, born, born + 0.1), A: T.win[i], side: C.g2, gloss: 0.55, sh: 1.05 }; }
+    else { const f = flip(k1), q = arc(mixP(plus({ ...a }, drift(i, t, 0.0035)), b, k1), k1, 0.05, 0.10); q.ry += f.ry; o = { ...q, A: f.back ? T.app[i] : T.win[i], side: f.back ? C.edge : C.g2, gloss: f.back ? 1 : 0.55, sh: 1 }; plus(o, drift(i + 6, t, 0.0028 * k1 * (1 - k2))); }
     if (k2 > 0) { const q = arc(mixP(o, tgt, k2), k2, 0.012, isMini ? 0.13 : 0.06); if (i === 1) q.x += 0.13 * Math.sin(Math.PI * k2); o = { ...o, ...q, A: T.app[i], B: isMini ? T.mini[i - 3] : T.node[i], mix: isMini ? ez(k2, 0.6, 0.9) : ez(k2, 0.25, 0.75), thru: 1, gloss: 1 }; }
     const live = t > ACTIVE;
-    if (!isMini && k2 >= 1) { const tb = { 0: Q.nodeTicks.crm, 2: Q.nodeTicks.sheet, 1: Q.nodeTicks.email }[i] - 0.03; o.bd = pop(t, tb, 330, 17); o.glowCol = '#1fb5a6'; o.glow = 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + (live ? 0.10 : 0); }
+    if (!isMini && k2 >= 1) { const tb = { 0: Q.nodeTicks.crm, 2: Q.nodeTicks.sheet, 1: Q.nodeTicks.email }[i] - 0.03; o.bd = pop(t, tb, 330, 17); o.glowCol = C.okGlow; o.glow = 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + (live ? 0.10 : 0); }
     if (t > 12.1) { const x = ez(t, 12.1, 12.8, E.inCubic); if (!isMini) { o.x += (o.x - L.eng.x) * x * 1.5; o.y += (o.y - L.eng.y) * x * 1.5; o.z -= x * 0.05; } else o.op = 1 - ez(t, 12.12, 12.32); }
     if (isMini && t > ACTIVE - 0.5) { const f = flashAt(t), k = 1 + 0.035 * f; o.x = L.eng.x + (o.x - L.eng.x) * k; o.y = L.eng.y + (o.y - L.eng.y) * k; o.z += 0.02 * f; o.s = (o.s || 1) * k; o.sh = 0.6; }
     app[i] = cd.pose(o);
@@ -183,10 +184,10 @@ function update(t, cam, thr) {
       const A = L.app[a], B = L.app[b], k = ez(t, t0, t1, bez(0.4, 0, 0.45, 1)), out = 1 - ez(t, t1 + 0.35 + i * 0.1, t1 + 0.7 + i * 0.1), q = { x: lerp(A.x + ox, B.x + ox2, k), y: lerp(A.y + oy, B.y + oy2, k), z: Z + 0.075 + Math.sin(k * 3.14) * 0.03, w: 0.127, h: 0.0366, r: 0.0098, d: 0.005 }, inn = pop(t, t0 - 0.15, 260, 20);
       const td = Q.duplicates[i] - 0.02, sp = soft(prog(t, td, td + 0.6)); O.chip[i][0].pose({ ...q, ...{ rz: noise1(t * 0.6, 90 + i) * 0.05 }, s: inn * out, op: out, sh: 1.1, soft: 1.6 });
       O.chip[i][1].pose({ ...q, x: q.x + 0.052 * sp, y: q.y - 0.027 * sp, z: q.z - 0.012, rz: 0.035 * sp, s: inn * out, op: out * ez(sp, 0, 0.1), sh: 1.1, soft: 1.6 });
-      O.dup[i].pose({ x: q.x + 0.052 * sp + 0.05, y: q.y - 0.027 * sp - 0.024, z: q.z + 0.006, w: 0.0785, h: 0.0227, r: 0.0113, d: 0.004, rz: 0.035, s: pop(t, td + 0.25, 380, 20) * out, op: out, sh: 0.8, soft: 1.6 });
+      O.dup[i].pose({ x: q.x + 0.052 * sp + 0.05, y: q.y - 0.027 * sp - 0.024, z: q.z + 0.006, w: 0.0868, h: 0.0256, r: 0.0128, d: 0.004, rz: 0.035, s: pop(t, td + 0.25, 380, 20) * out, op: out, sh: 0.8, soft: 1.6 });
     });
   } else hide(O.chip, O.dup);
-  // ---- first orange lines (end of scene 2)
+  // ---- first gold lines (end of scene 2)
   if (t > 6.95 && t < 8.7 && app.length === 6) {
     const out = 1 - ez(t, 8.25, 8.6), W1 = [[app[1], 'r', app[2], 'l'], [app[4], 'r', app[5], 'l'], [app[1], 'b', app[4], 't'], [app[2], 'b', app[5], 't'], [app[0], 'r', app[1], 'l']];
     W1.forEach(([a, s, b, e], i) => { const p = edge(a, s, i < 2 ? 0.0 : 0), q = edge(b, e, 0), head = ez(t, Q.links[i], Q.links[i] + 0.5), pts = s === 'r' ? [p, [(p[0] + q[0]) / 2, p[1], p[2]], [(p[0] + q[0]) / 2, q[1], q[2]], q] : [p, [p[0], (p[1] + q[1]) / 2, p[2]], [q[0], (p[1] + q[1]) / 2, q[2]], q]; O.link[i].set(pts, { head, o: out, rad: 0.0026, r: 0.012 }); });
@@ -195,9 +196,9 @@ function update(t, cam, thr) {
   // ---- scene 3: engine, chain, notification
   if (t > 8.2 && t < SWAP) {
     const k = pop(t, 8.66, 130, 15), on = ez(t, ACTIVE - 0.02, ACTIVE + 0.18), flash = flashAt(t), x = E.inCubic(prog(t, 12.1, 12.8));
-    const e = O.engine.pose({ ...L.eng, z: L.eng.z + 0.02 * flash, s: k * (1 + 0.035 * flash), A: T.eng[0], B: T.eng[1], mix: on, side: on > 0.5 ? '#0a6b61' : '#141b31', glowCol: '#1fb5a6', glow: 0.32 * on + 0.5 * flash, op: t > 12.62 ? 0 : 1 });
+    const e = O.engine.pose({ ...L.eng, z: L.eng.z + 0.02 * flash, s: k * (1 + 0.035 * flash), ...(on < 0.35 ? { A: T.eng[0], B: T.eng[2], mix: on / 0.35 } : { A: T.eng[2], B: T.eng[1], mix: (on - 0.35) / 0.65 }), side: on > 0.5 ? C.okSide : C.edge, glowCol: C.okGlow, glow: 0.32 * on + 0.5 * flash, op: t > 12.62 ? 0 : 1 });
     const nk = soft(prog(t, 8.75, 9.55)), n = { ...L.node.n }; n.y -= 0.12 * (1 - nk); const tb = Q.nodeTicks.note - 0.03;
-    const nt = O.note.pose({ ...n, x: n.x + (n.x - L.eng.x) * x * 1.5, y: n.y + (n.y - L.eng.y) * x * 1.5, z: n.z - 0.05 * x, op: ez(t, 8.75, 9.1), A: T.node.n, bd: pop(t, tb, 330, 17), glowCol: '#1fb5a6', glow: 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + 0.1 * on });
+    const nt = O.note.pose({ ...n, x: n.x + (n.x - L.eng.x) * x * 1.5, y: n.y + (n.y - L.eng.y) * x * 1.5, z: n.z - 0.05 * x, op: ez(t, 8.75, 9.1), A: T.node.n, bd: pop(t, tb, 330, 17), glowCol: C.okGlow, glow: 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + 0.1 * on });
     if (t > 9.0 && app[0]) {
       const cr = app[0], sp = app[2], em = app[1], ix = e.w * 0.5, vx = L.eng.x + ix + 0.026, ox = sp.w * 0.27, fade = 1 - ez(t, 12.1, 12.4), T0 = Q.chain;
       const C1 = edge(cr, 'b', 0), C2 = edge(sp, 'b', 0), y0 = L.eng.y + e.h * 0.16, zz = L.eng.z - 0.008;
@@ -215,7 +216,7 @@ function update(t, cam, thr) {
     if (t < SWAP) { k = bez(0.6, 0, 0.55, 1)(prog(t, 12.12, 12.72)); a = { p: toCam([L.eng.x, L.eng.y, L.eng.z + 0.004]), w: L.eng.w, h: L.eng.h, q: inv.clone() }; } else { k = 1 - soft(prog(t, SWAP, 13.72)); a = { p: toCam(onScreen(0, 0, 0.0006)), w: SW, h: SH, q: inv.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -TILT)) }; }
     const pc = a.p.clone().lerp(full.p, k), q = cam.quaternion.clone().multiply(a.q.clone().slerp(full.q, k)), w = pc.clone().applyQuaternion(cam.quaternion).add(new THREE.Vector3(...c.p)), eu = new THREE.Euler().setFromQuaternion(q, 'YXZ');
     if (t >= 12.6) DP = { c: w, q, s: lerp(a.w, full.w, k) / SW, sy: lerp(a.h, full.h, k) / SH, eu };
-    O.dash.pose({ x: w.x, y: w.y, z: w.z, rx: eu.x, ry: eu.y, rz: eu.z, w: lerp(a.w, full.w, k), h: lerp(a.h, full.h, k), r: lerp(t < SWAP ? L.eng.r : 0.0012, 0.004, k), d: lerp(t < SWAP ? 0.008 : 0.0004, 0.002, k), ...(t < 12.25 ? { A: T.eng[1], B: T.teal, mix: ez(t, 12.1, 12.24) } : { A: T.teal, B: T.dash[0], mix: ez(t, 12.27, 12.52) }), side: '#0a6b61', gloss: lerp(0.35, 0.8, t < SWAP ? 1 : k), sh: t < SWAP ? 1 : k });
+    O.dash.pose({ x: w.x, y: w.y, z: w.z, rx: eu.x, ry: eu.y, rz: eu.z, w: lerp(a.w, full.w, k), h: lerp(a.h, full.h, k), r: lerp(t < SWAP ? L.eng.r : 0.0012, 0.004, k), d: lerp(t < SWAP ? 0.008 : 0.0004, 0.002, k), ...(t < 12.25 ? { A: T.eng[1], B: T.live, mix: ez(t, 12.1, 12.24) } : { A: T.live, B: T.dash[0], mix: ez(t, 12.27, 12.52) }), side: C.okSide, gloss: lerp(0.35, 0.8, t < SWAP ? 1 : k), sh: t < SWAP ? 1 : k });
   } else hide(O.dash);
 
   // ---- six steps: on the laptop, then the tidy column, then the ecosystem, then a faint diagram
@@ -223,11 +224,11 @@ function update(t, cam, thr) {
   for (let i = 0; i < 6; i++) {
     const cd = O.step[i]; if (t < 12.6) { hide(cd); continue; }
     const s = L.step[i], ta = STEP_T[i], on = ez(t, ta, ta + 0.22), hot = Math.max(0, 1 - Math.abs(t - ta - 0.22) / 0.5), wake = pop(t, 12.62 + i * 0.04, 260, 22), lift = 0.0026 + 0.0035 * on + 0.0045 * hot, P0 = DP ? new THREE.Vector3(s.sx * DP.s, s.sy * DP.sy, lift * wake * DP.s).applyQuaternion(DP.q).add(DP.c).toArray() : onScreen(s.sx, s.sy, lift * wake), m = DP ? DP.s : 1;
-    let o = { x: P0[0], y: P0[1], z: P0[2], w: s.w * m, h: s.h * (DP ? DP.sy : 1), r: s.r * m, d: s.d * m, rx: DP ? DP.eu.x : -TILT, ry: DP ? DP.eu.y : 0, rz: DP ? DP.eu.z : 0, s: 0.8 + 0.2 * wake + 0.035 * hot, op: ez(t, 12.6 + i * 0.04, 12.75 + i * 0.04), A: T.idle[i], B: T.done[i], mix: on, sh: 1, glow: 0.75 * hot, bd: pop(t, ta + 0.16, 360, 17), bdr: s.h * 0.235 * m, bdAt: [(s.w / 2 - s.h * 0.2) * m, s.h * 0.3 * m] };
+    let o = { x: P0[0], y: P0[1], z: P0[2], w: s.w * m, h: s.h * (DP ? DP.sy : 1), r: s.r * m, d: s.d * m, rx: DP ? DP.eu.x : -TILT, ry: DP ? DP.eu.y : 0, rz: DP ? DP.eu.z : 0, s: 0.8 + 0.2 * wake + 0.035 * hot, op: ez(t, 12.6 + i * 0.04, 12.75 + i * 0.04), A: T.idle[i], B: T.done[i], mix: on, thru: 1, sh: 1, glow: 0.75 * hot, bd: pop(t, ta + 0.16, 360, 17), bdr: s.h * 0.235 * m, bdAt: [(s.w / 2 - s.h * 0.2) * m, s.h * 0.3 * m] };
     const k1 = soft(prog(t, 18.5 + i * 0.06, 19.85 + i * 0.07));
     if (k1 > 0) { const wide = soft(prog(t, 22.2 + i * 0.04, 24.0 + i * 0.05)), tg = mixP(L.rowA[i], L.rowB[i], wide), q = arc(mixP(o, tg, k1), k1, 0.03, 0.11); q.rz = Math.sin(Math.PI * k1) * (i % 2 ? 0.05 : -0.05); o = { ...o, ...q, s: 1, ...(wide > 0 ? { A: T.row[i], B: T.wide[i], aspA: 3.4, aspB: 5, mix: ez(wide, 0.8, 0.96), thru: 2 } : { A: T.done[i], B: T.row[i], aspA: s.w / s.h, aspB: 3.4, mix: ez(k1, 0.35, 0.8), thru: 1 }), glow: 0, bdr: lerp(s.h * 0.235, tg.h * 0.4, k1), bdAt: [q.w / 2 - lerp(s.h * 0.2, tg.h * 0.36, k1), lerp(s.h * 0.3, 0, k1)] }; plus(o, drift(i + 20, t, 0.0011 * k1)); o.dim = lerp(1, 1.05, wide); }
     const k2 = soft(prog(t, E6 + i * 0.06, E6 + 1.15 + i * 0.06));
-    if (k2 > 0) { const ec = FAN[i], f = flip(k2), q = arc(mixP(o, L.eco[ec], k2), k2, 0, 0.05 + 0.03 * i), tb = Q.ecoTicks[ec] - 0.03; q.ry += f.ry; const hot6 = Math.max(0, 1 - Math.abs(t - tb - 0.12) / 0.5); o = { ...o, ...q, dim: 1, A: f.back ? T.eco[ec] : T.wide[i], aspA: f.back ? 1 / 0.6275 : 5, aspB: 0, mix: 0, thru: 0, bd: f.back ? pop(t, tb, 330, 17) * ez(t, tb - 0.01, tb) : 1 - ez(k2, 0.1, 0.4), bdr: f.back ? L.eco[ec].h * 0.27 : o.bdr, bdAt: f.back ? [q.w / 2 - L.eco[ec].h * 0.24, q.h / 2 - L.eco[ec].h * 0.24] : o.bdAt, glow: 0.5 * hot6, glowCol: '#1fb5a6' }; plus(o, drift(i + 30, t, 0.0014)); }
+    if (k2 > 0) { const ec = FAN[i], f = flip(k2), q = arc(mixP(o, L.eco[ec], k2), k2, 0, 0.05 + 0.03 * i), tb = Q.ecoTicks[ec] - 0.03; q.ry += f.ry; const hot6 = Math.max(0, 1 - Math.abs(t - tb - 0.12) / 0.5); o = { ...o, ...q, dim: 1, A: f.back ? T.eco[ec] : T.wide[i], aspA: f.back ? 1 / 0.6275 : 5, aspB: 0, mix: 0, thru: 0, bd: f.back ? pop(t, tb, 330, 17) * ez(t, tb - 0.01, tb) : 1 - ez(k2, 0.1, 0.4), bdr: f.back ? L.eco[ec].h * 0.27 : o.bdr, bdAt: f.back ? [q.w / 2 - L.eco[ec].h * 0.24, q.h / 2 - L.eco[ec].h * 0.24] : o.bdAt, glow: 0.5 * hot6, glowCol: C.okGlow }; plus(o, drift(i + 30, t, 0.0014)); }
     const gh = ez(t, 29.7, 30.9); if (gh > 0) { const k3 = soft(prog(t, 29.62, 31.5)), w0 = o.w; Object.assign(o, mixP(o, L.halo[FAN[i]], k3)); const f = o.w / w0; o.bdr *= f; o.bdAt = o.bdAt.map((v) => v * f); o.ghost = 0.84 * gh; o.sh = 1 - gh; o.glow = 0; o.gloss = 1 - gh; o.bd = 1; }
     st[i] = cd.pose(o);
   }
@@ -245,7 +246,7 @@ function update(t, cam, thr) {
     const F = c.focus, clip = [-1e6, div * px], gone = ez(t, 22.3, 23.9), op = 1 - ez(t, 22.9, 24.1), u = O.plate.material.uniforms, dp = F - 0.05, wpx = 720, hpx = 1960, pan = lerp(-20, -60, ez(t, 19, 24.4, E.linear)), P = at(c, 300 + pan, 960, dp), sc = dp / K;
     O.plate.visible = true; O.plate.position.set(...P); O.plate.quaternion.copy(cam.quaternion); O.plate.scale.set(wpx * sc, hpx * sc, 1); u.clip.value.set(...clip); u.opacity.value = op; u.sat.value = lerp(0.42, 0.05, gone); u.dim.value = lerp(1.0, 0.9, gone); const s0 = 1.16, x0 = 38; u.uvr.value.set(x0 / 700, 1 - hpx / s0 / 1720, (x0 + wpx / s0) / 700, 1);   // photo is 700 x 1720
     const W5 = [[112, 1168, 268, -0.05, 1, 19.75], [430, 1235, 262, 0.045, 2, 20.1], [128, 1448, 292, 0.03, 4, 20.5], [418, 1530, 280, -0.035, 0, 20.9], [262, 1716, 270, 0.02, 3, 21.3]];
-    O.pl.forEach((cd, i) => { const [x, y, w, rz, tx, tb] = W5[i], k = pop(t, tb, 190, 16), d = F - 0.09 - i * 0.012, Q = at(c, x + pan * 0.4 + noise1(t * 0.8, 200 + i) * 7, y + noise1(t * 0.7, 210 + i) * 8, d), eu = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ'); cd.pose({ x: Q[0], y: Q[1], z: Q[2], rx: eu.x, ry: eu.y, rz: rz + noise1(t * 0.6, 220 + i) * 0.02, w: w * d / K, h: w * 0.639 * d / K, r: w * 0.045 * d / K, d: 0.003, s: k, op: op * (t > tb ? 1 : 0), A: T.win[tx], side: '#d5dbe2', gloss: 0.3, dim: lerp(0.97, 0.86, gone), clip, sh: 1.1, soft: 1.3 }); });
+    O.pl.forEach((cd, i) => { const [x, y, w, rz, tx, tb] = W5[i], k = pop(t, tb, 190, 16), d = F - 0.09 - i * 0.012, Q = at(c, x + pan * 0.4 + noise1(t * 0.8, 200 + i) * 7, y + noise1(t * 0.7, 210 + i) * 8, d), eu = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ'); cd.pose({ x: Q[0], y: Q[1], z: Q[2], rx: eu.x, ry: eu.y, rz: rz + noise1(t * 0.6, 220 + i) * 0.02, w: w * d / K, h: w * 0.639 * d / K, r: w * 0.045 * d / K, d: 0.003, s: k, op: op * (t > tb ? 1 : 0), A: T.win[tx], side: C.sideLight, gloss: 0.3, dim: lerp(0.97, 0.86, gone), clip, sh: 1.1, soft: 1.3 }); });
     const a = at(c, div, lerp(-40, 560, ez(t, 19.5, 20.1)), F - 0.16), b = at(c, div, 1960, F - 0.16), pm = (F - 0.16) / K; O.div.set([a, b], { rad: 3.2 * pm, ext: 34 * pm, r: 0, o: ez(t, 19.05, 19.2) * (1 - ez(t, 24.0, 24.4)), glow: 1.2, pulses: [((t - 19) * 0.55) % 1] });
   } else hide(O.plate, O.pl, O.div);
   // the column's own line
@@ -253,7 +254,7 @@ function update(t, cam, thr) {
 
   // ---- scene 6: hub and network
   if (t > 24.6) {
-    const gh = ez(t, 29.7, 30.9), hb = O.hub.pose({ ...mixP(L.hub, L.hub7, soft(prog(t, 29.62, 31.5))), s: pop(t, Q.hub - 0.05, 130, 15), glowCol: '#1fb5a6', glow: (0.3 + 0.08 * Math.sin(t * 3)) * (1 - gh), ghost: 0.84 * gh, sh: 1 - gh, gloss: 1 - gh }), e = FAN.map((_, k) => st[FAN.indexOf(k)]), z = hb.z - 0.016, lines = [];
+    const gh = ez(t, 29.7, 30.9), hb = O.hub.pose({ ...mixP(L.hub, L.hub7, soft(prog(t, 29.62, 31.5))), s: pop(t, Q.hub - 0.05, 130, 15), glowCol: C.okGlow, glow: (0.3 + 0.08 * Math.sin(t * 3)) * (1 - gh), ghost: 0.84 * gh, sh: 1 - gh, gloss: 1 - gh }), e = FAN.map((_, k) => st[FAN.indexOf(k)]), z = hb.z - 0.016, lines = [];
     const top = e[0], ur = e[1], lr = e[2], bt = e[3], ll = e[4], ul = e[5], L2 = (a, b) => [a, b], q = (x, y) => [x, y, z];
     lines.push(L2(q(hb.x, hb.y + hb.h / 2), q(hb.x, top.y - top.h / 2)), L2(q(hb.x, hb.y - hb.h / 2), q(hb.x, bt.y + bt.h / 2)));
     const ix = ur.x - ur.w * 0.24, jx = ul.x + ul.w * 0.24; lines.push([q(hb.x + hb.w / 2, hb.y), q(ix, hb.y), q(ix, ur.y - ur.h / 2)], [q(hb.x - hb.w / 2, hb.y), q(jx, hb.y), q(jx, ul.y - ul.h / 2)], [q(hb.x + hb.w / 2, hb.y), q(ix, hb.y), q(ix, lr.y + lr.h / 2)], [q(hb.x - hb.w / 2, hb.y), q(jx, hb.y), q(jx, ll.y + ll.h / 2)]);

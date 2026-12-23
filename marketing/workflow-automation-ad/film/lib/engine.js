@@ -2,6 +2,7 @@
 // the lens and moment in the shutter, averaged in linear light: real depth of field, motion blur and anti-aliasing.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { C, ROOM } from './theme.js';
 export { THREE };
 export const W = 1080, H = 1920, FOV = 38;
 
@@ -18,7 +19,7 @@ export class Engine {
     const cv = document.createElement('canvas'); cv.width = this.w; cv.height = this.h;
     const R = this.R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, preserveDrawingBuffer: true });
     R.setPixelRatio(1); R.setSize(this.w, this.h, false); R.autoClear = false; R.toneMapping = THREE.NoToneMapping;
-    R.setClearColor(0xd9dde1, 1);
+    R.setClearColor(0xdddcd8, 1);
     this.rt = new THREE.WebGLRenderTarget(this.w, this.h, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.acc = new THREE.WebGLRenderTarget(this.w, this.h, { type: THREE.FloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.add = fsq('uniform sampler2D t; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(min(texture2D(t, vUv).rgb, vec3(4.)) * k, 1.); }',
@@ -50,7 +51,7 @@ export class Engine {
     const gl = new GLTFLoader(); this.set = {};
     await Promise.all(names.map(async (n) => {
       const [g, t] = await Promise.all([gl.loadAsync(`${dir}/${n}.glb`), this.image(`${dir}/${n}.${ext}`, false)]);
-      const mat = new THREE.MeshBasicMaterial({ map: t, side: n === 'plant' ? THREE.DoubleSide : THREE.FrontSide });
+      const mat = new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(...ROOM), side: n === 'plant' ? THREE.DoubleSide : THREE.FrontSide });
       g.scene.traverse((o) => { if (o.isMesh) o.material = mat; });
       this.scene.add(g.scene); this.set[n] = g.scene;
     }));
@@ -59,7 +60,7 @@ export class Engine {
   // cam: { p, t, roll, focus (m), lens (m, aperture radius) }.  update(time) poses everything for one moment.
   render(t, { samples = 20, shutter = 1 / 60, camAt, update, gain = 1 }) {
     const { R, cam } = this, N = samples; this.samples = N;
-    R.setRenderTarget(this.acc); R.setClearColor(0, 0); R.clear(); R.setClearColor(0xd9dde1, 1);
+    R.setRenderTarget(this.acc); R.setClearColor(0, 0); R.clear(); R.setClearColor(0xdddcd8, 1);
     this.add.mat.uniforms.k.value = 1 / N;
     const right = new THREE.Vector3(), up = new THREE.Vector3(), fw = new THREE.Vector3();
     for (let i = 0; i < N; i++) {
@@ -99,23 +100,23 @@ const cardFrag = `uniform sampler2D tA, tB; uniform float fitA, fitB, mixAmt, th
     if (opacity < .998 && opacity <= fract(thr + ign(gl_FragCoord.xy))) discard;
     vec3 c = flat3;
     if (useTex) {                                                                                 // fit: artwork stays put on the left while the card gets longer
-      vec3 a = texture2D(tA, vec2(min(vUv.x * fitA, .998), vUv.y)).rgb, b = texture2D(tB, vec2(min(vUv.x * fitB, .998), vUv.y)).rgb, lo = min(a, b);
-      if (thru > 1.5 && vUv.x * size.x > .85 * size.y) lo = min(lo, mix(texture2D(tB, vec2(min(vUv.x * fitB, .998), .1)).rgb, texture2D(tB, vec2(min(vUv.x * fitB, .998), .9)).rgb, clamp((vUv.y - .1) / .8, 0., 1.)));   // rows: right of the icon, clear to the bare card
-      c = thru > .5 ? (mixAmt < .5 ? mix(a, lo, mixAmt * 2.) : mix(lo, b, mixAmt * 2. - 1.)) : mix(a, b, mixAmt);   // thru: light text on a dark card clears before the new text appears, so two labels never overlap
+      vec3 a = texture2D(tA, vec2(min(vUv.x * fitA, .998), vUv.y)).rgb, b = texture2D(tB, vec2(min(vUv.x * fitB, .998), vUv.y)).rgb, lo = thru > 2.5 ? max(a, b) : min(a, b);
+      if (thru > 1.5 && thru < 2.5 && vUv.x * size.x > .85 * size.y) lo = min(lo, mix(texture2D(tB, vec2(min(vUv.x * fitB, .998), .1)).rgb, texture2D(tB, vec2(min(vUv.x * fitB, .998), .9)).rgb, clamp((vUv.y - .1) / .8, 0., 1.)));   // rows: right of the icon, clear to the bare card
+      c = thru > .5 ? (mixAmt < .5 ? mix(a, lo, mixAmt * 2.) : mix(lo, b, mixAmt * 2. - 1.)) : mix(a, b, mixAmt);   // thru: old words clear before the new ones appear, so two labels never overlap (1 light words on dark, 2 rows, 3 dark words on light)
     }
     vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
     vec3 V = normalize(cameraPosition - vP), R = reflect(-V, N);
     float lit = .90 + .16 * dot(N, normalize(vec3(-.55, .45, .75)));                              // window side a little brighter
-    float win = smoothstep(.62, .98, dot(R, normalize(vec3(-.80, .34, .50))));                      // the window mirrored in the surface
+    float win = smoothstep(.62, .98, dot(R, normalize(vec3(-.80, .34, .50))) * 1.12 - (1. - vUv.x) * .34 - (1. - vUv.y) * .10);   // the window mirrored in the surface: slides across a card as it turns
     float fr = pow(1. - clamp(dot(N, V), 0., 1.), 4.);
-    c = c * lit * dim + gloss * (win * .16 + fr * .22) * vec3(1., .985, .965);
+    c = c * lit * dim + gloss * (win * .13 + fr * .20) * vec3(1., .985, .965);
     gl_FragColor = vec4(mix(c, ghostTo, ghost), 1.);
   }`;
 const WHITE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); WHITE.needsUpdate = true;
 export function surface({ tex = null, color = '#ffffff', gloss = 1 } = {}) {
   return new THREE.ShaderMaterial({ vertexShader: cardVert, fragmentShader: cardFrag, uniforms: {
     tA: { value: tex || WHITE }, tB: { value: tex || WHITE }, mixAmt: { value: 0 }, thru: { value: 0 }, fitA: { value: 1 }, fitB: { value: 1 }, opacity: { value: 1 }, thr: { value: 0 }, gloss: { value: gloss },
-    dim: { value: 1 }, ghost: { value: 0 }, ghostTo: { value: new THREE.Color('#dfe3e7') }, flat3: { value: new THREE.Color(color) }, useTex: { value: !!tex },
+    dim: { value: 1 }, ghost: { value: 0 }, ghostTo: { value: new THREE.Color('#e4e3df') }, flat3: { value: new THREE.Color(color) }, useTex: { value: !!tex },
     size: { value: new THREE.Vector2(0, 0) }, rad: { value: .01 }, thick: { value: 1 }, clip: { value: new THREE.Vector2(-1e6, 1e6) } } });
 }
 export function roundedShape(w, h, r) {
@@ -132,7 +133,7 @@ function slabGeo() {
   const body = new THREE.ExtrudeGeometry(roundedShape(w - 2 * bev, h - 2 * bev, r - bev), { depth: d - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 12 });
   body.translate(0, 0, -d + bev - 0.012); return (SLAB = { face, body: tag(body) });
 }
-export function slab({ tex, tex2, side = '#141c33', gloss = 1, w = .2, h = .13, r = .011, depth = .006 } = {}) {
+export function slab({ tex, tex2, side = C.edge, gloss = 1, w = .2, h = .13, r = .011, depth = .006 } = {}) {
   const g = new THREE.Group(), G = slabGeo(), front = new THREE.Mesh(G.face, surface({ tex, gloss })), body = new THREE.Mesh(G.body, surface({ color: side, gloss: gloss * 1.6 }));
   if (tex2) front.material.uniforms.tB.value = tex2; front.frustumCulled = body.frustumCulled = false; g.add(body, front);
   g.userData = { front, body, mats: [front.material, body.material] }; setSize(g, w, h, r, depth); return g;
@@ -141,7 +142,7 @@ export function setSize(g, w, h, r, depth) { Object.assign(g.userData, { w, h, r
 export function setSurf(g, o) { for (const m of g.userData.mats) for (const k in o) if (m.uniforms[k]) m.uniforms[k].value = o[k]; }
 
 // A soft shadow (or, with a colour, a glow) of a rounded rectangle; computed, so any size and softness.
-export function shadow(color = '#1b2438') {
+export function shadow(color = C.shade) {
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { b: { value: new THREE.Vector2(.1, .06) }, r: { value: .011 }, s: { value: .01 },
     o: { value: .3 }, col: { value: new THREE.Color(color) }, ring: { value: 0 }, clip: { value: new THREE.Vector2(-1e6, 1e6) } },
     vertexShader: 'varying vec2 vP; uniform vec2 b; uniform float s; void main(){ vP = position.xy * (b + 3. * s) * 2.; gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 0., 1.); }',
@@ -155,10 +156,10 @@ export function setShadow(q, { w, h, r = 0.011, s = 0.01, o = 0.3, color, ring }
   const u = q.material.uniforms; u.b.value.set(w / 2, h / 2); u.r.value = r; u.s.value = s; u.o.value = o; if (color) u.col.value.set(color); if (ring !== undefined) u.ring.value = ring; q.visible = o > 0.003;
 }
 
-// An orange cable: a ribbon shaded as a tube, with a soft halo, a draw-on head and light pulses that run along it.
+// A gold cable: a ribbon shaded as a tube, with a soft halo, a draw-on head and light pulses that run along it.
 const NP = 4;
 export class Line {
-  constructor({ n = 160, color = '#ff7a1a', hot = '#ffd9b0' } = {}) {
+  constructor({ n = 160, color = C.gold, hot = C.goldHot } = {}) {
     this.n = n; const g = this.geo = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 2 * 3), 3).setUsage(THREE.DynamicDrawUsage));
     g.setAttribute('sv', new THREE.BufferAttribute(new Float32Array(n * 2 * 2), 2).setUsage(THREE.DynamicDrawUsage));
@@ -216,10 +217,10 @@ export function roundPath(pts, r, n) {
 
 // A glowing data particle: always faces the lens.
 export function particle() {
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { o: { value: 1 }, col: { value: new THREE.Color('#ff7a1a') } },
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { o: { value: 1 }, col: { value: new THREE.Color(C.gold) } },
     vertexShader: 'varying vec2 v; void main(){ v = position.xy * 2.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec2 v; uniform float o; uniform vec3 col; void main(){ float d = length(v); float core = smoothstep(.24, .18, d), hot = smoothstep(.17, .08, d);
-      float halo = exp(-d * d * 7.) * .55; float a = max(core, halo) * o; gl_FragColor = vec4(mix(col, vec3(1., .96, .9), hot), a); if (a < .004) discard; }` });
+      float halo = exp(-d * d * 7.) * .55; float a = max(core, halo) * o; gl_FragColor = vec4(mix(col, vec3(1., .975, .90), hot), a); if (a < .004) discard; }` });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); q.frustumCulled = false; q.renderOrder = 4; return q;
 }
 
@@ -238,6 +239,6 @@ export function plate(tex) {
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform sampler2D t; uniform vec4 uvr; uniform vec2 clip; uniform float opacity, sat, dim; varying vec2 vUv;
       void main(){ if (gl_FragCoord.x < clip.x || gl_FragCoord.x > clip.y || opacity < .004) discard;
-        vec3 c = texture2D(t, mix(uvr.xy, uvr.zw, vUv)).rgb; float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l) * vec3(.97, 1., 1.035), c, sat); gl_FragColor = vec4(c * dim, opacity); }` });
+        vec3 c = texture2D(t, mix(uvr.xy, uvr.zw, vUv)).rgb; float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l) * vec3(1.02, 1., .96), c, sat); gl_FragColor = vec4(c * dim, opacity); }` });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); q.frustumCulled = false; q.renderOrder = 0; return q;
 }

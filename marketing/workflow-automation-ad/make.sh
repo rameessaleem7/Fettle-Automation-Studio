@@ -5,7 +5,7 @@
 #   ./make.sh sound    soundtrack only, added to the picture already in out/picture.mp4
 set -euo pipefail
 cd "$(dirname "$0")"
-MODE=${1:-all}; PY=${PYTHON:-python3}; NAME=workflow-automation-ad-35s-9x16; SAVED=${SAVED:-out/beauty}
+MODE=${1:-all}; PY=${PYTHON:-python3}; NAME=fettle-workflow-automation-ad-35s-9x16; SAVED=${SAVED:-out/beauty}
 mkdir -p out final
 together() { local bad=0 p; for p in "$@"; do wait "$p" || bad=1; done; [ $bad = 0 ] || { echo "A part failed, see above." >&2; exit 1; }; }
 

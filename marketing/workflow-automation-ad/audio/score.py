@@ -392,7 +392,7 @@ def compose():
     for i, t in enumerate(Q["duplicates"]):
         for dt, n, g in ((0, "A#3", .9), (0.125, "A3", 1), (0.25, "A#3", 1)):
             ui(bubble(n, 1.15, 0.055), t + dt, 0.20 * g, [-.25, .1, .4][i], f"duplicate {i + 1}" if dt == 0.25 else None)
-    # first orange lines
+    # first gold lines
     for i, t in enumerate(Q["links"]):
         n = ["A4", "B4", "D5", "E5", "A5"][i]
         ui(zipper(0.46, "A3", n), t, 0.10, -0.5 + 0.25 * i)

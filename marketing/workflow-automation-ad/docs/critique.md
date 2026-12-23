@@ -1,6 +1,7 @@
 # Review notes
 
-What was found when the film was checked, and what changed.
+What was found when the film was checked, and what changed. Rounds 1 to 5 were on the first version, in the brief's navy,
+orange and teal. Round 6 is the Fettle version.
 
 ## Round 1: draft stills
 
@@ -47,6 +48,19 @@ What was found when the film was checked, and what changed.
 |---|---|
 | The laptop's dark frame poked through the dashboard for 0.4 s as it landed (13.0–13.4 s) | The laptop now stays behind the dashboard until it has landed |
 | When a card's text changed, old and new words sat on top of each other for a few frames (clearest at 23.5 s) | The old words clear before the new ones appear |
+
+## Round 6: the Fettle version
+
+| Found | Changed |
+|---|---|
+| The brief's button promised a free audit, but Fettle's audit is a paid service | The button is Fettle's own: "Book a 30-minute Hourback call" |
+| Small text inside the cards was under Fettle's 28 px guide for phones | Raised to about 28 px in scenes 2 to 6. The windows in scene 1 stay small on purpose: they are there to look like too much |
+| The wider logo looked smoky as dark cards passed behind it | It fades out for about half a second in those three moments |
+| Near-black cards flashed a flat grey as they turned over | The window's reflection now slides across them |
+| The dashboard's title almost touched the edge of the frame in scene 4 | Lined up with the cards below it |
+| The Automation symbol looked like a telephone handset at phone size | Replaced with the lightning bolt from the site's workflow diagrams |
+| Old and new words overlapped for a few frames as each step finished, and as the engine went live | The old word clears before the new one appears |
+| White icons were too faint on gold (about 2.6:1) | Icons and button text are near-black on gold (about 7:1) |
 
 ## Sound
 
