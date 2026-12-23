@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => {
   const f = path.join(ROOT, decodeURIComponent(u.pathname)); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(b); });
 }).listen(0, '127.0.0.1'); await new Promise((k) => srv.once('listening', k));
 const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }), pg = await br.newPage({ viewport: { width: 600, height: 800 } });
-pg.on('pageerror', (e) => { console.error('page error:', e.message, e.stack?.split('\n')[1] || ''); }); pg.on('console', (m) => { if (m.type() === 'error' || m.text().includes('THREE')) console.error('console:', m.text().slice(0, 600)); });
+pg.on('pageerror', (e) => { console.error('page error:', e.message, e.stack?.split('\n')[1] || ''); process.exit(1); }); pg.on('console', (m) => { if (m.type() === 'error' || m.text().includes('THREE')) console.error('console:', m.text().slice(0, 600)); });
 await pg.goto(`http://127.0.0.1:${srv.address().port}/film/index.html?render=1&scale=${scale}`); await pg.waitForFunction(() => window.READY, null, { timeout: 120000 });
 const T0 = Date.now(), name = (i) => String(i).padStart(5, '0') + '.z';
 if (at) {

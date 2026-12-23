@@ -25,7 +25,7 @@ Then build it again:
 ./make.sh
 ```
 
-If the 3-D frames from an earlier build are still in `out/beauty`, words, logo and button take only a few minutes:
+If the 3-D frames from an earlier build are still in `out/beauty`, words, logo and button take about seven minutes:
 
 ```bash
 ./make.sh words
@@ -40,7 +40,7 @@ If the 3-D frames from an earlier build are still in `out/beauty`, words, logo a
 npm install && npx playwright install chromium && pip install numpy scipy
 ```
 
-No graphics card is needed. A full build takes about half an hour on four processor cores and about 3 GB of disk space.
+No graphics card is needed. A full build took about 40 minutes on four processor cores, and needs about 3 GB of disk space.
 
 To look at single frames while working, give the times in seconds. They are saved in `out/stills`:
 

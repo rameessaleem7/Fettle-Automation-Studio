@@ -92,12 +92,17 @@ const IGN = 'float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.067
 const cardVert = `attribute vec2 aC, aO; uniform vec2 size; uniform float rad, thick; varying vec2 vUv; varying vec3 vN, vP; void main(){
   vec3 p = position; vUv = uv; if (size.x > 0.) { p = vec3(aC * (size * .5 - rad) + aO * rad, position.z * thick); vUv = p.xy / size + .5; }
   vec4 w = modelMatrix * vec4(p, 1.); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`;
-const cardFrag = `uniform sampler2D tA, tB; uniform float fitA, fitB, mixAmt, opacity, thr, gloss, dim, ghost; uniform vec3 flat3, ghostTo; uniform bool useTex; uniform vec2 clip;
+const cardFrag = `uniform sampler2D tA, tB; uniform float fitA, fitB, mixAmt, thru, opacity, thr, gloss, dim, ghost; uniform vec3 flat3, ghostTo; uniform bool useTex; uniform vec2 clip, size;
   varying vec2 vUv; varying vec3 vN, vP; ${IGN}
   void main(){
     if (gl_FragCoord.x < clip.x || gl_FragCoord.x > clip.y) discard;
     if (opacity < .998 && opacity <= fract(thr + ign(gl_FragCoord.xy))) discard;
-    vec3 c = useTex ? mix(texture2D(tA, vec2(min(vUv.x * fitA, .998), vUv.y)).rgb, texture2D(tB, vec2(min(vUv.x * fitB, .998), vUv.y)).rgb, mixAmt) : flat3;   // fit: artwork stays put on the left while the card gets longer
+    vec3 c = flat3;
+    if (useTex) {                                                                                 // fit: artwork stays put on the left while the card gets longer
+      vec3 a = texture2D(tA, vec2(min(vUv.x * fitA, .998), vUv.y)).rgb, b = texture2D(tB, vec2(min(vUv.x * fitB, .998), vUv.y)).rgb, lo = min(a, b);
+      if (thru > 1.5 && vUv.x * size.x > .85 * size.y) lo = min(lo, mix(texture2D(tB, vec2(min(vUv.x * fitB, .998), .1)).rgb, texture2D(tB, vec2(min(vUv.x * fitB, .998), .9)).rgb, clamp((vUv.y - .1) / .8, 0., 1.)));   // rows: right of the icon, clear to the bare card
+      c = thru > .5 ? (mixAmt < .5 ? mix(a, lo, mixAmt * 2.) : mix(lo, b, mixAmt * 2. - 1.)) : mix(a, b, mixAmt);   // thru: light text on a dark card clears before the new text appears, so two labels never overlap
+    }
     vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
     vec3 V = normalize(cameraPosition - vP), R = reflect(-V, N);
     float lit = .90 + .16 * dot(N, normalize(vec3(-.55, .45, .75)));                              // window side a little brighter
@@ -109,7 +114,7 @@ const cardFrag = `uniform sampler2D tA, tB; uniform float fitA, fitB, mixAmt, op
 const WHITE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); WHITE.needsUpdate = true;
 export function surface({ tex = null, color = '#ffffff', gloss = 1 } = {}) {
   return new THREE.ShaderMaterial({ vertexShader: cardVert, fragmentShader: cardFrag, uniforms: {
-    tA: { value: tex || WHITE }, tB: { value: tex || WHITE }, mixAmt: { value: 0 }, fitA: { value: 1 }, fitB: { value: 1 }, opacity: { value: 1 }, thr: { value: 0 }, gloss: { value: gloss },
+    tA: { value: tex || WHITE }, tB: { value: tex || WHITE }, mixAmt: { value: 0 }, thru: { value: 0 }, fitA: { value: 1 }, fitB: { value: 1 }, opacity: { value: 1 }, thr: { value: 0 }, gloss: { value: gloss },
     dim: { value: 1 }, ghost: { value: 0 }, ghostTo: { value: new THREE.Color('#dfe3e7') }, flat3: { value: new THREE.Color(color) }, useTex: { value: !!tex },
     size: { value: new THREE.Vector2(0, 0) }, rad: { value: .01 }, thick: { value: 1 }, clip: { value: new THREE.Vector2(-1e6, 1e6) } } });
 }

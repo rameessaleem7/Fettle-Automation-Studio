@@ -32,6 +32,21 @@ What was found when the film was checked, and what changed.
 | Cards almost touched the edge of the frame at 12 s | Moved in from the edge |
 | Moving dots on the lines were hard to see on a phone | About a third larger |
 | The office wall looked grey when it filled the frame | Lit more brightly in those scenes |
+| The third benefit was only readable for about a second | Second and third benefits come in sooner |
+
+## Round 4: the closing frame, close up
+
+| Found | Changed |
+|---|---|
+| White text on the orange button was just under the 3:1 contrast guide (2.9:1) | The button is a shade deeper (3.3:1) |
+| The area under the desk was heavy and grey, with a small dark mark on the edge | Soft light rises from the bottom of the frame. It also gives the web address a clean place to sit |
+
+## Round 5: the finished file, every second frame of each transition
+
+| Found | Changed |
+|---|---|
+| The laptop's dark frame poked through the dashboard for 0.4 s as it landed (13.0–13.4 s) | The laptop now stays behind the dashboard until it has landed |
+| When a card's text changed, old and new words sat on top of each other for a few frames (clearest at 23.5 s) | The old words clear before the new ones appear |
 
 ## Sound
 

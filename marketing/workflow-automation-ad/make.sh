@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # make.sh: builds the finished film into final/
-#   ./make.sh          everything from scratch (about half an hour on four processor cores, no graphics card needed)
-#   ./make.sh words    text, logo and button only, over the 3-D frames already saved in out/beauty (a few minutes)
+#   ./make.sh          everything from scratch (about 40 minutes on four processor cores, no graphics card needed)
+#   ./make.sh words    text, logo and button only, over the 3-D frames already saved in out/beauty (about 7 minutes)
 #   ./make.sh sound    soundtrack only, added to the picture already in out/picture.mp4
 set -euo pipefail
 cd "$(dirname "$0")"

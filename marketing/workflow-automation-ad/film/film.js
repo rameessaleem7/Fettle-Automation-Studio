@@ -53,12 +53,12 @@ class Card {
     this.g = new THREE.Group(); this.g.rotation.order = 'YXZ'; this.s = slab({ tex, tex2, side, gloss }); this.a = shadow(); this.b = shadow(); this.h = shadow('#ff7a1a'); this.bd = new THREE.Mesh(PLANE, flat(badgeTex)); this.bd.renderOrder = 5;
     this.g.add(this.s, this.a, this.b, this.h, this.bd); this.g.visible = false; scene.add(this.g); HASH.push(...this.s.userData.mats); this.mats = this.s.userData.mats; this.p = {};
   }
-  // o: x y z w h r d | rx ry rz s | op dim ghost gloss | A B mix side | sh soft lift | glow glowCol | bd bdr | clip
+  // o: x y z w h r d | rx ry rz s | op dim ghost gloss | A B mix thru side | sh soft lift | glow glowCol | bd bdr | clip
   pose(o) {
     const p = this.p = { rx: 0, ry: 0, rz: 0, s: 1, op: 1, dim: 1, ghost: 0, gloss: 1, mix: 0, sh: 1, soft: 1, glow: 0, glowCol: '#ff7a1a', bd: 0, d: 0.006, r: 0.011, ...o };
     this.g.visible = p.op > 0.004 && p.s > 0.004; if (!this.g.visible) return p;
     this.g.position.set(p.x, p.y, p.z); this.g.rotation.set(p.rx, p.ry, p.rz); this.g.scale.setScalar(p.s); setSize(this.s, p.w, p.h, p.r, p.d);
-    const [f, b] = this.mats, asp = p.w / p.h; f.uniforms.mixAmt.value = p.mix; f.uniforms.fitA.value = p.aspA ? asp / p.aspA : 1; f.uniforms.fitB.value = p.aspB ? asp / p.aspB : 1; if (p.A) f.uniforms.tA.value = p.A; if (p.B) f.uniforms.tB.value = p.B; if (p.side) b.uniforms.flat3.value.set(p.side);
+    const [f, b] = this.mats, asp = p.w / p.h; f.uniforms.mixAmt.value = p.mix; f.uniforms.thru.value = p.thru || 0; f.uniforms.fitA.value = p.aspA ? asp / p.aspA : 1; f.uniforms.fitB.value = p.aspB ? asp / p.aspB : 1; if (p.A) f.uniforms.tA.value = p.A; if (p.B) f.uniforms.tB.value = p.B; if (p.side) b.uniforms.flat3.value.set(p.side);
     for (const m of this.mats) { m.uniforms.opacity.value = p.op; m.uniforms.dim.value = p.dim; m.uniforms.ghost.value = p.ghost; m.uniforms.gloss.value = p.gloss * (m === b ? 1.6 : 1); }
     const face = Math.max(0, Math.cos(p.ry) * Math.cos(p.rx)) ** 2, so = p.sh * p.op * face * (1 - p.ghost), k = p.h * p.soft;
     this.a.position.set(k * 0.02, -k * 0.055, -p.d - 0.0006); setShadow(this.a, { w: p.w * 0.985, h: p.h * 0.97, r: p.r, s: k * 0.042, o: 0.34 * so });
@@ -111,6 +111,7 @@ export async function build(scale = 1, assets = 'assets') {
   const scr = (corners, tex, gloss) => { const g = new THREE.BufferGeometry(), v = corners.flat(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); const m = new THREE.Mesh(g, surface({ tex, gloss })); m.frustumCulled = false; scene.add(m); return m; };
   const J = await (await fetch(assets + '/office/screens.json')).json(); const e = 0.0002, nud = (q) => q.map((p) => V.add(p, SN, e));
   const [mc, mg] = U.canvas(U.SCR.w, U.SCR.h); O.man = { g: mg, tex: X(mc) }; O.screen = scr(nud(J.screen), O.man.tex, 0.35); O.mon = scr(J.monscreen.map((p) => V.add(p, [-0.26, 0, 0.966], e)), T.mon[0], 0.25); O.mon.material.uniforms.tB.value = T.mon[1];
+  O.room = [O.screen.material, O.mon.material]; Object.values(eng.set).forEach((g) => g.traverse((o) => { if (o.isMesh) O.room.push(o.material); }));
 
   const pt = await new THREE.TextureLoader().loadAsync(assets + '/person.png'); pt.colorSpace = THREE.NoColorSpace; pt.premultiplyAlpha = true; pt.generateMipmaps = true; pt.minFilter = THREE.LinearMipmapLinearFilter; pt.needsUpdate = true;
   O.person = cutout(pt, 0.94, 0.94); scene.add(O.person); HASH.push(O.person.material);
@@ -168,7 +169,7 @@ function update(t, cam, thr) {
     const isMini = i > 2, tgt = isMini ? L.mini[i - 3] : L.node[i], k2 = soft(prog(t, 7.95 + [0, 0.1, 0.05, 0.14, 0.2, 0.26][i], 9.1 + [0, 0.1, 0.05, 0.14, 0.2, 0.26][i]));
     if (k1 <= 0) { const g = pop(t, born, 150, 17), from = onScreen(clamp(a.x, -0.1, 0.1), 0.02, 0.004), q = { ...a }; q.x = lerp(from[0], a.x, g); q.y = lerp(from[1], a.y, g); q.z = lerp(from[2], a.z, g); o = { ...plus(q, drift(i, t, 0.0035)), s: Math.max(0, lerp(0.12, 1, g)) * (t > born ? 1 : 0), op: prog(t, born, born + 0.1), A: T.win[i], side: '#dbe1e8', gloss: 0.55, sh: 1.05 }; }
     else { const f = flip(k1), q = arc(mixP(plus({ ...a }, drift(i, t, 0.0035)), b, k1), k1, 0.05, 0.10); q.ry += f.ry; o = { ...q, A: f.back ? T.app[i] : T.win[i], side: f.back ? '#141b31' : '#dbe1e8', gloss: f.back ? 1 : 0.55, sh: 1 }; plus(o, drift(i + 6, t, 0.0028 * k1 * (1 - k2))); }
-    if (k2 > 0) { const q = arc(mixP(o, tgt, k2), k2, 0.012, isMini ? 0.13 : 0.06); if (i === 1) q.x += 0.13 * Math.sin(Math.PI * k2); o = { ...o, ...q, A: T.app[i], B: isMini ? T.mini[i - 3] : T.node[i], mix: isMini ? ez(k2, 0.6, 0.9) : ez(k2, 0.25, 0.75), gloss: 1 }; }
+    if (k2 > 0) { const q = arc(mixP(o, tgt, k2), k2, 0.012, isMini ? 0.13 : 0.06); if (i === 1) q.x += 0.13 * Math.sin(Math.PI * k2); o = { ...o, ...q, A: T.app[i], B: isMini ? T.mini[i - 3] : T.node[i], mix: isMini ? ez(k2, 0.6, 0.9) : ez(k2, 0.25, 0.75), thru: 1, gloss: 1 }; }
     const live = t > ACTIVE;
     if (!isMini && k2 >= 1) { const tb = { 0: Q.nodeTicks.crm, 2: Q.nodeTicks.sheet, 1: Q.nodeTicks.email }[i] - 0.03; o.bd = pop(t, tb, 330, 17); o.glowCol = '#1fb5a6'; o.glow = 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + (live ? 0.10 : 0); }
     if (t > 12.1) { const x = ez(t, 12.1, 12.8, E.inCubic); if (!isMini) { o.x += (o.x - L.eng.x) * x * 1.5; o.y += (o.y - L.eng.y) * x * 1.5; o.z -= x * 0.05; } else o.op = 1 - ez(t, 12.12, 12.32); }
@@ -205,7 +206,9 @@ function update(t, cam, thr) {
     } else hide(O.chain);
   } else hide(O.engine, O.note, O.chain);
 
-  // ---- the dashboard opens out of the engine, fills the frame, then lands on the laptop
+  // ---- the dashboard opens out of the engine, fills the frame, then lands on the laptop. While it lands, the whole room counts
+  //      as slightly further away than it is, so the laptop's frame can't poke through the tilting dashboard
+  O.room.forEach((m) => { m.polygonOffset = t >= SWAP && t < 13.72; m.polygonOffsetUnits = 9e4; });
   let DP = null;                                                             // where the dashboard is, so the step cards can ride on it
   if (t > 12.1 && t < 13.75) {
     const inv = cam.quaternion.clone().invert(), toCam = (p) => new THREE.Vector3(...V.sub(p, c.p)).applyQuaternion(inv), D = 0.5, full = { p: new THREE.Vector3(0.1835, 0, -D), w: 0.5665, h: 0.3541, q: new THREE.Quaternion() }; let a, k;
@@ -222,9 +225,9 @@ function update(t, cam, thr) {
     const s = L.step[i], ta = STEP_T[i], on = ez(t, ta, ta + 0.22), hot = Math.max(0, 1 - Math.abs(t - ta - 0.22) / 0.5), wake = pop(t, 12.62 + i * 0.04, 260, 22), lift = 0.0026 + 0.0035 * on + 0.0045 * hot, P0 = DP ? new THREE.Vector3(s.sx * DP.s, s.sy * DP.sy, lift * wake * DP.s).applyQuaternion(DP.q).add(DP.c).toArray() : onScreen(s.sx, s.sy, lift * wake), m = DP ? DP.s : 1;
     let o = { x: P0[0], y: P0[1], z: P0[2], w: s.w * m, h: s.h * (DP ? DP.sy : 1), r: s.r * m, d: s.d * m, rx: DP ? DP.eu.x : -TILT, ry: DP ? DP.eu.y : 0, rz: DP ? DP.eu.z : 0, s: 0.8 + 0.2 * wake + 0.035 * hot, op: ez(t, 12.6 + i * 0.04, 12.75 + i * 0.04), A: T.idle[i], B: T.done[i], mix: on, sh: 1, glow: 0.75 * hot, bd: pop(t, ta + 0.16, 360, 17), bdr: s.h * 0.235 * m, bdAt: [(s.w / 2 - s.h * 0.2) * m, s.h * 0.3 * m] };
     const k1 = soft(prog(t, 18.5 + i * 0.06, 19.85 + i * 0.07));
-    if (k1 > 0) { const wide = soft(prog(t, 22.2 + i * 0.04, 24.0 + i * 0.05)), tg = mixP(L.rowA[i], L.rowB[i], wide), q = arc(mixP(o, tg, k1), k1, 0.03, 0.11); q.rz = Math.sin(Math.PI * k1) * (i % 2 ? 0.05 : -0.05); o = { ...o, ...q, s: 1, ...(wide > 0 ? { A: T.row[i], B: T.wide[i], aspA: 3.4, aspB: 5, mix: ez(wide, 0.87, 0.94) } : { A: T.done[i], B: T.row[i], aspA: s.w / s.h, aspB: 3.4, mix: ez(k1, 0.35, 0.8) }), glow: 0, bdr: lerp(s.h * 0.235, tg.h * 0.4, k1), bdAt: [q.w / 2 - lerp(s.h * 0.2, tg.h * 0.36, k1), lerp(s.h * 0.3, 0, k1)] }; plus(o, drift(i + 20, t, 0.0011 * k1)); o.dim = lerp(1, 1.05, wide); }
+    if (k1 > 0) { const wide = soft(prog(t, 22.2 + i * 0.04, 24.0 + i * 0.05)), tg = mixP(L.rowA[i], L.rowB[i], wide), q = arc(mixP(o, tg, k1), k1, 0.03, 0.11); q.rz = Math.sin(Math.PI * k1) * (i % 2 ? 0.05 : -0.05); o = { ...o, ...q, s: 1, ...(wide > 0 ? { A: T.row[i], B: T.wide[i], aspA: 3.4, aspB: 5, mix: ez(wide, 0.8, 0.96), thru: 2 } : { A: T.done[i], B: T.row[i], aspA: s.w / s.h, aspB: 3.4, mix: ez(k1, 0.35, 0.8), thru: 1 }), glow: 0, bdr: lerp(s.h * 0.235, tg.h * 0.4, k1), bdAt: [q.w / 2 - lerp(s.h * 0.2, tg.h * 0.36, k1), lerp(s.h * 0.3, 0, k1)] }; plus(o, drift(i + 20, t, 0.0011 * k1)); o.dim = lerp(1, 1.05, wide); }
     const k2 = soft(prog(t, E6 + i * 0.06, E6 + 1.15 + i * 0.06));
-    if (k2 > 0) { const ec = FAN[i], f = flip(k2), q = arc(mixP(o, L.eco[ec], k2), k2, 0, 0.05 + 0.03 * i), tb = Q.ecoTicks[ec] - 0.03; q.ry += f.ry; const hot6 = Math.max(0, 1 - Math.abs(t - tb - 0.12) / 0.5); o = { ...o, ...q, dim: 1, A: f.back ? T.eco[ec] : T.wide[i], aspA: f.back ? 1 / 0.6275 : 5, aspB: 0, mix: 0, bd: f.back ? pop(t, tb, 330, 17) * ez(t, tb - 0.01, tb) : 1 - ez(k2, 0.1, 0.4), bdr: f.back ? L.eco[ec].h * 0.27 : o.bdr, bdAt: f.back ? [q.w / 2 - L.eco[ec].h * 0.24, q.h / 2 - L.eco[ec].h * 0.24] : o.bdAt, glow: 0.5 * hot6, glowCol: '#1fb5a6' }; plus(o, drift(i + 30, t, 0.0014)); }
+    if (k2 > 0) { const ec = FAN[i], f = flip(k2), q = arc(mixP(o, L.eco[ec], k2), k2, 0, 0.05 + 0.03 * i), tb = Q.ecoTicks[ec] - 0.03; q.ry += f.ry; const hot6 = Math.max(0, 1 - Math.abs(t - tb - 0.12) / 0.5); o = { ...o, ...q, dim: 1, A: f.back ? T.eco[ec] : T.wide[i], aspA: f.back ? 1 / 0.6275 : 5, aspB: 0, mix: 0, thru: 0, bd: f.back ? pop(t, tb, 330, 17) * ez(t, tb - 0.01, tb) : 1 - ez(k2, 0.1, 0.4), bdr: f.back ? L.eco[ec].h * 0.27 : o.bdr, bdAt: f.back ? [q.w / 2 - L.eco[ec].h * 0.24, q.h / 2 - L.eco[ec].h * 0.24] : o.bdAt, glow: 0.5 * hot6, glowCol: '#1fb5a6' }; plus(o, drift(i + 30, t, 0.0014)); }
     const gh = ez(t, 29.7, 30.9); if (gh > 0) { const k3 = soft(prog(t, 29.62, 31.5)), w0 = o.w; Object.assign(o, mixP(o, L.halo[FAN[i]], k3)); const f = o.w / w0; o.bdr *= f; o.bdAt = o.bdAt.map((v) => v * f); o.ghost = 0.84 * gh; o.sh = 1 - gh; o.glow = 0; o.gloss = 1 - gh; o.bd = 1; }
     st[i] = cd.pose(o);
   }

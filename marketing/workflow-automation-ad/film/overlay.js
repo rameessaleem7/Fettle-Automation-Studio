@@ -28,6 +28,8 @@ export function overlay(g, t, cfg) {
   // soft light behind the words
   let v = 0, vh = 0, sw = 0; for (const s of COPY) { const k = (t < 1 && s === COPY[0] ? 1 : E.inOutSine(prog(t, s.a - 0.1, s.a + 0.6))) * (1 - E.inOutSine(prog(t, s.b - 0.2, s.b + 0.5))); v = Math.max(v, s.veil * k); vh += s.vh * k; sw += k; } vh = sw > 0 ? vh / sw : 800;
   const q = g.createLinearGradient(0, 0, 0, vh); [[0, 1], [0.5, 1], [0.68, 0.84], [0.82, 0.42], [0.92, 0.12], [1, 0]].forEach(([p, a]) => q.addColorStop(p, `rgba(238,241,244,${(a * v).toFixed(4)})`)); g.fillStyle = q; g.fillRect(0, 0, 1080, vh);
+  // closing scene: light rises from the bottom, so the area under the desk stays bright and the web address has a clean place to sit
+  const foot = E.inOutSine(prog(t, 30.5, 31.6)); if (foot > 0) { const f = g.createLinearGradient(0, 1540, 0, 1920); [[0, 0], [0.16, 0.18], [0.36, 0.52], [0.6, 0.74], [1, 0.86]].forEach(([p, a]) => f.addColorStop(p, `rgba(236,239,242,${(a * foot).toFixed(4)})`)); g.fillStyle = f; g.fillRect(0, 1540, 1080, 380); }
   for (const s of COPY) {
     if (t < s.a || t > s.b) continue;
     if (s.head) { const y = headline(g, s.head, s.a, s.b, t); if (s.sup) s.sup.forEach((l, i) => { const k = soft(prog(t, s.a + 0.34 + i * 0.08, s.a + 1.05 + i * 0.08)), gone = out(prog(t, s.b - 0.32, s.b)); g.globalAlpha = Math.min(1, k * 1.2) * (1 - gone); txt(g, l, X, y + 82 + i * 60 + (1 - k) * 22 - gone * 18, SUP, 500, '#3C4861', { track: -0.012 }); g.globalAlpha = 1; }); }
@@ -42,7 +44,8 @@ export function overlay(g, t, cfg) {
   const k = soft(prog(t, CTA_T, CTA_T + 0.85)); if (k > 0) {
     const w = 880, h = 132, cx = 540, cy = 1506 + (1 - k) * 54, s = lerp(0.94, 1, k), glow = 0.34 + 0.10 * Math.sin((t - CTA_T) * 2.1 - 1.2); g.save(); g.globalAlpha = Math.min(1, k * 1.5); g.translate(cx, cy); g.scale(s, s);
     g.save(); g.shadowColor = `rgba(255,122,26,${glow * k})`; g.shadowBlur = 74; g.shadowOffsetY = 10; rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = C.orange; g.fill(); g.shadowColor = 'rgba(120,48,4,.30)'; g.shadowBlur = 26; g.shadowOffsetY = 12; g.fill(); g.restore();
-    rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = grad(g, 0, -h / 2, 0, h / 2, '#FF8430', '#EE5C08'); g.fill(); g.save(); g.clip(); const sx = lerp(-w * 0.75, w * 0.75, E.inOutSine(prog(t, CTA_T + 0.7, CTA_T + 1.7))), sh = g.createLinearGradient(sx - 120, 0, sx + 120, 40); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,.28)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(-w / 2, -h / 2, w, h); g.restore();
+    rr(g, -w / 2, -h / 2, w, h, h / 2); g.fillStyle = grad(g, 0, -h / 2, 0, h / 2, '#F87420', '#E04E00');   // a shade deeper than the icons, so white text on it passes 3:1
+    g.fill(); g.save(); g.clip(); const sx = lerp(-w * 0.75, w * 0.75, E.inOutSine(prog(t, CTA_T + 0.7, CTA_T + 1.7))), sh = g.createLinearGradient(sx - 120, 0, sx + 120, 40); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,.28)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sh; g.fillRect(-w / 2, -h / 2, w, h); g.restore();
     rr(g, -w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, h / 2 - 1.5); g.strokeStyle = 'rgba(255,255,255,.30)'; g.lineWidth = 3; g.stroke(); txt(g, cfg.cta, 0, 17, 47, 700, '#fff', { align: 'center', track: 0.004 }); g.restore();
   }
   if (cfg.url) { const u = soft(prog(t, CTA_T + 0.45, CTA_T + 1.15)); g.globalAlpha = u; txt(g, cfg.url, 540, 1668 + (1 - u) * 18, 44, 600, C.ink, { align: 'center', track: -0.01 }); g.globalAlpha = 1; }
