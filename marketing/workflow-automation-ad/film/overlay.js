@@ -10,7 +10,7 @@ export const COPY = [
   { a: 13.42, b: 18.7, head: ['ONE ACTION.', 'MULTIPLE', '*AUTOMATED TASKS.*'], sup: ['Less manual work.', 'More connected operations.'], veil: 0.74, vh: 800 },
   { a: 19.7, b: 24.55, list: [['REDUCE REPETITIVE TASKS', 0], ['IMPROVE DATA ACCURACY', 1], ['FREE UP YOUR TEAM\u2019S TIME', 2]], veil: 0.92, vh: 740 },
   { a: 25.1, b: 29.6, head: ['YOUR BUSINESS.', '*CONNECTED.*'], sup: ['Build smarter workflows', 'that work for you.'], veil: 0.42, vh: 700 },
-  { a: 30.7, b: 99, head: ['STOP COPYING', 'DATA *MANUALLY*'], sup: ['Start automating your', 'business workflows today.'], veil: 0.62, vh: 720 },
+  { a: 30.7, b: 99, head: ['STOP COPYING', 'DATA *MANUALLY*'], sup: ['Start automating your', 'business workflows today.'], veil: 0.9, vh: 1100 },
 ];
 const Q = await (await fetch('../cues.json')).json(), CTA_T = Q.button;
 const SIZE = 104, LEAD = 106, TOP = 300, SUP = 46;
@@ -32,7 +32,7 @@ export function overlay(g, t, cfg) {
   // soft light behind the words
   let v = 0, vh = 0, sw = 0; for (const s of COPY) { const k = (t < 1 && s === COPY[0] ? 1 : E.inOutSine(prog(t, s.a - 0.1, s.a + 0.6))) * (1 - E.inOutSine(prog(t, s.b - 0.2, s.b + 0.5))); v = Math.max(v, s.veil * k); vh += s.vh * k; sw += k; } vh = sw > 0 ? vh / sw : 800;
   const q = g.createLinearGradient(0, 0, 0, vh); [[0, 1], [0.5, 1], [0.68, 0.84], [0.82, 0.42], [0.92, 0.12], [1, 0]].forEach(([p, a]) => q.addColorStop(p, `rgba(241,240,236,${(a * v).toFixed(4)})`)); g.fillStyle = q; g.fillRect(0, 0, 1080, vh);
-  // closing scene: light rises from the bottom, so the area under the desk stays bright and the web address has a clean place to sit
+  // closing scene: light rises from the bottom, so the desk stays bright to the edge of the frame
   const foot = E.inOutSine(prog(t, 30.5, 31.6)); if (foot > 0) { const f = g.createLinearGradient(0, 1540, 0, 1920); [[0, 0], [0.16, 0.18], [0.36, 0.52], [0.6, 0.74], [1, 0.86]].forEach(([p, a]) => f.addColorStop(p, `rgba(239,238,234,${(a * foot).toFixed(4)})`)); g.fillStyle = f; g.fillRect(0, 1540, 1080, 380); }
   for (const s of COPY) {
     if (t < s.a || t > s.b) continue;
@@ -45,10 +45,10 @@ export function overlay(g, t, cfg) {
   // logo, top right on every scene. It steps aside for half a second while dark cards or the full-screen dashboard fly through that corner.
   const lh = 60, lw = lh * logo.naturalWidth / logo.naturalHeight, away = Math.max(...[[3.45, 3.62, 4.06, 4.3], [12.46, 12.6, 13.05, 13.3], [18.86, 19.02, 19.48, 19.72]].map(([a, b, c, d]) => E.inOutSine(prog(t, a, b)) * (1 - E.inOutSine(prog(t, c, d)))));
   if (away < 1) { g.globalAlpha = 1 - away; g.drawImage(logo, 1080 - X - lw, 104, lw, lh); g.globalAlpha = 1; }
-  // button: the site's pill with its round arrow badge
+  // button: the site's pill with its round arrow badge. It and the line under it stay above y 1248: Meta asks for the bottom 35 % to be kept clear in Reels ads.
   const k = soft(prog(t, CTA_T, CTA_T + 0.85)); if (k > 0) {
     const h = 132, bd = 100, pad = 58, gap = 34, size = 48, F = `600 ${size}px ${HEAD}`; g.font = F; g.letterSpacing = `${-0.018 * size}px`; const tw = g.measureText(cfg.cta).width; g.letterSpacing = '0px';
-    const w = pad + tw + gap + bd + (h - bd) / 2, cy = 1506 + (1 - k) * 54, s = lerp(0.94, 1, k), glow = 0.42 + 0.12 * Math.sin((t - CTA_T) * 2.1 - 1.2), pill = () => rr(g, -w / 2, -h / 2, w, h, h / 2);
+    const w = pad + tw + gap + bd + (h - bd) / 2, cy = 722 + (1 - k) * 54, s = lerp(0.94, 1, k), glow = 0.42 + 0.12 * Math.sin((t - CTA_T) * 2.1 - 1.2), pill = () => rr(g, -w / 2, -h / 2, w, h, h / 2);
     g.save(); g.globalAlpha = Math.min(1, k * 1.5); g.translate(540, cy); g.scale(s, s);
     g.save(); g.shadowColor = `rgba(214,160,48,${glow * k})`; g.shadowBlur = 78; g.shadowOffsetY = 10; pill(); g.fillStyle = C.gold; g.fill(); g.shadowColor = 'rgba(70,48,10,.30)'; g.shadowBlur = 26; g.shadowOffsetY = 12; g.fill(); g.restore();
     pill(); g.fillStyle = grad(g, 0, -h / 2, 0, h / 2, '#DDB04E', '#C48F27'); g.fill();
@@ -57,5 +57,5 @@ export function overlay(g, t, cfg) {
     txt(g, cfg.cta, -w / 2 + pad, size * 0.355, size, 600, C.ink, { track: -0.018 });
     const bx = w / 2 - h / 2; g.beginPath(); g.arc(bx, 0, bd / 2, 0, 7); g.fillStyle = C.ink; g.fill(); g.save(); g.translate(bx, 0); g.scale(3.1, 3.1); g.translate(-8, -8); g.lineWidth = 1.5; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.stroke(new Path2D('M5 11 11 5M6 5h5v5')); g.restore(); g.restore();
   }
-  if (cfg.url) { const u = soft(prog(t, CTA_T + 0.45, CTA_T + 1.15)); g.globalAlpha = u; txt(g, cfg.url, 540, 1668 + (1 - u) * 18, 44, 550, C.ink, { align: 'center', track: -0.014 }); g.globalAlpha = 1; }
+  if (cfg.url) { const u = soft(prog(t, CTA_T + 0.45, CTA_T + 1.15)); g.globalAlpha = u; txt(g, cfg.url, 540, 876 + (1 - u) * 18, 44, 550, C.ink, { align: 'center', track: -0.014 }); g.globalAlpha = 1; }
 }

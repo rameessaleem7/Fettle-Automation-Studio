@@ -34,7 +34,8 @@ const camB = smooth([
   CK(12.4, [-0.05, 0.985, 0.50], [-0.044, 0.925, -0.03], 0.0035), CK(13.4, [-0.044, 0.978, 0.46], [-0.038, 0.918, -0.03], 0.003), CK(14.75, [-0.034, 0.975, 0.445], [-0.031, 0.917, -0.03], 0.003), CK(16.4, [0.051, 0.975, 0.445], [0.046, 0.917, -0.03], 0.003), CK(17.3, [0.057, 0.976, 0.455], [0.05, 0.917, -0.03], 0.003),
   CK(18.62, [0.004, 1.035, 0.87], [0.002, 0.93, -0.03], 0.005), CK(20.05, [-0.004, 1.63, 0.76], [-0.002, 1.625, -0.55], 0.005), CK(22.3, [0.004, 1.655, 0.735], [0.004, 1.65, -0.55], 0.005), CK(24.3, [0.128, 1.675, 0.70], [0.126, 1.67, -0.55], 0.005),
   CK(25.35, [0.0, 1.702, 0.68], [0, 1.697, -0.55], 0.005), CK(27.6, [0, 1.693, 0.84], [0, 1.688, -0.55], 0.005), CK(29.55, [0, 1.685, 0.95], [0, 1.679, -0.55], 0.005), CK(31.35, [0.0, 1.185, 1.43], [0, 0.888, -0.03], 0.011), CK(32.7, [0, 1.172, 1.375], [0, 0.882, -0.03], 0.011), CK(36.5, [0, 1.166, 1.35], [0, 0.88, -0.03], 0.011)]);
-export function camAt(t) { const v = (t < SWAP ? camA : camB)(t); const a = 0.0016; return { p: [v[0] + noise1(t * 0.35, 5) * a, v[1] + noise1(t * 0.3, 6) * a, v[2]], t: [v[3], v[4], v[5]], lens: v[6], focus: v[7] }; }
+// Closing scene: the camera ends a little higher than its keys say, so the laptop sits low and the button fits above it.
+export function camAt(t) { const v = (t < SWAP ? camA : camB)(t); const a = 0.0016, up = 0.095 * ez(t, 29.55, 31.35); return { p: [v[0] + noise1(t * 0.35, 5) * a, v[1] + noise1(t * 0.3, 6) * a + up, v[2]], t: [v[3], v[4] + up, v[5]], lens: v[6], focus: v[7] }; }
 const basis = (c) => { const f = V.nor(V.sub(c.t, c.p)), r = V.nor(V.cross(f, [0, 1, 0])); return { f, r, u: V.cross(r, f) }; };
 export function onZ(c, x, y, z) { const b = basis(c), d = V.add(V.add(b.f, b.r, (x - 540) / K), b.u, (960 - y) / K); return V.add(c.p, d, (z - c.p[2]) / d[2]); }
 const at = (c, x, y, d) => { const b = basis(c); return V.add(V.add(V.add(c.p, b.f, d), b.r, (x - 540) / K * d), b.u, (960 - y) / K * d); };
@@ -93,7 +94,7 @@ function layout() {
   L.rowA = [0, 1, 2, 3, 4, 5].map((i) => P(c5, 810, 748 + i * 168, 478, 400 / 1360)); L.rowB = [0, 1, 2, 3, 4, 5].map((i) => P(c5b, 540, 752 + i * 178, 770, 380 / 1900)); for (const a of [L.rowA, L.rowB]) a.forEach((p) => { p.r = 0.0095; });
   const c6 = camAt(29.3), e6 = [[540, 790], [850, 1000], [850, 1318], [540, 1528], [230, 1318], [230, 1000]];
   L.eco = e6.map(([x, y]) => ({ ...P(c6, x, y, 312, 0.6275), r: 0.0102 }));
-  const c7 = camAt(33), Z7 = -0.735; L.halo = [[540, 716], [884, 772], [884, 962], [540, 1226], [196, 962], [196, 772]].map(([x, y]) => ({ ...P(c7, x, y, 236, 0.6275, Z7), r: 0.0085, d: 0.004 })); L.hub7 = { ...P(c7, 540, 962, 150, 640 / 720, Z7), r: 0.0085, d: 0.004 };
+  const c7 = camAt(33), Z7 = -0.735; L.halo = [[540, 1006], [884, 1062], [884, 1252], [540, 1516], [196, 1252], [196, 1062]].map(([x, y]) => ({ ...P(c7, x, y, 236, 0.6275, Z7), r: 0.0085, d: 0.004 })); L.hub7 = { ...P(c7, 540, 1252, 150, 640 / 720, Z7), r: 0.0085, d: 0.004 };
   L.hub = { ...P(c6, 540, 1159, 226, 640 / 720), r: 0.0115, d: 0.012, z: Z + 0.01 };
 }
 
@@ -152,6 +153,7 @@ function update(t, cam, thr) {
 
   // ---- laptop and monitor
   const sm = O.screen.material.uniforms; if (t < 11) { sm.tA.value = O.man.tex; sm.mixAmt.value = 0; } else { sm.tA.value = T.dash[0]; sm.tB.value = T.dash[1]; sm.mixAmt.value = ez(t, 18.25, 18.6); sm.thru.value = 3; } sm.gloss.value = 0.35; sm.dim.value = t > 11 && t < 13.72 ? 0.05 : 1;
+  O.mon.position.x = eng.set.monitor.position.x = t > 22 ? 0.13 : 0;      // moved aside while it is out of view (22 to 29 s), so it is not behind the button at the end
   O.mon.material.uniforms.mixAmt.value = ez(t, 9, 10); O.mon.material.uniforms.dim.value = 0.92;
 
   // ---- the person (scene 1)

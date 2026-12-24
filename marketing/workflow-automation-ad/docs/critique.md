@@ -1,7 +1,7 @@
 # Review notes
 
 What was found when the film was checked, and what changed. Rounds 1 to 5 were on the first version, in the brief's navy,
-orange and teal. Round 6 is the Fettle version.
+orange and teal. Rounds 6 and 7 are the Fettle version.
 
 ## Round 1: draft stills
 
@@ -61,6 +61,16 @@ orange and teal. Round 6 is the Fettle version.
 | The Automation symbol looked like a telephone handset at phone size | Replaced with the lightning bolt from the site's workflow diagrams |
 | Old and new words overlapped for a few frames as each step finished, and as the engine went live | The old word clears before the new one appears |
 | White icons were too faint on gold (about 2.6:1) | Icons and button text are near-black on gold (about 7:1) |
+
+## Round 7: the closing frame on Instagram
+
+| Found | Changed |
+|---|---|
+| The button and the line under it sat in the bottom 35% of the frame, which Meta asks to keep clear in Reels ads | Both moved up, straight under the supporting text. The laptop sits lower to make room |
+| The moved button ran over the edge of the monitor | The monitor stands further right in this scene, out of the frame |
+| A joint in the wall ran behind "business workflows today." | Stronger soft light behind the words |
+
+The cards in scenes 2 to 6 still reach into that bottom area. They are pictures, and every headline is above it.
 
 ## Sound
 
