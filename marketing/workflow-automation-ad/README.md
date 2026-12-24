@@ -10,11 +10,12 @@ without making a new film from nothing.
 
 ## What comes from the Fettle brand
 
-Read from the live site, <https://fettle-noir.vercel.app/>, on 23 December 2026.
+The logo is Fettle's permanent logo, from [`brand/`](../../brand/). The rest was read from the live site,
+<https://fettle-noir.vercel.app/>, on 23 December 2026.
 
 | Part | In the film |
 |---|---|
-| Logo | The clock mark and "Fettle" from the site's header |
+| Logo | The full silver logo, unchanged, on a black tab in the top right corner of every frame |
 | Colours | The site's warm light grey, near-black panels, gold `#C8962F`, and green for "done". The main ones are in `film/lib/theme.js` |
 | Type | Geist, with Geist Mono for the small capital labels. One key word in each headline has the site's gold fade |
 | Button | "Book a 30-minute Hourback call", with the site's round arrow badge |
@@ -33,7 +34,7 @@ differ:
 
 | What | Where |
 |---|---|
-| Logo | Replace `film/assets/logo.svg` (keep the file name), or point `logo` in `film.json` at another SVG or PNG |
+| Logo | Replace `film/assets/logo.png` (keep the file name), or point `logo` in `film.json` at another PNG or SVG. It sits on black, so it needs light artwork and a transparent background |
 | Line under the button (a handle or a web address) | `url` in `film.json` |
 | Button text | `cta` in `film.json` |
 | Headlines and supporting text | The `COPY` list at the top of `film/overlay.js`. Stars mark the gold word: `DATA *MANUALLY*` |
@@ -46,7 +47,7 @@ Then build it again:
 ./make.sh
 ```
 
-If the 3-D frames from an earlier build are still in `out/beauty`, words, logo and button take about seven minutes:
+If the 3-D frames from an earlier build are still in `out/beauty`, words, logo and button take about 7 to 10 minutes:
 
 ```bash
 ./make.sh words

@@ -27,6 +27,14 @@ function headline(g, L, a, b, t) {
     s.split('*').forEach((part, n) => { if (!part) return; const w = g.measureText(part).width; g.fillStyle = n % 2 ? fade(g, x, y + dy, w, size) : C.ink; g.fillText(part, x, y + dy); x += w; }); g.restore(); });
   g.letterSpacing = '0px'; return TOP + size * 0.36 + (L.length - 1) * lead;
 }
+// The logo hangs from the top right corner on its own black tab. It is silver, so it needs a dark background, and the film's walls are light.
+function tab(g) {
+  const h = 177, w = h * logo.naturalWidth / logo.naturalHeight, W = Math.round(w) + 56, x = 1080 - X - W, b = 231, shape = (d) => rr(g, x + d, -60, W - 2 * d, b + 60 - d, 26 - d);
+  g.save(); g.shadowColor = 'rgba(20,20,26,.30)'; g.shadowBlur = 34; g.shadowOffsetY = 14; shape(0); g.fillStyle = '#0a0a0b'; g.fill(); g.restore();
+  const q = g.createRadialGradient(x + W / 2, b * 0.45, 0, x + W / 2, b * 0.45, W * 0.72); q.addColorStop(0, '#141517'); q.addColorStop(1, '#050506'); shape(0); g.fillStyle = q; g.fill();   // the logo's own soft black
+  shape(0.75); g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1.5; g.stroke();
+  g.imageSmoothingQuality = 'high'; g.drawImage(logo, x + 28, b - 19 - h, w, h);
+}
 export function overlay(g, t, cfg) {
   g.textBaseline = 'alphabetic'; g.fontKerning = 'normal';
   // soft light behind the words
@@ -42,9 +50,7 @@ export function overlay(g, t, cfg) {
         g.save(); g.globalAlpha = 1 - gone; g.save(); g.translate(X + 27, y - size * 0.355 - gone * 20); g.scale(pc, pc); check(g, 0, 0, 27); g.restore(); g.beginPath(); g.rect(0, y - size, 1080, size * 1.3); g.clip(); g.font = `${HW} ${size}px ${HEAD}`; g.letterSpacing = `${-0.026 * size}px`; g.fillStyle = C.ink; g.fillText(w, X + 78, y + (1 - k) * size * 1.25 - gone * 20); g.restore(); g.letterSpacing = '0px'; });
     }
   }
-  // logo, top right on every scene. It steps aside for half a second while dark cards or the full-screen dashboard fly through that corner.
-  const lh = 60, lw = lh * logo.naturalWidth / logo.naturalHeight, away = Math.max(...[[3.45, 3.62, 4.06, 4.3], [12.46, 12.6, 13.05, 13.3], [18.86, 19.02, 19.48, 19.72]].map(([a, b, c, d]) => E.inOutSine(prog(t, a, b)) * (1 - E.inOutSine(prog(t, c, d)))));
-  if (away < 1) { g.globalAlpha = 1 - away; g.drawImage(logo, 1080 - X - lw, 104, lw, lh); g.globalAlpha = 1; }
+  tab(g);   // the logo, top right, from the first frame to the last
   // button: the site's pill with its round arrow badge. It and the line under it stay above y 1248: Meta asks for the bottom 35 % to be kept clear in Reels ads.
   const k = soft(prog(t, CTA_T, CTA_T + 0.85)); if (k > 0) {
     const h = 132, bd = 100, pad = 58, gap = 34, size = 48, F = `600 ${size}px ${HEAD}`; g.font = F; g.letterSpacing = `${-0.018 * size}px`; const tw = g.measureText(cfg.cta).width; g.letterSpacing = '0px';

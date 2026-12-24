@@ -19,7 +19,7 @@ workflow steps, and the workflow becomes the dashboard. Nothing cuts. Something 
 
 - The brief's colour roles, in Fettle's colours: warm light-grey office, near-black cards (navy in the brief), gold lines and icons (orange), green only for "active" and "done" (teal).
 - Geist for everything, Geist Mono for small capital labels, as on the site. Headlines always start at the same place, top left, with one word in gold.
-- The logo is always top right. It steps aside three times, for about half a second each, while cards fly through that corner.
+- The logo hangs from the top right corner on a black tab, on every frame. Cards that fly through that corner pass behind it.
 - All names, emails and invoice numbers on screen are made up (`example.com` addresses only). No other company's logo appears.
 - No prices, statistics or results are claimed anywhere.
 
