@@ -18,21 +18,23 @@ Read from the live site, <https://fettle-noir.vercel.app/>, on 23 December 2026.
 | Colours | The site's warm light grey, near-black panels, gold `#C8962F`, and green for "done". The main ones are in `film/lib/theme.js` |
 | Type | Geist, with Geist Mono for the small capital labels. One key word in each headline has the site's gold fade |
 | Button | "Book a 30-minute Hourback call", with the site's round arrow badge |
-| Web address | `fettle-noir.vercel.app` |
+| Line under the button | `@fettle_automation`, Fettle's Instagram handle (from Fettle's brand rules, not the site) |
 
-The headlines and supporting text are word for word from the brief, and the scenes and timings follow it too. Two things
+The headlines and supporting text are word for word from the brief, and the scenes and timings follow it too. Three things
 differ:
 
 - The brief's navy, orange and teal became Fettle's near-black, gold and green.
 - The brief's button said "Book a free workflow audit". [`docs/services.md`](../../docs/services.md) makes the audit a paid
   service and the Hourback call the free first step, so the button offers the call.
+- The brief asked for a web address at the end. The film shows the Instagram handle, so the booking link needs to be in
+  the Instagram profile.
 
-## Change the logo, web address or button
+## Change the logo, button or the line under it
 
 | What | Where |
 |---|---|
 | Logo | Replace `film/assets/logo.svg` (keep the file name), or point `logo` in `film.json` at another SVG or PNG |
-| Web address under the button | `url` in `film.json` |
+| Line under the button (a handle or a web address) | `url` in `film.json` |
 | Button text | `cta` in `film.json` |
 | Headlines and supporting text | The `COPY` list at the top of `film/overlay.js`. Stars mark the gold word: `DATA *MANUALLY*` |
 | Colours | Mostly `film/lib/theme.js`. A few greys are in `film/lib/ui.js` (both need a full build), and the button's gold is in `film/overlay.js` |

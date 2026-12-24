@@ -5,7 +5,7 @@
 One room, one continuous camera. The same six objects carry the story: messy windows turn into app cards, app cards into
 workflow steps, and the workflow becomes the dashboard. Nothing cuts. Something always carries across.
 
-| # | Time | Picture | On-screen text (as briefed, except the button) | Camera | Hand-over to the next scene |
+| # | Time | Picture | On-screen text (as briefed, except the button and the line under it) | Camera | Hand-over to the next scene |
 |---|------|---------|-----------------------------|--------|------------------------------|
 | 1 | 0–4 s | A person at the desk copies customer details from a spreadsheet into a contact form, by hand. Six more windows crowd in. | STOP COPYING DATA MANUALLY / Your team deserves better than repetitive admin. | Starts behind the person, pushes past the shoulder to the laptop screen | Windows lift off, flip over and become near-black app cards |
 | 2 | 4–8 s | CRM, Email, Spreadsheets, Customer Database, Accounting Software, Project Management: separate and unlinked. Records drift between them and some arrive twice. | Too Many Tools. Too Much Manual Work. | Sideways along the cards | Gold lines start joining the cards (7.0 s) |
@@ -13,7 +13,7 @@ workflow steps, and the workflow becomes the dashboard. Nothing cuts. Something 
 | 4 | 13–19 s | The dashboard settles into the laptop. Six steps run in order: enquiry, details captured, CRM, spreadsheet, email, notification. | ONE ACTION. MULTIPLE AUTOMATED TASKS. / Less manual work. More connected operations. | Along the steps, then pulls back to show the whole system | Finished steps lift off the screen |
 | 5 | 19–25 s | Split screen. Left: the person, papers and windows, greyed. Right: every step ticked. The left side fades out and the right side takes the frame. | REDUCE REPETITIVE TASKS (20.0 s) / IMPROVE DATA ACCURACY (21.25 s) / FREE UP YOUR TEAM'S TIME (22.5 s) | Drifts left to right with the divider | Steps flip over into the six areas of the business |
 | 6 | 25–30 s | Customer management, Data processing, Email automation, Reporting dashboards, Task management, Business notifications: all linked, all ticked. | YOUR BUSINESS. CONNECTED. / Build smarter workflows that work for you. | Slow zoom out | The network settles onto the wall as a faint diagram |
-| 7 | 30–35 s | The first desk again, tidy. The laptop shows the finished workflow. | STOP COPYING DATA MANUALLY / Start automating your business workflows today. / Book a 30-minute Hourback call (button, 31.5 s) / fettle-noir.vercel.app | Settles on the desk | Holds: everything is in place from 32.4 s to the end |
+| 7 | 30–35 s | The first desk again, tidy. The laptop shows the finished workflow. | STOP COPYING DATA MANUALLY / Start automating your business workflows today. / Book a 30-minute Hourback call (button, 31.5 s) / @fettle_automation | Settles on the desk | Holds: everything is in place from 32.4 s to the end |
 
 ## Look
 
