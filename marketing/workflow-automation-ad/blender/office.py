@@ -18,9 +18,10 @@ LID_TILT = math.radians(17)
 LW, LD, LT = 0.312, 0.221, 0.0125          # laptop base w, d, thickness
 LID_H, LID_T = 0.212, 0.0048
 SCR_W, SCR_H = 0.2985, 0.1866              # 16:10 display
-MON_POS, MON_ROT = Vector((0.53, 0.27, 0)), math.radians(-15)
+MON_POS, MON_ROT = Vector((0.615, 0.27, 0.0)), math.radians(-15)
 MON_W, MON_H, MON_Z = 0.612, 0.348, 0.905  # monitor panel, bottom edge height
 
+SUN = (0.80, 0.56, -0.40)              # the way the sunlight travels
 random.seed(7)
 
 
@@ -58,6 +59,47 @@ def mat(name, color, rough=0.5, metal=0.0, spec=0.5, emit=0.0, bump=0.0, bump_sc
         bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = bump; bm.inputs['Distance'].default_value = 0.001
         nt.links.new(n.outputs[0], bm.inputs['Height']); nt.links.new(bm.outputs[0], b.inputs['Normal'])
     return m
+
+
+def _nodes(m):
+    nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); return nt, b
+
+
+def _noise(nt, scale, detail=4, rough=0.55, stretch=None):
+    c = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = stretch or (1, 1, 1)
+    n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = rough
+    nt.links.new(c.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], n.inputs['Vector']); return n.outputs[0]
+
+
+def _ramp(nt, fac, stops):
+    r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+    while len(e) < len(stops): e.new(0.5)
+    for q, (pos, c) in zip(e, stops): q.position = pos; q.color = col(c)
+    nt.links.new(fac, r.inputs[0]); return r.outputs[0]
+
+
+def plaster(name, color):
+    """Smooth limewash: hardly any relief, and a very quiet cloudiness in the colour."""
+    m = mat(name, color, 0.86, spec=0.18); nt, b = _nodes(m)
+    nt.links.new(_ramp(nt, _noise(nt, 2.6, 6, 0.62), ((0.30, '#dcdbd7'), (0.70, '#e9e8e5'))), b.inputs['Base Color'])
+    bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.10; bm.inputs['Distance'].default_value = 0.002
+    nt.links.new(_noise(nt, 26, 5, 0.6), bm.inputs['Height']); nt.links.new(bm.outputs[0], b.inputs['Normal']); return m
+
+
+def oak(name):
+    """Light oak: long grain along X."""
+    m = mat(name, '#c6a57c', 0.45, spec=0.35); nt, b = _nodes(m)
+    nt.links.new(_ramp(nt, _noise(nt, 5.0, 8, 0.62, (0.55, 9, 13)), ((0.28, '#a98459'), (0.52, '#c7a477'), (0.78, '#d9bb92'))), b.inputs['Base Color'])
+    bm = nt.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.12; bm.inputs['Distance'].default_value = 0.0006
+    nt.links.new(_noise(nt, 9.0, 8, 0.6, (0.4, 22, 30)), bm.inputs['Height']); nt.links.new(bm.outputs[0], b.inputs['Normal']); return m
+
+
+def leafmat(name, dark, light):
+    """A leaf: green all through, glossy on top, glowing a little where the light comes through it."""
+    m = mat(name, dark, 0.34, spec=0.5); nt, b = _nodes(m)
+    c = _ramp(nt, _noise(nt, 14, 3, 0.5), ((0.30, dark), (0.85, light))); nt.links.new(c, b.inputs['Base Color'])
+    tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); nt.links.new(c, tr.inputs[0]); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.28
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0]); return m
 
 
 def link(ob):
@@ -171,9 +213,12 @@ def draw_textures():
     for r, row in enumerate(KEY_ROWS):
         x = 0
         for w, lab in row:
-            if lab:
+            cx, cy = (x + w / 2) * u, (r + 0.5) * rh
+            if lab in ARROWS:                                                # drawn, because most fonts have no arrows
+                px, py = ARROWS[lab]; d.polygon([(cx + 26 * px, cy + 26 * py), (cx - 20 * px + 30 * py, cy - 20 * py + 30 * px), (cx - 20 * px - 30 * py, cy - 20 * py - 30 * px)], fill='#d9dde4')
+            elif lab:
                 ft = f if len(lab) == 1 else s
-                d.text(((x + w / 2) * u, (r + 0.5) * rh), lab, font=ft, fill='#d9dde4', anchor='mm')
+                d.text((cx, cy), lab, font=ft, fill='#d9dde4', anchor='mm')
             x += w
     kb = os.path.join(TMP, 'office_keys.png'); im.save(kb)
 
@@ -200,8 +245,9 @@ KEY_ROWS = [
     [(1.5, 'tab')] + [(1, c) for c in 'QWERTYUIOP[]\\'],
     [(1.75, 'caps')] + [(1, c) for c in "ASDFGHJKL;'"] + [(1.75, 'return')],
     [(2.25, 'shift')] + [(1, c) for c in 'ZXCVBNM,./'] + [(2.25, 'shift')],
-    [(1, 'fn'), (1, 'ctrl'), (1, 'opt'), (1.25, 'cmd'), (5, ''), (1.25, 'cmd'), (1, 'opt'), (1, '◂'), (1, '▾'), (1, '▸')],
+    [(1, 'fn'), (1, 'ctrl'), (1, 'opt'), (1.25, 'cmd'), (5, ''), (1.25, 'cmd'), (1, 'opt'), (1, 'left'), (1, 'down'), (1, 'right')],
 ]
+ARROWS = {'left': (-1, 0), 'down': (0, 1), 'right': (1, 0)}
 
 
 # ------------------------------------------------------------------ the set
@@ -211,52 +257,46 @@ def build():
     keys_png, chart_a, chart_b = draw_textures()
 
     M = dict(
-        wall=mat('wall', '#e9ebed', 0.92, spec=0.2, bump=0.12, bump_scale=900),
+        wall=plaster('wall', '#e6e4df'),
         floor=mat('floor', '#c9ccd0', 0.55, spec=0.35),
-        desk=mat('desk', '#f1f2f3', 0.34, spec=0.42),
-        deskside=mat('deskside', '#dfe2e5', 0.6, spec=0.3),
-        alu=mat('alu', '#d4d7db', 0.36, metal=0.92, spec=0.5),
-        aludark=mat('aludark', '#9ea3ab', 0.4, metal=0.9),
-        glass=mat('glass', '#0b0d12', 0.16, spec=0.55),
-        well=mat('well', '#15171c', 0.6),
+        desk=mat('desk', '#efeeec', 0.24, spec=0.5, bump=0.02, bump_scale=60),
+        oak=oak('oak'),
+        alu=mat('alu', '#c9ccd1', 0.30, metal=1.0, bump=0.03, bump_scale=2600),
+        aludark=mat('aludark', '#8f949c', 0.32, metal=1.0),
+        glass=mat('glass', '#08090c', 0.10, spec=0.5),
+        well=mat('well', '#121317', 0.5),
         keys=mat('keys', '#2b2e36', 0.55, spec=0.35, image=keys_png, uv='legend'),
         screen=mat('screen', '#f2f5f8', 0.5, emit=1.15),
         monscreen=mat('monscreen', '#eef2f6', 0.4, emit=0.62),
-        white=mat('white', '#f3f4f5', 0.42, spec=0.45),
-        ceramic=mat('ceramic', '#f7f7f6', 0.18, spec=0.55, coat=0.4),
+        white=mat('white', '#f1f0ee', 0.34, spec=0.5),
+        pot=mat('pot', '#d9d5cd', 0.72, spec=0.3, bump=0.25, bump_scale=160),
+        ceramic=mat('ceramic', '#f4f2ee', 0.13, spec=0.55, coat=0.6),
         coffee=mat('coffee', '#2a150c', 0.12),
         cover=mat('cover', '#1b1b20', 0.55, spec=0.35),
         paper=mat('paper', '#f6f5f2', 0.85, spec=0.15),
-        gold=mat('gold', '#c8962f', 0.38, spec=0.5),
+        gold=mat('gold', '#d0a046', 0.24, metal=1.0),
         steel=mat('steel', '#b9bdc4', 0.25, metal=1.0),
-        leaf=mat('leaf', '#5b8577', 0.45, spec=0.4),
-        leaf2=mat('leaf2', '#7ea292', 0.48, spec=0.35),
+        leaf=leafmat('leaf', '#2f5b3a', '#6d9a4d'),
+        leaf2=leafmat('leaf2', '#3f7048', '#86ae5c'),
         soil=mat('soil', '#3b2f27', 0.95),
         printa=mat('printa', '#ffffff', 0.8, spec=0.2, image=chart_a, uv='UVMap'),
         printb=mat('printb', '#ffffff', 0.8, spec=0.2, image=chart_b, uv='UVMap'),
     )
     G = {}   # bake groups: name -> object
 
-    # ---- wall: large square panels, each a few millimetres proud of the next (as in the reference)
-    tiles = []
-    n, gap, wy = 0.62, 0.007, 0.78
-    for i in range(-4, 5):
-        for j in range(0, 5):
-            dep = random.choice((0.0, 0.0, 0.004, 0.009, 0.014))
-            tiles.append(box(f'tile{i}{j}', (n - gap, 0.05, n - gap), (i * n + 0.17, wy + 0.025 - dep, j * n + 0.2), M['wall'], 0.0035, 3))
-    tiles.append(box('wallback', (6.4, 0.02, 3.4), (0, wy + 0.0165, 1.6), M['wall'], 0))
-    near = [tiles[-1]] + [o for o in tiles if o.name.startswith('tile') and -2 <= int(o.name[4:-1]) <= 2]   # backing board first: the panels share its projection and must overwrite it
-    far = [o for o in tiles if o not in near]
-    G['wall'] = join('wall', near)
-    G['wallfar'] = join('wallfar', far)
+    # ---- wall: one smooth plastered surface; nothing runs behind the words but light
+    wy = 0.78
+    G['wall'] = box('wall', (3.6, 0.02, 3.4), (0.17, wy + 0.01, 1.6), M['wall'], 0)
+    G['wallfar'] = join('wallfar', [box('wfa', (3.0, 0.02, 3.4), (-3.13, wy + 0.01, 1.6), M['wall'], 0), box('wfb', (3.0, 0.02, 3.4), (3.47, wy + 0.01, 1.6), M['wall'], 0)])
 
     # ---- floor and desk
     G['floor'] = box('floor', (6.4, 4.4, 0.04), (0, -1.0, -0.02), M['floor'], 0)
-    G['desk'] = join('desk', [
-        box('desktop', (2.7, 0.80, 0.030), (0, 0.02, DESK_Z - 0.015), M['desk'], 0.004, 4),
-        box('apron', (2.5, 0.02, 0.10), (0, -0.33, DESK_Z - 0.081), M['deskside'], 0.002),
-        box('drawer', (0.42, 0.62, 0.56), (0.98, 0.04, 0.42), M['deskside'], 0.004),
-        box('leg', (0.05, 0.62, DESK_Z - 0.03), (-1.2, 0.04, (DESK_Z - 0.03) / 2), M['deskside'], 0.004)])
+    G['desk'] = box('desk', (2.7, 0.80, 0.030), (0, 0.02, DESK_Z - 0.015), M['desk'], 0.004, 4)
+    legs = [box(f'leg{i}', (0.045, 0.045, DESK_Z - 0.19), (x, -0.30, (DESK_Z - 0.19) / 2), M['oak'], 0.004) for i, x in enumerate((-1.25, 1.25))]
+    G['oak'] = join('oakfront', [
+        box('apron', (2.6, 0.02, 0.012), (0, -0.345, DESK_Z - 0.037), M['oak'], 0.001),
+        *[box(f'front{i}', (0.86, 0.022, 0.150), (x, -0.345, DESK_Z - 0.121), M['oak'], 0.0025) for i, x in enumerate((-0.868, 0, 0.868))],
+        *[box(f'body{i}', (0.866, 0.60, 0.150), (x, -0.03, DESK_Z - 0.121), M['oak'], 0.001) for i, x in enumerate((-0.868, 0, 0.868))]])
 
     # ---- laptop
     base_z = DESK_Z + 0.0012
@@ -326,10 +366,8 @@ def build():
         k = 1 - 0.10 * (y + 1) / 2
         v.co = (math.copysign(abs(x) ** 0.86, x) * 0.0315 * k, math.copysign(abs(y) ** 0.9, y) * 0.054, z2 * (1.06 - 0.18 * y * y * 0.6) + 0.0045)
     mouse = from_bmesh('mousebody', bm, M['white'], smooth=True, loc=(0.226, -0.128, DESK_Z), rot=(0, 0, math.radians(8)))
-    wheel = lathe('wheel', [(0, -0.003), (0.0052, -0.003), (0.0058, 0), (0.0052, 0.003), (0, 0.003)], (0.2212, -0.0935, DESK_Z + 0.0212), M['aludark'], 32)
-    wheel.rotation_euler = (0, math.radians(90), math.radians(8))
     bpy.context.view_layer.update()
-    G['mouse'] = join('mouse', [mouse, wheel])
+    G['mouse'] = join('mouse', [mouse])                                     # no wheel: from the film's angles only its top would show, like a crumb
 
     cx, cy = -0.232, -0.005
     cup = [lathe('cupbody', [(0, .002), (.026, .002), (.030, .004), (.0345, .012), (.0395, .040), (.0410, .084), (.0405, .0855), (.0385, .084), (.0368, .040), (.031, .012), (0, .010)], (cx, cy, DESK_Z), M['ceramic']),
@@ -348,17 +386,17 @@ def build():
     cup.append(from_bmesh('handle', bm, M['ceramic'], smooth=True, loc=(cx, cy, DESK_Z), rot=(0, 0, math.radians(155))))
     G['cup'] = join('cup', cup)
 
-    nb = [rounded_slab('nbcover', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0002), M['cover'], .0006, rot=(0, 0, math.radians(-9))),
-          rounded_slab('nbpages', .142, .204, .0095, .005, (.352, -.055, DESK_Z + .0024), M['paper'], .0004, rot=(0, 0, math.radians(-9))),
-          rounded_slab('nbtop', .148, .210, .0022, .006, (.352, -.055, DESK_Z + .0119), M['cover'], .0007, rot=(0, 0, math.radians(-9)))]
+    nb = [rounded_slab('nbcover', .148, .210, .0022, .006, (.380, -.055, DESK_Z + .0002), M['cover'], .0006, rot=(0, 0, math.radians(-9))),
+          rounded_slab('nbpages', .142, .204, .0095, .005, (.380, -.055, DESK_Z + .0024), M['paper'], .0004, rot=(0, 0, math.radians(-9))),
+          rounded_slab('nbtop', .148, .210, .0022, .006, (.380, -.055, DESK_Z + .0119), M['cover'], .0007, rot=(0, 0, math.radians(-9)))]
     pen = lathe('pen', [(0, 0), (.0008, .0005), (.0032, .012), (.0044, .018), (.0044, .128), (.0036, .132), (0, .133)], (0, 0, 0), M['gold'], 28)
-    pen.matrix_world = Matrix.Translation((.318, -.118, DESK_Z + .0141 + .0044)) @ Matrix.Rotation(math.radians(-28), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X')
+    pen.matrix_world = Matrix.Translation((.346, -.118, DESK_Z + .0141 + .0044)) @ Matrix.Rotation(math.radians(-28), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X')
     bpy.context.view_layer.update()
     G['notebook'] = join('notebook', nb + [pen])
 
     # plant: a pot and arched leaves
     px, py = -0.375, 0.27
-    pl = [lathe('pot', [(0, .001), (.050, .001), (.054, .004), (.066, .115), (.066, .120), (.062, .120), (.060, .108), (0, .106)], (px, py, DESK_Z), M['white']),
+    pl = [lathe('pot', [(0, .001), (.050, .001), (.054, .004), (.066, .115), (.066, .120), (.062, .120), (.060, .108), (0, .106)], (px, py, DESK_Z), M['pot']),
           lathe('soil', [(0, .108), (.0605, .107)], (px, py, DESK_Z), M['soil'])]
     rnd = random.Random(21)
     for i in range(26):
@@ -387,51 +425,36 @@ def build():
     bpy.context.view_layer.update()
     G['plant'] = join('plant', pl)
 
-    # framed prints on the wall
-    fr = []
-    for name, x, z, m in (('fa', 0.92, 1.66, 'printa'), ('fb', 1.36, 1.56, 'printb')):
-        w, h, t = .36, .48, .022
-        y = wy - .012 - .018
-        fr.append(frame_ring(name, w, h, .011, t, (x, y, z), M['white']))
-        bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
-        vs = [bm.verts.new((sx * w / 2, 0, sz * h / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        fc = bm.faces.new(vs)
-        for lp, tt in zip(fc.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): lp[uv].uv = tt
-        fr.append(from_bmesh(name + 'p', bm, M[m], loc=(x, y - .001, z)))
-    bpy.context.view_layer.update()
-    G['frames'] = join('frames', fr)
-
-    # ---- light: a big window on the left, a soft ceiling, a low sun through the window bars
+    # ---- light in two halves, so the film can bring the sun up and move leaf shadows across it: 'room' and 'sun'
     def area(name, loc, target, sx, sy, power, color=(1, 1, 1)):
         l = bpy.data.lights.new(name, 'AREA'); l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy; l.energy = power; l.color = color
         o = link(bpy.data.objects.new(name, l)); o.location = loc
         o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False
         return o
-    area('window', (-2.5, -1.0, 1.75), (0.1, 0.25, 0.95), 1.9, 2.1, 40, (1.0, 0.985, 0.965))
-    area('ceiling', (0.2, -0.9, 3.0), (0.1, 0.1, 0.7), 3.4, 2.4, 17, (0.965, 0.98, 1.0))
-    area('front', (1.4, -2.9, 1.7), (0, 0.2, 1.0), 2.4, 2.0, 8, (0.97, 0.985, 1.0))
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.3; sun.angle = math.radians(2.2); sun.color = (1.0, 0.955, 0.90)
-    so = link(bpy.data.objects.new('sun', sun)); so.rotation_euler = Vector((0.80, 0.56, -0.40)).to_track_quat('-Z', 'Y').to_euler()
-    # window bars: the sun only gets in through four panes
-    gobo = []
-    X = -2.05
-    for y0, y1, z0, z1 in ((-6, -1.62, -1, 6), (-0.55, 3, -1, 6), (-1.62, -0.55, 2.72, 6), (-1.62, -0.55, -1, 1.62), (-1.115, -1.055, 1.62, 2.72), (-1.62, -0.55, 2.13, 2.19)):
-        gobo.append(box('gobo', (0.01, y1 - y0, z1 - z0), (X, (y0 + y1) / 2, (z0 + z1) / 2), M['wall'], 0))
-    gb = join('gobo', gobo)
-    for a in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission'): setattr(gb, a, False)
-    # the bars must shade the sun but not the area lights
-    try:
-        c = bpy.data.collections.new('sunblock'); c.objects.link(gb)
-        so.light_linking.blocker_collection = None
+    area('window', (-2.5, -1.0, 1.85), (0.1, 0.30, 0.95), 1.9, 2.1, 44, (0.955, 0.98, 1.0))
+    area('ceiling', (0.1, -0.7, 3.0), (0.1, 0.1, 0.7), 2.6, 1.6, 12, (0.965, 0.985, 1.0))
+    area('front', (1.6, -2.9, 1.7), (0, 0.2, 1.0), 2.2, 1.8, 5, (0.97, 0.985, 1.0))
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.1; sun.angle = math.radians(1.7); sun.color = (1.0, 0.94, 0.865)
+    so = link(bpy.data.objects.new('sun', sun)); so.rotation_euler = Vector(SUN).to_track_quat('-Z', 'Y').to_euler()
+    # the sun comes through a tall window: panes 0.52 m wide and 0.62 m high, with slim bars between
+    X = -2.05; bars = [(-6, -2.92, -1, 7), (-0.02, 3, -1, 7), (-2.92, -0.02, 3.62, 7), (-2.92, -0.02, -1, 1.30)]
+    bars += [(y - .022, y + .022, 1.30, 3.62) for y in (-2.34, -1.76, -1.18, -0.60)] + [(-2.92, -0.02, z - .022, z + .022) for z in (1.88, 2.46, 3.04)]
+    gb = join('gobo', [box('gobo', (0.01, y1 - y0, z1 - z0), (X, (y0 + y1) / 2, (z0 + z1) / 2), M['wall'], 0) for y0, y1, z0, z1 in bars])
+    for q in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission'): setattr(gb, q, False)
+    try:                                                       # the bars shade the sun, not the soft lights
         for o in bpy.data.objects:
             if o.type == 'LIGHT' and o.name != 'sun':
                 k = bpy.data.collections.new('nb_' + o.name); k.objects.link(gb)
                 o.light_linking.blocker_collection = k
                 k.collection_objects[0].light_linking.link_state = 'EXCLUDE'
     except Exception as e: print('light linking:', e)
+    # things only polished surfaces can see: the dark end of the room behind the camera, so metal has something to reflect
+    for nm, size, loc, c in (('dark', (6, 0.02, 1.9), (0, -4.6, 1.15), '#26262a'), ('pale', (6, 0.02, 1.2), (0, -4.6, 2.7), '#a9a7a2'), ('side', (0.02, 5, 3), (3.4, -2, 1.5), '#8d8b87')):
+        q = box(nm, size, loc, mat(nm, c, 0.9, spec=0.1), 0)
+        for v in ('visible_camera', 'visible_diffuse', 'visible_shadow', 'visible_transmission'): setattr(q, v, False)
 
     w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True
-    bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[0].default_value = (0.90, 0.95, 1.0, 1); bg.inputs[1].default_value = 0.26
+    bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[0].default_value = (0.92, 0.955, 1.0, 1); bg.inputs[1].default_value = 0.24
 
     S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'
     S.cycles.max_bounces = 4; S.cycles.diffuse_bounces = 4; S.cycles.glossy_bounces = 2; S.cycles.transmission_bounces = 0; S.cycles.sample_clamp_indirect = 4
@@ -463,6 +486,8 @@ CAMS = {   # position, target, vertical fov, focus distance (0 = no blur), f-sto
     's2': ((0.0, -1.35, 1.36), (0.0, 0.7, 1.36), 38, 0, 2),
     's7': ((0.0, -1.50, 1.20), (0.0, 0.10, 1.10), 38, 0, 2),
     's1w': ((0.12, -2.0, 1.36), (0.03, 0.10, 1.03), 38, 0, 2),
+    'f0': ((0.192, -1.895, 1.392), (0.054, 0.03, 1.028), 38, 0, 2), 'f1': ((0.012, -0.93, 1.075), (0.004, 0.03, 0.905), 38, 0, 2), 'f2': ((0, -0.83, 1.60), (0, 0.55, 1.595), 38, 0, 2),
+    'f4': ((0.01, -0.445, 0.975), (0.008, 0.03, 0.917), 38, 0, 2), 'f6': ((0, -0.84, 1.693), (0, 0.55, 1.688), 38, 0, 2), 'f7': ((0.0, -1.362, 1.264), (0.0, 0.03, 0.976), 38, 0, 2),
     'wide': ((-0.5, -2.6, 1.5), (0.1, 0.3, 1.1), 50, 0, 2),
 }
 
@@ -478,25 +503,24 @@ def camera(name, w, h):
 
 
 # ------------------------------------------------------------------ bake
-SIZES = {'laptop': (2560, 2560, 20), 'lid': (1280, 1280, 20), 'desk': (3072, 1536, 20), 'wall': (2048, 2048, 20), 'monitor': (1536, 1536, 16),
-         'mouse': (640, 640, 24), 'cup': (768, 768, 24), 'notebook': (768, 768, 24), 'plant': (1536, 1536, 16), 'frames': (768, 768, 16),
-         'floor': (384, 384, 12), 'wallfar': (512, 512, 12)}
+# texture size and samples. Every object is baked twice, once per half of the light, and the film adds the halves together again.
+SIZES = {'wall': (1536, 1536, 48), 'desk': (3072, 1780, 28), 'oak': (3072, 420, 24), 'laptop': (2560, 2560, 20), 'lid': (1536, 1536, 20), 'monitor': (1536, 1536, 16),
+         'mouse': (768, 768, 32), 'cup': (1024, 1024, 32), 'notebook': (1024, 1024, 24), 'plant': (2048, 2048, 20), 'floor': (384, 384, 12), 'wallfar': (512, 512, 16)}
+FLAT = {'wall': (-0.95, 0.95, 0.55, 2.45), 'desk': (-0.70, 0.75, -0.42, 0.42), 'oak': (-0.70, 0.75, 0.52, 0.72)}      # what part of a flat object its texture covers, in metres
+TOP = 1.6                                                                    # brightest value a texture can hold (stored divided by this)
 
 
 def bake_uv(ob, name):
     me = ob.data
     if name != 'plant':          # drop faces no camera ever sees, so the texture is spent on the rest
         bm = bmesh.new(); bm.from_mesh(me)
-        kill = [f for f in bm.faces if (f.normal.z < -0.5 and name in ('desk', 'laptop', 'notebook', 'cup')) or (f.normal.y > 0.5 and name in ('desk', 'wall', 'wallfar', 'monitor', 'lid', 'frames'))]
+        kill = [f for f in bm.faces if (f.normal.z < -0.5 and name in ('desk', 'laptop', 'notebook', 'cup')) or (f.normal.y > 0.5 and name in ('desk', 'oak', 'wall', 'wallfar', 'monitor', 'lid')) or (name == 'oak' and f.normal.y < -0.5 and f.calc_center_median().y > -0.34)]          # (the last: carcass hidden behind the drawer fronts)
         bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(me); bm.free()
-    uv = me.uv_layers.new(name='bake'); me.uv_layers.active = uv
-    if name in ('wall', 'wallfar', 'floor'):         # flat things: one straight projection, no seams
-        ax = (0, 2) if name != 'floor' else (0, 1)
-        co = [v.co for v in me.vertices]
-        lo = [min(c[a] for c in co) for a in ax]; hi = [max(c[a] for c in co) for a in ax]
-        if name == 'wall': lo, hi = [-1.38, 0.0], [1.73, 3.0]
-        for lp in me.loops:
-            c = co[lp.vertex_index]; uv.data[lp.index].uv = [(c[a] - l) / (h - l) for a, l, h in zip(ax, lo, hi)]
+    uv = me.uv_layers.new(name='bake'); me.uv_layers.active = uv; co = [ob.matrix_world @ v.co for v in me.vertices]
+    if name in FLAT or name in ('wallfar', 'floor'):  # flat things: one straight projection, no seams. The desk's front edge is folded up flat.
+        q = [(c.x, c.y if c.y > -0.3795 and c.z > DESK_Z - 0.0041 else -0.38 - (DESK_Z - c.z)) if name == 'desk' else (c.x, c.y if name == 'floor' else c.z) for c in co]
+        x0, x1, y0, y1 = FLAT.get(name) or (min(c[0] for c in q), max(c[0] for c in q), min(c[1] for c in q), max(c[1] for c in q))
+        for lp in me.loops: c = q[lp.vertex_index]; uv.data[lp.index].uv = ((c[0] - x0) / (x1 - x0), (c[1] - y0) / (y1 - y0))
     else:
         bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
@@ -505,33 +529,55 @@ def bake_uv(ob, name):
     return uv
 
 
-def bake(out, names, scale=1.0, exposure=1.0):
+def only(which):
+    """Light the room with one half of the light: 'room' (window, ceiling, sky, screens) or 'sun'."""
+    bpy.data.objects['sun'].hide_render = which == 'room'
+    for n in ('window', 'ceiling', 'front'): bpy.data.objects[n].hide_render = which == 'sun'
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = 0.0 if which == 'sun' else 0.24
+    for m, e in (('screen', 1.15), ('monscreen', 0.62)): next(n for n in bpy.data.materials[m].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = 0.0 if which == 'sun' else e
+
+
+def bake(out, names, scale=1.0):
     import numpy as np
     from PIL import Image
-    os.makedirs(out, exist_ok=True)
-    S = bpy.context.scene; camera('s7', 1080, 1920); S.camera.location = (0.0, -1.25, 1.18)
+    os.makedirs(out, exist_ok=True); S = bpy.context.scene; rng = np.random.default_rng(3)
+    def save(a, name, half):                                                 # sRGB curve, with a fine even grain so smooth surfaces never show bands. Lossless, because compression tints the wall
+        assert np.isfinite(a).all() and a.max() > 0.02, f'{name}-{half} came out black or broken'
+        a = np.clip(a / TOP, 0, 1); a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(np.clip(a, 1e-6, None), 1 / 2.4) - 0.055) * 255
+        g = a.shape[:2] + (1,); im = Image.fromarray(np.clip(a + (rng.random(g) - rng.random(g)) * 0.5 + 0.5, 0, 255).astype('uint8'))
+        im.save(os.path.join(out, f'{name}-{half}.webp'), **(dict(quality=95, method=4) if name in ('plant', 'oak', 'floor') else dict(lossless=True, quality=60, method=4)))
+    camera('f7', 1080, 1920); S.camera.location = (0.03, -1.36, 1.26)        # reflections are baked as this camera sees them; every desk shot is close to it
     b = S.render.bake; b.view_from = 'ACTIVE_CAMERA'; b.margin = 12; b.use_selected_to_active = False
     # screens: corner positions in three.js axes (x, z, -y), order bl br tr tl
     js = {k: [[(ob.matrix_world @ v.co)[i] * sgn for i, sgn in ((0, 1), (2, 1), (1, -1))] for v in ob.data.vertices] for k, ob in X.items()}
     json.dump(js, open(os.path.join(out, 'screens.json'), 'w'))
     for name in names:
-        t = time.time(); ob = G[name]; w, h, spp = SIZES[name]; w, h = int(w * scale), int(h * scale); spp = max(2, int(spp * float(os.environ.get('BAKE_SPP', 1))))
-        bake_uv(ob, name)
-        img = bpy.data.images.new('b_' + name, w, h, float_buffer=True); img.colorspace_settings.name = 'Linear Rec.709'
-        for m in ob.data.materials:
-            nt = m.node_tree; n = nt.nodes.new('ShaderNodeTexImage'); n.image = img; n.name = 'BAKE'; nt.nodes.active = n
-            for k in nt.nodes: k.select = (k == n)
-        S.cycles.samples = spp
-        bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
-        bpy.ops.object.bake(type='COMBINED')
-        for m in ob.data.materials: m.node_tree.nodes.remove(m.node_tree.nodes['BAKE'])
-        a = tone(pixels(img)[..., :3], exposure)
-        rng = np.random.default_rng(3); a = a * 255 + (rng.random(a.shape) - rng.random(a.shape)) * 0.5   # dither: no banding on the wall
-        Image.fromarray(np.clip(a + 0.5, 0, 255).astype('uint8')).save(os.path.join(out, name + '.png'))
+        t = time.time(); ob = G[name]; w, h, spp = SIZES[name]; w, h = int(w * scale), int(h * scale); spp = max(4, int(spp * float(os.environ.get('BAKE_SPP', 1))))
+        bake_uv(ob, name); S.cycles.samples = spp
+        if name == 'wall':                                                   # photographed straight on, with everything else out of the picture but still casting its shadows
+            x0, x1, y0, y1 = FLAT[name]; c = bpy.data.cameras.new('ortho'); c.type = 'ORTHO'; c.ortho_scale = x1 - x0; co = link(bpy.data.objects.new('ortho', c)); co.location = ((x0 + x1) / 2, -3, (y0 + y1) / 2); co.rotation_euler = (math.radians(90), 0, 0)
+            S.render.use_persistent_data = False      # the cache would remember the hidden objects as hidden
+            keep, S.camera = S.camera, co; S.render.resolution_x, S.render.resolution_y = w, h; S.render.image_settings.file_format = 'OPEN_EXR'; vis = [o for o in bpy.data.objects if o.type == 'MESH' and o != ob and o.visible_camera]
+            for o in vis: o.visible_camera = False
+            for half in ('room', 'sun'):
+                only(half); S.render.filepath = os.path.join(out, 'wall.exr'); bpy.ops.render.render(write_still=True); save(pixels(bpy.data.images.load(S.render.filepath))[..., :3], name, half); os.remove(S.render.filepath)
+            for o in vis: o.visible_camera = True
+            S.camera = keep; bpy.context.view_layer.update(); S.render.use_persistent_data = True
+        else:
+            for half in ('room', 'sun'):
+                only(half); img = bpy.data.images.new(f'b_{name}_{half}', w, h, float_buffer=True); img.colorspace_settings.name = 'Linear Rec.709'
+                for m in ob.data.materials:
+                    nt = m.node_tree; n = nt.nodes.new('ShaderNodeTexImage'); n.image = img; n.name = 'BAKE'; nt.nodes.active = n
+                    for k in nt.nodes: k.select = (k == n)
+                bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+                bpy.ops.object.bake(type='COMBINED')
+                for m in ob.data.materials: m.node_tree.nodes.remove(m.node_tree.nodes['BAKE'])
+                save(pixels(img)[..., :3], name, half)
         # geometry, bake UVs only
+        bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
         for l in [l.name for l in ob.data.uv_layers if l.name != 'bake']: ob.data.uv_layers.remove(ob.data.uv_layers[l])
         bpy.ops.export_scene.gltf(filepath=os.path.join(out, name + '.glb'), export_format='GLB', use_selection=True, export_materials='NONE',
-                                  export_normals=False, export_yup=True, export_apply=True)
+                                  export_normals=True, export_yup=True, export_apply=True)
         print(f'baked {name} {w}x{h} {time.time() - t:.0f}s', flush=True)
 
 
@@ -540,6 +586,12 @@ if __name__ == '__main__':
     t0 = time.time()
     G, X = build()
     print('built', round(time.time() - t0, 1), 's')
+    if a[0] == 'pair':                                         # both halves of the light, as linear pictures
+        w, h, spp = (int(v) for v in (a[3:6] or (432, 768, 24))); import numpy as np; S = bpy.context.scene; S.cycles.samples = spp; S.render.image_settings.file_format = 'OPEN_EXR'
+        for cam in a[1].split(','):
+            camera(cam, w, h)
+            for k in ('room', 'sun'):
+                only(k); t1 = time.time(); S.render.filepath = f'{a[2]}/{cam}_{k}.exr'; bpy.ops.render.render(write_still=True); np.save(f'{a[2]}/{cam}_{k}.npy', pixels(bpy.data.images.load(S.render.filepath))[..., :3].astype('float32')); os.remove(S.render.filepath); print(cam, k, round(time.time() - t1, 1), 's', flush=True)
     if a[0] == 'preview':
         w, h, spp = (int(v) for v in (a[3:6] or (432, 768, 24)))
         camera(a[1], w, h)

@@ -10,7 +10,7 @@ const g = cv.getContext('2d', { willReadFrequently: true }), cfg = await (await 
 // layer: all | beauty (3-D only) | overlay (words, logo, button over a saved 3-D frame)
 window.draw = async (t, { samples = 20, layer = 'all', under = null } = {}) => {
   if (under) { const r = new Uint8ClampedArray(await (await fetch(under)).arrayBuffer()); g.putImageData(new ImageData(r, cv.width, cv.height), 0, 0); } else g.drawImage(beauty(t, { samples }), 0, 0);
-  if (layer !== 'beauty') { g.save(); g.scale(S, S); overlay(g, t, cfg); g.restore(); }
+  if (layer !== 'beauty') { g.save(); g.scale(S, S); overlay(g, t, cfg, S); g.restore(); }
 };
 window.send = async (url) => { await fetch(url, { method: 'POST', body: g.getImageData(0, 0, cv.width, cv.height).data }); };
 window.png = () => cv.toDataURL('image/png');

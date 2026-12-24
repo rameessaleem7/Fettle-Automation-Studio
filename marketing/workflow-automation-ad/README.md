@@ -15,7 +15,7 @@ The logo is Fettle's permanent logo, from [`brand/`](../../brand/). The rest was
 
 | Part | In the film |
 |---|---|
-| Logo | The full silver logo, unchanged, on a black tab in the top right corner of every frame |
+| Logo | The full silver logo at the top right of every scene, as polished metal hanging on the office wall. The same window lights it, its shadow falls on the wall, and cards that fly past go in front of it. No box behind it |
 | Colours | The site's warm light grey, near-black panels, gold `#C8962F`, and green for "done". The main ones are in `film/lib/theme.js` |
 | Type | Geist, with Geist Mono for the small capital labels. One key word in each headline has the site's gold fade |
 | Button | "Book a 30-minute Hourback call", with the site's round arrow badge |
@@ -34,7 +34,7 @@ differ:
 
 | What | Where |
 |---|---|
-| Logo | Replace `film/assets/logo.png` (keep the file name), or point `logo` in `film.json` at another PNG or SVG. It sits on black, so it needs light artwork and a transparent background |
+| Logo | `python tools/logo_maps.py ../../brand/logo/fettle-logo-transparent.png film/assets 2.2` turns the artwork into the two pictures the film uses. Its place, size and glints are in `sign()` in `film/overlay.js`, its finish in `film/logo.js` |
 | Line under the button (a handle or a web address) | `url` in `film.json` |
 | Button text | `cta` in `film.json` |
 | Headlines and supporting text | The `COPY` list at the top of `film/overlay.js`. Stars mark the gold word: `DATA *MANUALLY*` |
@@ -55,7 +55,7 @@ If the 3-D frames from an earlier build are still in `out/beauty`, words, logo a
 
 ## What you need to build it
 
-- Node 22 or later, Python 3.10 or later, and ffmpeg.
+- Node 22 or later, Python 3.10 or later, and ffmpeg. The scripts in `tools/` also need `pip install pillow opencv-python`.
 - One-off set-up:
 
 ```bash
@@ -74,9 +74,10 @@ npm run stills -- 2.75,16.3,34.4
 
 | Part | File | What it does |
 |---|---|---|
-| Office | `blender/office.py` | Builds the room and works out the light once. Results are in `film/assets/office`. Only needed if you change the room (`pip install bpy`, plus the Inter font for the laptop keys, or set `OFFICE_FONT` to another font file) |
+| Office | `blender/office.py`, `tools/light_maps.py` | Builds the room and works out its light once: soft room light and sunlight, saved separately. Results are in `film/assets/office`. Only needed if you change the room (`pip install bpy`, plus the Inter font for the laptop keys, or set `OFFICE_FONT` to another font file) |
+| Light | `film/lib/light.js` | Adds the two kinds of light together, moves the leaf shadows across the sun, and decides what the glass, brass and silver reflect |
 | Picture | `film/film.js`, `film/lib/` | Moves the camera, cards and lines through that room |
-| Words | `film/overlay.js` | Headlines, logo and button, drawn on top as a separate layer |
+| Words and logo | `film/overlay.js`, `film/logo.js` | Headlines, silver logo and button, drawn as a separate layer |
 | Sound | `audio/score.py` | Creates the music and the interface sounds |
 | Timing | `cues.json` | The moment each thing happens |
 
@@ -84,7 +85,7 @@ The shot list is in [`docs/shotlist.md`](docs/shotlist.md) and the review notes 
 
 ## Rights and honesty
 
-- **The person is not real.** Both pictures were made with Google's Gemini image model.
+- **The person is not real.** Both pictures were made with Google's Gemini image model. `tools/clean_wall.py` then took the panel lines and marks off the wall behind him. The person was not changed.
 - **All names, emails, phone numbers and invoices on screen are made up.** Emails use `example.com`.
 - **The film claims no results, savings or statistics.**
 - **The dashboards and app cards are illustrations.** They show the kind of work an automation does, not a Fettle product.

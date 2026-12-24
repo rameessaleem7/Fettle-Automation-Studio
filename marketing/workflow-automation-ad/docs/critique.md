@@ -1,7 +1,7 @@
 # Review notes
 
 What was found when the film was checked, and what changed. Rounds 1 to 5 were on the first version, in the brief's navy,
-orange and teal. Rounds 6 to 8 are the Fettle version.
+orange and teal. Rounds 6 to 8 are the Fettle version. Round 9 rebuilt the light, the materials and the logo.
 
 ## Round 1: draft stills
 
@@ -79,7 +79,33 @@ The cards in scenes 2 to 6 still reach into that bottom area. They are pictures,
 | The new logo is silver, which disappears on the film's light walls | It hangs from the top right corner on its own black tab, which matches the dark cards |
 | The old logo had to fade out three times as dark cards flew past | The tab gives the logo its own background, so it stays on every frame |
 
-At this size FETTLE is about 32 pixels high and "AUTOMATION STUDIO" about 9, so the small line is hard to read on a phone.
+## Round 9: the logo in the room, and a better finish
+
+Fettle's feedback on round 8: the logo is not properly blended into the video, and the whole film should look top tier.
+
+| Found | Changed |
+|---|---|
+| The logo sat on a black tab, like a sticker on top of the film | It is now a piece of polished silver on the office wall: lit by the same window, with its own shadow, and hidden when something flies past in front of it. The shapes and shading are the supplied artwork's |
+| "AUTOMATION STUDIO" was the first thing to become unreadable | A plainer, darker finish on that line, and the glints on the metal leave it alone |
+| The room looked like a computer model: a tiled wall with dark grooves and even, flat light | A smooth plaster wall, an oak and white desk, a window on the left, and shadows of a branch that move slowly |
+| The gold lines were flat strokes and the cards flat panels | The lines are thin brass tubes and the cards dark glass with ground edges. Both reflect the room and cast shadows |
+| The groove lines in the "before" photo did not match the new wall | Cleaned out of the wall |
+| That cleaning left a dark speck, and nicked the man's hair, a finger and a shoulder by a few pixels | The script now finds him first, by colour, and leaves him exactly as he was in the original picture |
+| Haze behind the words, and grey ghost cards behind the laptop at the end | Much lighter light behind the words. The network stays on the wall as a fine brass outline |
+| Fast moves showed several faint copies instead of a smooth blur | Fixed the timing of the blur steps, and faster moves now get more of them |
+| Cards had a dot pattern while they faded | They now fade evenly |
+| The button had a glow around it | A soft shadow from the same window |
+| A corner of the monitor cut into scenes 2 to 4, and the edge of the notebook into the closing one | The monitor is only there for the opening, and the notebook stands further right |
+| The plain wall had faint steps and pink and green tints, left by picture compression | The room's light is now saved without loss |
+| The dashboard opened out of focus, then turned sharp from one frame to the next | The focus is pulled along with it |
+| Fast moves left a faint second edge at each end of their blur | The shutter opens and closes gradually, like a real camera's |
+| Words on the cards looked doubled while the camera moved slowly, and the picture turned sharp for a moment in the middle of a fast move | The shutter is shorter in slow moves, and changes smoothly with the speed |
+| A brass drawer handle showed as a stray bar along the bottom of the closing frame | A plain oak front |
+| The "Workflow complete" message cut through the icons above it | It sits just below them |
+| At full size: the green card half covered the two joints of the lines that meet it, and the laptop's arrow keys printed a box that meant "letter missing" | The joints sit on the face of the card, and the arrows are drawn |
+
+Silver looks darker on a light wall than on black, because polished metal reflects the room around it. That is the price of
+having no box behind it.
 
 ## Sound
 

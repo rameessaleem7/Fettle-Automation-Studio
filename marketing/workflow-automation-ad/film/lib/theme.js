@@ -8,7 +8,5 @@ export const C = {
   goldHot: '#FFF0C9', goldTagSide: '#B4862C', okGlow: '#2FBF86', sideLight: '#DDDBD6',   // light running along a line; sides of tags and white cards; glow
   okA: '#36C389', okB: '#178357', okText: '#14714B', okSide: '#0E5437', okTint: '#DDF0E6', liveA: '#2FB47F', liveB: '#0F6343',   // finished, active   site: --ok (#1C9A66) sits between okA and okB
   white: '#FFFFFF', sub: '#B6B5B1',                                         // words on dark, second level
-  g2: '#EAE9E5', g4: '#97968F', g5: '#5E5D59', shade: '#2B2519',                       // warm greys, shadows      site: --shade
+  g2: '#EAE9E5', g4: '#97968F', g5: '#5E5D59', shade: '#26262B',                       // greys, shadows
 };
-// The room was baked in neutral white. This is the camera's white balance: it turns the wall into the site's warm light grey, --bg #DDDCD8 (linear light, R G B).
-export const ROOM = [1.052, 1, 0.925];
