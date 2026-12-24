@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Fettle: The calls she no longer misses (1080 x 1350)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+  /* Tokens from fettle-noir.vercel.app (dark set, since the type sits on a dark scrim) */
+  :root { --fg:#fff; --accent:#e2b65a; --shade:12 12 16; }
+  * { margin:0; box-sizing:border-box; }
+  body { width:1080px; height:1350px; overflow:hidden; font-family:Geist,system-ui,sans-serif; color:var(--fg); }
+  .post { position:relative; width:1080px; height:1350px; background:#0c0c10 url(portrait.jpg) 0 0/1080px 1350px; }
+  .scrim { position:absolute; inset:0; background:
+    linear-gradient(to top, rgb(var(--shade)/.94) 0, rgb(var(--shade)/.9) 200px, rgb(var(--shade)/.82) 300px, rgb(var(--shade)/.4) 380px, rgb(var(--shade)/0) 480px),
+    linear-gradient(to bottom, rgb(var(--shade)/.74) 0, rgb(var(--shade)/.6) 90px, rgb(var(--shade)/0) 230px); }
+  /* the phone dock stays lit above the scrim */
+  .phone { position:absolute; inset:0; background:inherit; background-image:url(portrait.jpg); background-size:1080px 1350px;
+    -webkit-mask-image:linear-gradient(to right,#000 240px,transparent 330px),linear-gradient(to bottom,transparent 900px,#000 1010px);
+    -webkit-mask-composite:source-in; mask-composite:intersect; opacity:.62; }
+  header { position:absolute; left:64px; right:64px; top:52px; display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:40px; font-weight:600; letter-spacing:-.03em; }
+  .brand svg { width:50px; height:50px; }
+  .handle { font-size:28px; font-weight:500; letter-spacing:-.01em; }
+  .copy { position:absolute; left:352px; right:56px; bottom:64px; }
+  .label { font-family:"Geist Mono",monospace; font-size:30px; font-weight:500; letter-spacing:.02em; color:var(--accent); margin-bottom:20px; white-space:nowrap; }
+  h1 { font-size:86px; font-weight:560; letter-spacing:-.035em; line-height:1; white-space:nowrap; }
+  h1 em { font-style:normal; background:linear-gradient(100deg,#fff 0,#f1d9a4 30%,var(--accent) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.08em; }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="scrim"></div>
+  <div class="phone"></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 19.4A22 22 0 1 1 10.3 35.8" stroke="#fff"/><path d="M10.2 10.6L11.7 22.7L23.5 19.9" stroke="#fff"/><path d="M32 20v13l9 6" stroke="#e2b65a"/></svg>
+      Fettle
+    </div>
+    <div class="handle">@fettle_automation</div>
+  </header>
+  <div class="copy">
+    <div class="label">Telephone assistant for care</div>
+    <h1>The calls she<br><em>no longer</em> misses</h1>
+  </div>
+</div>
+</body>
+</html>
