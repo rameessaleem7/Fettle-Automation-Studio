@@ -1,5 +1,5 @@
 // film.js: the 35-second timeline. Everything is a pure function of t (seconds), so any frame can be drawn on its own.
-import { THREE, Engine, moments, lensAt, slab, setSize, setSurf, shadow, setShadow, Line, wire, setWire, particle, surface, cutout, plate } from './lib/engine.js';
+import { THREE, Engine, moments, lensAt, slab, setSize, shadow, setShadow, Line, wire, setWire, particle, surface, cutout, plate } from './lib/engine.js';
 import * as U from './lib/ui.js';
 import { C } from './lib/theme.js';
 import { LIGHT } from './lib/light.js';
@@ -216,7 +216,7 @@ function update(t, cam, from, share) {
     const nt = O.note.pose({ ...n, x: n.x + (n.x - L.eng.x) * x * 1.5, y: n.y + (n.y - L.eng.y) * x * 1.5, z: n.z - 0.05 * x, op: ez(t, 8.75, 9.1), A: T.node.n, bd: pop(t, tb, 330, 17), glowCol: C.okGlow, glow: 0.55 * Math.max(0, 1 - Math.abs(t - tb - 0.1) / 0.5) + 0.1 * on });
     if (t > 9.0 && app[0]) {
       const cr = app[0], sp = app[2], em = app[1], ix = e.w * 0.5, vx = L.eng.x + ix + 0.026, ox = sp.w * 0.27, fade = 1 - ez(t, 12.1, 12.4), T0 = Q.chain;
-      const C1 = edge(cr, 'b', 0), C2 = edge(sp, 'b', 0), y0 = L.eng.y + e.h * 0.16, zz = L.eng.z - 0.008, zf = e.z - zz + 0.0015;                     // zf: the two joints on the engine sit on its face, which comes forward as it goes live
+      const C2 = edge(sp, 'b', 0), y0 = L.eng.y + e.h * 0.16, zz = L.eng.z - 0.008, zf = e.z - zz + 0.0015;                     // zf: the two joints on the engine sit on its face, which comes forward as it goes live
       const P = [[[cr.x, cr.y - cr.h / 2, zz], [cr.x, y0, zz], [L.eng.x - ix, y0, zz]], [[L.eng.x + ix, y0, zz], [sp.x - ox, y0, zz], [sp.x - ox, sp.y - sp.h / 2, zz]], [[sp.x + ox, sp.y - sp.h / 2, zz], [em.x + ox, em.y + em.h / 2, zz]], [[em.x - em.w / 2, em.y, zz], [nt.x + nt.w / 2, nt.y, zz]]];
       P.forEach((p, i) => { const head = ez(t, T0[i], T0[i] + 0.42, E.inOutSine), pl = t > ACTIVE ? pulses(t, ACTIVE + i * 0.2, 1.1, 1) : []; const ln = O.chain[i].set(p, { head, o: fade, rad: 0.0027, r: 0.02, pulses: pl, glow: 1 + 0.5 * flash }); if (ln.mesh.visible) { if (head > 0 && head < 1) dot(ln.path.at(head), 0.032, fade); pl.forEach((f) => dot(ln.path.at(f), 0.033, fade * Math.min(1, f * 8, (1 - f) * 8))); if (t > ACTIVE) { const f2 = ((t - ACTIVE) / 1.1 + 0.5 + i * 0.13) % 1; dot(ln.path.at(f2), 0.023, 0.9 * fade * Math.min(1, f2 * 8, (1 - f2) * 8)); } port(p[0], 0.0105 * pop(t, T0[i], 300, 18) * fade, i === 1 ? zf : 0.0012); port(p[p.length - 1], 0.0105 * pop(t, T0[i] + 0.38, 300, 18) * fade, i === 0 ? zf : 0.0012); } });
     } else hide(O.chain);

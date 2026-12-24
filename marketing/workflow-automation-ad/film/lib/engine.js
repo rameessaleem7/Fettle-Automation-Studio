@@ -167,7 +167,6 @@ export function slab({ tex, tex2, side = C.edge, gloss = 1, w = .2, h = .13, r =
   g.userData = { front, body, mats: [front.material, body.material] }; setSize(g, w, h, r, depth); return g;
 }
 export function setSize(g, w, h, r, depth) { Object.assign(g.userData, { w, h, r, depth }); for (const m of g.userData.mats) { const u = m.uniforms; u.size.value.set(w, h); u.rad.value = r; u.thick.value = depth / 0.5; } }
-export function setSurf(g, o) { for (const m of g.userData.mats) for (const k in o) if (m.uniforms[k]) m.uniforms[k].value = o[k]; }
 
 // A soft shadow (or, with a colour, a glow) of a rounded rectangle; computed, so any size and softness.
 export function shadow(color = C.shade) {

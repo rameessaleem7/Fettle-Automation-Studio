@@ -101,11 +101,35 @@ Fettle's feedback on round 8: the logo is not properly blended into the video, a
 | Fast moves left a faint second edge at each end of their blur | The shutter opens and closes gradually, like a real camera's |
 | Words on the cards looked doubled while the camera moved slowly, and the picture turned sharp for a moment in the middle of a fast move | The shutter is shorter in slow moves, and changes smoothly with the speed |
 | A brass drawer handle showed as a stray bar along the bottom of the closing frame | A plain oak front |
+| Headlines came up at full speed, cut off along a hard line | They rise gently out of a soft edge, with the same motion blur as the room |
+| The button was two thirds visible after a single frame | It fades in and rises over a third of a second |
+| Dark words crossed a dark card at 4.2 s | Cards pass in front of the words, as they do with the logo, so the headline appears from behind them. The first slivers of the letters are only a hint, so no stray specks show beside a card |
+| The button stopped 6 px short of the headline's margin and the logo's edge | It is now as wide as the text margins, so all three line up |
+| The light behind the words made the upper cards, the man's hair and the laptop's black frame look grey | It now falls on the pale wall only |
 | The "Workflow complete" message cut through the icons above it | It sits just below them |
 | At full size: the green card half covered the two joints of the lines that meet it, and the laptop's arrow keys printed a box that meant "letter missing" | The joints sit on the face of the card, and the arrows are drawn |
 
 Silver looks darker on a light wall than on black, because polished metal reflects the room around it. That is the price of
 having no box behind it.
+
+### The finished film, scored
+
+Our own scores out of 10, from the finished file. They are a checklist, not a test with viewers.
+
+| What | Score | Why |
+|---|---|---|
+| The first second | 8 | The whole headline, the logo and a man copying data by hand are there from the first frame. Windows start to pile up at 1 s |
+| Readable on a phone | 8 | Headlines, supporting lines, the button, FETTLE and the cards in the close shots are. "AUTOMATION STUDIO" in the logo is very small. The windows in scene 1 and the laptop in the wide shots are there to be recognised, not read |
+| Movement | 9 | No frame changes more than 1.5 times as much as the ones beside it. No blank frames, flashes or hard cuts |
+| Variety | 8 | Desk, flying cards, first network, dashboard, split screen, full network, desk. Something new happens at least every 2 seconds or so |
+| True to Fettle | 9 | The permanent logo is on the wall in every scene, with no box. Colours, typeface, button and wording follow the site and the brief |
+| Sound in step with the picture | 8 | 44 of the 47 timed moments have a clear sound within 35 thousandths of a second. The other three are the whoosh of the wipe, the soft button chime, and a tick half covered by the sound before it |
+
+What would still make it better:
+
+- "AUTOMATION STUDIO" would need a logo about twice as wide to be read on a phone, and the headline would have to start lower.
+- Instagram may put its own icons over the top strip, where the logo is. Check the preview before publishing.
+- Somebody should listen to it once, on a phone and on good speakers.
 
 ## Sound
 

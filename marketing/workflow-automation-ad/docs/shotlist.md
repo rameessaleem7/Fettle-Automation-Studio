@@ -21,7 +21,7 @@ workflow steps, and the workflow becomes the dashboard. Nothing cuts. Something 
 - Geist for everything, Geist Mono for small capital labels, as on the site. Headlines always start at the same place, top left, with one word in gold.
 - One light for everything: a window on the left. It dims a little while the work is done by hand and comes back when the automation goes live (10.5 s). The shadows of a branch move slowly across the wall, the desk and the cards.
 - Cards are dark glass, lines are thin brass tubes, and the logo is polished silver. All of them reflect the same room and cast shadows on the same wall.
-- The logo hangs on the wall at the top right in every scene, with no box behind it. Cards and the dashboard pass in front of it and hide it for a moment. A glint crosses it three times: at the start, when the automation goes live, and at the end.
+- The logo hangs on the wall at the top right in every scene, with no box behind it. Cards and the dashboard pass in front of it and hide it for a moment, and do the same to the headlines. A glint crosses it three times: at the start, when the automation goes live, and at the end.
 - All names, emails and invoice numbers on screen are made up (`example.com` addresses only). No other company's logo appears.
 - No prices, statistics or results are claimed anywhere.
 
