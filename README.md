@@ -49,6 +49,8 @@ Clients can stop after any stage and keep what has been made.
 | [`workflows/`](workflows/) | Workflow specifications, n8n exports and runbooks — one folder per workflow |
 | [`scripts/`](scripts/) | Helper scripts used alongside workflows |
 | [`templates/`](templates/) | Reusable client documents (onboarding checklist, specs, runbooks) |
+| [`brand/`](brand/) | Fettle's logo and how to use it |
+| [`marketing/`](marketing/) | Fettle's adverts and the files they are made from |
 
 Start with [docs/services.md](docs/services.md) and [docs/roadmap.md](docs/roadmap.md).
 

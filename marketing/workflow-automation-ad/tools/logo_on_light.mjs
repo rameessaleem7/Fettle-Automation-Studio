@@ -1,0 +1,11 @@
+// logo_on_light.mjs: a still of the silver logo for light backgrounds, with its soft shadow and a see-through background.
+//   node tools/logo_on_light.mjs ../../brand/logo/fettle-logo-on-light.png [width in pixels, default 1600]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+let chromium; for (const r of [import.meta.url, '/']) { try { ({ chromium } = createRequire(r)('playwright')); break; } catch {} } if (!chromium) throw new Error('Playwright is needed: npm i -D playwright');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), [out, width = '1600'] = process.argv.slice(2), TY = { '.js': 'text/javascript', '.webp': 'image/webp' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end('<!doctype html>'); } fs.readFile(path.join(ROOT, u), (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TY[path.extname(u)] || 'application/octet-stream' }); r.end(b); }); }).listen(0, '127.0.0.1'); await new Promise((k) => srv.once('listening', k));
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage(); pg.on('pageerror', (e) => { console.error(e.message); process.exit(1); }); await pg.goto(`http://127.0.0.1:${srv.address().port}/`);
+const d = await pg.evaluate(async (W) => { const { SilverLogo } = await import('/film/logo.js'), L = await new SilverLogo().load('/film/assets'), w = 236, m = { l: 46, t: 40, r: 46, b: 40 }, h = w * 514 / 599, s = W / (w + m.l + m.r);
+  const room = document.createElement('canvas'); room.width = 108; room.height = 192; const q = room.getContext('2d'); q.fillStyle = '#efeeea'; q.fillRect(0, 0, 108, 192);                      // it stands in a plain, light room
+  const c = document.createElement('canvas'); c.width = Math.round(W); c.height = Math.round((h + m.t + m.b) * s); const g = c.getContext('2d'); g.scale(s, s); L.draw(g, room, { x: m.l, y: m.t, w, s, ss: 2, pan: [0.02, 0.05] }); return c.toDataURL(); }, +width);
+fs.writeFileSync(out, Buffer.from(d.split(',')[1], 'base64')); console.log(out); await br.close(); srv.close();
