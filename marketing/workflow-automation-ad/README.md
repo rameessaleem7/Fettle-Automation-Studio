@@ -4,6 +4,7 @@ A 35-second vertical video ad for Fettle Automation Studio.
 
 **The finished film: [`final/fettle-workflow-automation-ad-35s-9x16.mp4`](final/fettle-workflow-automation-ad-35s-9x16.mp4)**
 (1080 × 1920, 30 frames a second, with sound). A still for the cover image is in [`final/poster.jpg`](final/poster.jpg).
+The film has music and no voice. A voice-over script timed to it is in [`docs/voiceover.md`](docs/voiceover.md).
 
 The film is drawn by code, not by an AI video generator, so every word is spelled correctly and any detail can be changed
 without making a new film from nothing.
