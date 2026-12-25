@@ -30,3 +30,5 @@ The first two files are 1080 × 1080 pixels and the third is 1600 × 1378. That 
 
 This is Fettle's brand phrase, from 25 December 2026. In northern English, to fettle something is to sort it out or fix it
 ([Wiktionary](https://en.wiktionary.org/wiki/fettle)). It's a verb here, so "fettle" has a small f.
+
+When it's spoken, keep the name or the logo close by. On its own it can be misheard as "We'll settle it".
