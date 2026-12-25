@@ -9,3 +9,8 @@ never put the logo on a black panel or box: that was tried in the video ad and t
 
 The older mark, a plain clock with gold hands, is no longer Fettle's logo. The website still showed it on
 24 December 2026, so don't copy the logo from there.
+
+## Brand phrase
+
+Fettle's brand phrase is "We'll fettle it." In northern English, to fettle something is to sort it out or fix it. Use those
+exact words.

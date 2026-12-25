@@ -1,4 +1,6 @@
-# Fettle's logo
+# Fettle's brand
+
+## Logo
 
 This is Fettle's permanent logo, from 24 December 2026. Use it for everything made for Fettle.
 
@@ -21,3 +23,10 @@ This is Fettle's permanent logo, from 24 December 2026. Use it for everything ma
 
 The first two files are 1080 × 1080 pixels and the third is 1600 × 1378. That is enough for screens but not for large print. If there is a designer's original
 (SVG, AI or PDF), add it here.
+
+## Brand phrase
+
+> We'll fettle it.
+
+This is Fettle's brand phrase, from 25 December 2026. In northern English, to fettle something is to sort it out or fix it
+([Wiktionary](https://en.wiktionary.org/wiki/fettle)). It's a verb here, so "fettle" has a small f.
